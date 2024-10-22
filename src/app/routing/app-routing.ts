@@ -1,20 +1,53 @@
 import { Routes } from '@angular/router';
 import { MainComponent } from '../shared/components/main/main.component';
 import { HomeComponent } from '../components/features/home/home.component';
+import { GlobalResolver } from '../shared/resolver/global.resolver';
+import { RoleGuard } from '../shared/guard/role.guard';
+import { LoginComponent, RegisterComponent } from '../components/modules';
 
 export const routes: Routes = [
   {
     path: '',
+    redirectTo: 'oln',
+    pathMatch: 'full',
+  },
+  {
+    path: 'oln',
     component: MainComponent,
+    resolve: { info: GlobalResolver },
+    canActivate: [RoleGuard],
+    data: { title: 'Home | One luxury night' },
     children: [
-      {
-        path: '',
-        pathMatch: 'full',
-      },
       {
         path: 'home',
         component: HomeComponent,
       },
     ],
+  },
+  {
+    path: 'login',
+    component: LoginComponent,
+    data: { title: 'Login | One luxury night' },
+  },
+  {
+    path: 'register',
+    component: RegisterComponent,
+    data: { title: 'Register | One luxury night' },
+  },
+  {
+    path: 'admin',
+    data: { title: 'Admin | One luxury night' },
+    loadChildren: () =>
+      import(
+        '../components/features/dashboard/routing/admin-routing.module'
+      ).then((m) => m.AdminRoutingModule),
+  },
+  {
+    path: 'escort',
+    data: { title: 'Escorts | One luxury night' },
+    loadChildren: () =>
+      import(
+        '../components/features/dashboard/routing/escort-routing.module'
+      ).then((m) => m.EscortRoutingModule),
   },
 ];

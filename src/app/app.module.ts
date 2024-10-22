@@ -20,6 +20,7 @@ import { LoginComponent } from './components/modules/login/login.component';
 import { RegisterComponent } from './components/modules/register/register.component';
 import { NavComponent } from './shared/components/nav/nav.component';
 import { MainComponent } from './shared/components/main/main.component';
+import { TopEscortsComponent } from './shared/components/top-escorts/top-escorts.component';
 
 @NgModule({
   declarations: [
@@ -39,12 +40,13 @@ import { MainComponent } from './shared/components/main/main.component';
     LoginComponent,
     RegisterComponent,
     NavComponent,
-    MainComponent
+    MainComponent,
+    TopEscortsComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   providers: [],
   bootstrap: [AppComponent]
