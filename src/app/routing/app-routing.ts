@@ -21,18 +21,19 @@ export const routes: Routes = [
       {
         path: 'home',
         component: HomeComponent,
+        data: { title: 'Home | One luxury night' },
+      },
+      {
+        path: 'login',
+        component: LoginComponent,
+        data: { title: 'Login | One luxury night' },
+      },
+      {
+        path: 'register',
+        component: RegisterComponent,
+        data: { title: 'Register | One luxury night' },
       },
     ],
-  },
-  {
-    path: 'login',
-    component: LoginComponent,
-    data: { title: 'Login | One luxury night' },
-  },
-  {
-    path: 'register',
-    component: RegisterComponent,
-    data: { title: 'Register | One luxury night' },
   },
   {
     path: 'admin',

@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { filter, map, mergeMap } from 'rxjs/operators';
+import { PopUpModule } from './shared/services';
 
 @Component({
   selector: 'app-root',
@@ -13,9 +14,11 @@ export class AppComponent implements OnInit {
     private router: Router,
     private activeRouter: ActivatedRoute,
     private title: Title,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private modal: PopUpModule
   ) {
     this.setTitleAndHeading();
+   // this.modal.termsAndConditions();
   }
 
   ngOnInit(): void {}
