@@ -4,12 +4,18 @@ import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
 import { RoleGuard } from '../shared/guard/role.guard';
 import { LoginComponent, RegisterComponent } from '../components/modules';
+import { TermsAndConditionsComponent } from '../shared/components';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'oln',
+    redirectTo: 'terms-and-conditions',
     pathMatch: 'full',
+  },
+  {
+    path: 'terms-and-conditions',
+    component: TermsAndConditionsComponent,
+    data: { title: 'Terms and condtions | One luxury night' },
   },
   {
     path: 'oln',
@@ -20,7 +26,7 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'home',
+        redirectTo: '/home',
         pathMatch: 'full',
       },
       {
