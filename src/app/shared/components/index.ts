@@ -3,6 +3,7 @@ export * from './cards/card-detail/card-detail.component';
 export * from './cards/cards.component';
 export * from './checkbox/checkbox.component';
 export * from './footer/footer.component';
+export * from './loader/loader.component';
 export * from './main/main.component';
 export * from './nav/nav.component';
 export * from './pagination/pagination.component';

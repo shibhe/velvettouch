@@ -19,6 +19,11 @@ export const routes: Routes = [
     data: { title: 'Home | One luxury night' },
     children: [
       {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full',
+      },
+      {
         path: 'home',
         component: HomeComponent,
         data: { title: 'Home | One luxury night' },

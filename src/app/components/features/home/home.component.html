@@ -1,6 +1,11 @@
-<ng-container>
-  <oln-sidebar></oln-sidebar>
-</ng-container>
-<ng-container>
-  <oln-cards></oln-cards>
-</ng-container>
+<div class="row">
+  <div class="col-md-3">
+    <oln-sidebar></oln-sidebar>
+  </div>
+  <div class="col-md-9">
+    <oln-cards [items]="escortList"></oln-cards>
+  </div>
+  <!-- <div class="col-md-2">
+    <div class="">Advertisement</div>
+  </div> -->
+</div>

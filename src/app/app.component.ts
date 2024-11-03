@@ -18,7 +18,8 @@ export class AppComponent implements OnInit {
     private modal: PopUpModule
   ) {
     this.setTitleAndHeading();
-   // this.modal.termsAndConditions();
+    this.getLocation();
+    // this.modal.termsAndConditions();
   }
 
   ngOnInit(): void {}
@@ -59,5 +60,24 @@ export class AppComponent implements OnInit {
       .subscribe((event) => {
         this.title.setTitle(event['title']);
       });
+  }
+
+  getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          if (position) {
+            console.log('Latitude: ' + position);
+            // this.lat = position.coords.latitude;
+            // this.lng = position.coords.longitude;
+            // console.log(this.lat);
+            // console.log(this.lat);
+          }
+        },
+        (error) => console.log(error)
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+    }
   }
 }

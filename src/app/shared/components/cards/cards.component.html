@@ -1,20 +1,18 @@
-<!-- Portfolio Section -->
 <section id="portfolio" class="portfolio section">
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <h2>Portfolio</h2>
+  <div class="container section-title mb-3" data-aos="fade-up">
+    <h2>All profiles: <span>8</span></h2>
     <ng-container class="mb-5">
-      <span class="badge badge-pill badge-primary">Primary</span>
-      <span class="badge badge-pill badge-secondary">Secondary</span>
-      <span class="badge badge-pill badge-success">Success</span>
-      <span class="badge badge-pill badge-danger">Danger</span>
-      <span class="badge badge-pill badge-warning">Warning</span>
-      <span class="badge badge-pill badge-info">Info</span>
-      <span class="badge badge-pill badge-light">Light</span>
-      <span class="badge badge-pill badge-dark">Dark</span>
+      <button class="btn badge filter">Eastern Cape</button>
+      <button class="btn badge filter">Free State</button>
+      <button class="btn badge filter">Gauteng</button>
+      <button class="btn badge filter">KwaZulu-Natal</button>
+      <button class="btn badge filter">Limpopo</button>
+      <button class="btn badge filter">Mpumalanga</button>
+      <button class="btn badge filter">Northern Cape</button>
+      <button class="btn badge filter">North West</button>
+      <button class="btn badge filter">Western Cape</button>
     </ng-container>
   </div>
-  <!-- End Section Title -->
 
   <div class="container">
     <div
@@ -28,320 +26,24 @@
         data-aos="fade-up"
         data-aos-delay="200"
       >
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-          <img src="assets/img/portfolio/app-1.jpg" class="img-fluid" alt="" />
-          <div class="portfolio-info">
-            <h4>App 1</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/app-1.jpg"
-              title="App 1"
-              data-gallery="portfolio-gallery-app"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
+        <div *ngFor="let item of items" class="col-lg-3 col-md-4">
+          <div class="portfolio-item isotope-item filter-app">
+            <img [src]="item.image" class="img-fluid" alt="" />
+            <div class="portfolio-info text-center">
+              <h4>{{ item.name }}</h4>
+              <p>{{ item.city }}</p>
+              <p>{{ item.phoneNumber }}</p>
+              <button
+                class="btn badge profile w-100 mt-1"
+                [routerLink]="['escorts', item?.id]"
+              >
+                -- View profile --
+              </button>
+            </div>
           </div>
         </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product"
-        >
-          <img
-            src="assets/img/portfolio/product-1.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Product 1</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/product-1.jpg"
-              title="Product 1"
-              data-gallery="portfolio-gallery-product"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding"
-        >
-          <img
-            src="assets/img/portfolio/branding-1.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Branding 1</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/branding-1.jpg"
-              title="Branding 1"
-              data-gallery="portfolio-gallery-branding"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-          <img
-            src="assets/img/portfolio/books-1.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Books 1</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/books-1.jpg"
-              title="Branding 1"
-              data-gallery="portfolio-gallery-book"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-          <img src="assets/img/portfolio/app-2.jpg" class="img-fluid" alt="" />
-          <div class="portfolio-info">
-            <h4>App 2</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/app-2.jpg"
-              title="App 2"
-              data-gallery="portfolio-gallery-app"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product"
-        >
-          <img
-            src="assets/img/portfolio/product-2.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Product 2</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/product-2.jpg"
-              title="Product 2"
-              data-gallery="portfolio-gallery-product"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding"
-        >
-          <img
-            src="assets/img/portfolio/branding-2.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Branding 2</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/branding-2.jpg"
-              title="Branding 2"
-              data-gallery="portfolio-gallery-branding"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-          <img
-            src="assets/img/portfolio/books-2.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Books 2</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/books-2.jpg"
-              title="Branding 2"
-              data-gallery="portfolio-gallery-book"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-          <img src="assets/img/portfolio/app-3.jpg" class="img-fluid" alt="" />
-          <div class="portfolio-info">
-            <h4>App 3</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/app-3.jpg"
-              title="App 3"
-              data-gallery="portfolio-gallery-app"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product"
-        >
-          <img
-            src="assets/img/portfolio/product-3.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Product 3</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/product-3.jpg"
-              title="Product 3"
-              data-gallery="portfolio-gallery-product"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div
-          class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding"
-        >
-          <img
-            src="assets/img/portfolio/branding-3.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Branding 3</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/branding-3.jpg"
-              title="Branding 2"
-              data-gallery="portfolio-gallery-branding"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
-
-        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-          <img
-            src="assets/img/portfolio/books-3.jpg"
-            class="img-fluid"
-            alt=""
-          />
-          <div class="portfolio-info">
-            <h4>Books 3</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur</p>
-            <a
-              href="assets/img/portfolio/books-3.jpg"
-              title="Branding 3"
-              data-gallery="portfolio-gallery-book"
-              class="glightbox preview-link"
-              ><i class="bi bi-zoom-in"></i
-            ></a>
-            <a
-              href="portfolio-details.html"
-              title="More Details"
-              class="details-link"
-              ><i class="bi bi-link-45deg"></i
-            ></a>
-          </div>
-        </div>
-        <!-- End Portfolio Item -->
       </div>
-      <!-- End Portfolio Container -->
+      <oln-pagination [pages]="10" [currentPage]="1"></oln-pagination>
     </div>
   </div>
 </section>
-<!-- /Portfolio Section -->

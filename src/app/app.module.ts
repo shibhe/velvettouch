@@ -27,6 +27,7 @@ import {
   TopEscortsComponent,
   FooterComponent,
   PopUpComponent,
+  LoaderComponent,
 } from './shared/components';
 
 @NgModule({
@@ -51,6 +52,7 @@ import {
     TopEscortsComponent,
     FooterComponent,
     PopUpComponent,
+    LoaderComponent,
   ],
   imports: [
     BrowserModule,
