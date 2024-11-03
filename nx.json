@@ -33,5 +33,10 @@
     ]
   },
   "nxCloudAccessToken": "ZjBmMThkY2EtYjg0NC00NmRjLWJlMGEtMTllOTVjNzRhNThhfHJlYWQtd3JpdGU=",
-  "nxCloudId": "67169654ec61e6313bc32084"
+  "nxCloudId": "67169654ec61e6313bc32084",
+  "generators": {
+    "@nx/angular:component": {
+      "style": "css"
+    }
+  }
 }

@@ -1,0 +1,49 @@
+<section id="portfolio" class="portfolio section">
+  <div class="container section-title mb-3" data-aos="fade-up">
+    <h2>All profiles: <span>8</span></h2>
+    <ng-container class="mb-5">
+      <button class="btn badge filter">Eastern Cape</button>
+      <button class="btn badge filter">Free State</button>
+      <button class="btn badge filter">Gauteng</button>
+      <button class="btn badge filter">KwaZulu-Natal</button>
+      <button class="btn badge filter">Limpopo</button>
+      <button class="btn badge filter">Mpumalanga</button>
+      <button class="btn badge filter">Northern Cape</button>
+      <button class="btn badge filter">North West</button>
+      <button class="btn badge filter">Western Cape</button>
+    </ng-container>
+  </div>
+
+  <div class="container">
+    <div
+      class="isotope-layout"
+      data-default-filter="*"
+      data-layout="masonry"
+      data-sort="original-order"
+    >
+      <div
+        class="row gy-4 isotope-container"
+        data-aos="fade-up"
+        data-aos-delay="200"
+      >
+        <div *ngFor="let item of items" class="col-lg-3 col-md-4">
+          <div class="portfolio-item isotope-item filter-app">
+            <img [src]="item.image" class="img-fluid" alt="" />
+            <div class="portfolio-info text-center">
+              <h4>{{ item.name }}</h4>
+              <p>{{ item.city }}</p>
+              <p>{{ item.phoneNumber }}</p>
+              <button
+                class="btn badge profile w-100 mt-1"
+                [routerLink]="['escorts', item?.id]"
+              >
+                -- View profile --
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <oln-pagination [pages]="10" [currentPage]="1"></oln-pagination>
+    </div>
+  </div>
+</section>
