@@ -4,7 +4,7 @@ import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
 import { RoleGuard } from '../shared/guard/role.guard';
 import { LoginComponent, RegisterComponent } from '../components/modules';
-import { TermsAndConditionsComponent } from '../shared/components';
+import { CardDetailComponent, TermsAndConditionsComponent } from '../shared/components';
 
 export const routes: Routes = [
   {
@@ -44,6 +44,11 @@ export const routes: Routes = [
         component: RegisterComponent,
         data: { title: 'Register | One luxury night' },
       },
+      {
+        path: 'card-details',
+        component: CardDetailComponent,
+        data: { title: 'Register | One luxury night' },
+      },
     ],
   },
   {
