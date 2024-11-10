@@ -87,8 +87,8 @@ export class AppComponent implements OnInit {
   }
 
   // How to make disable right click function in the application
-  @HostListener('contextmenu', ['$event'])
+ // @HostListener('contextmenu', ['$event'])
   onRightClick(event: any) {
-    event.preventDefault();
+   // event.preventDefault();
   }
 }

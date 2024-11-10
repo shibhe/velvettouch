@@ -4,7 +4,10 @@ import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
 import { RoleGuard } from '../shared/guard/role.guard';
 import { LoginComponent, RegisterComponent } from '../components/modules';
-import { CardDetailComponent, TermsAndConditionsComponent } from '../shared/components';
+import {
+  CardDetailComponent,
+  TermsAndConditionsComponent,
+} from '../shared/components';
 
 export const routes: Routes = [
   {
@@ -47,8 +50,8 @@ export const routes: Routes = [
       {
         path: 'card-details',
         component: CardDetailComponent,
-        data: { title: 'Register | One luxury night' },
-      },
+        data: { title: 'Register | One luxury night' },
+      },
     ],
   },
   {
@@ -60,8 +63,8 @@ export const routes: Routes = [
       ).then((m) => m.AdminRoutingModule),
   },
   {
-    path: 'escort',
-    data: { title: 'Escorts | One luxury night' },
+    path: 'dashboard',
+    data: { title: 'Dashboard | One luxury night' },
     loadChildren: () =>
       import(
         '../components/features/dashboard/routing/escort-routing.module'
