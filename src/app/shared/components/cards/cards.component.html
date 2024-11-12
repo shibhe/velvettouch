@@ -1,4 +1,4 @@
-<section id="portfolio" class="portfolio section">
+<section id="recent-posts" class="recent-posts section">
   <div class="container section-title mb-3" data-aos="fade-up">
     <h2>All profiles: <span>8</span></h2>
     <ng-container class="mb-5">
@@ -26,13 +26,35 @@
         data-aos="fade-up"
         data-aos-delay="200"
       >
-        <div *ngFor="let item of items" class="col-lg-3 col-md-4">
-          <div class="portfolio-item isotope-item filter-app">
-            <img [src]="item.image" class="img-fluid" alt="" />
-            <div class="portfolio-info text-center">
-              <h4>{{ item.name }}</h4>
-              <p>{{ item.city }}</p>
-              <p>{{ item.phoneNumber }}</p>
+        <div *ngFor="let item of items" class="col-lg-4 col-md-4">
+          <div class="post-item position-relative h-100">
+            <div class="post-img position-relative overflow-hidden">
+              <img
+                [src]="item.picture"
+                class="img-fluid"
+                [alt]="item.nickName"
+              />
+              <span class="post-date">{{ item.type }}</span>
+            </div>
+
+            <div class="post-content d-flex flex-column">
+              <h3 class="post-title">
+                {{ item.nickName }}
+              </h3>
+              <p>{{ item.town }}, {{ item.city }}</p>
+              <div class="meta d-flex align-items-center">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-person"></i>
+                  <span class="ps-2">{{ item.phoneNumber }}</span>
+                </div>
+                <span class="px-3 text-black-50">/</span>
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-phone"></i>
+                  <span class="ps-2">{{ item.age }}</span>
+                </div>
+              </div>
+
+              <hr />
               <button
                 class="btn badge profile w-100 mt-1"
                 routerLink="../card-details"
@@ -42,6 +64,22 @@
             </div>
           </div>
         </div>
+        <!-- <div *ngFor="let item of items" class="col-lg-3 col-md-4">
+          <div class="portfolio-item isotope-item filter-app">
+            <img [src]="item.picture" class="img-fluid" [alt]="item.nickName" />
+            <div class="portfolio-info text-center">
+              <h4>{{ item.nickName }} - {{ item.age }} years</h4>
+              <p>{{ item.town }}, {{ item.city }}</p>
+              <p>{{ item.phoneNumber }}</p>
+              <button
+                class="btn badge profile w-100 mt-1"
+                routerLink="../card-details"
+              >
+                -- View profile --
+              </button>
+            </div>
+          </div>
+        </div> -->
       </div>
       <oln-pagination [pages]="10" [currentPage]="1"></oln-pagination>
     </div>
