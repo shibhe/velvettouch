@@ -4,7 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { PopUpModule } from './shared/services';
+import { CommonService, PopUpModule } from './shared/services';
 import {
   AdminComponent,
   EscortComponent,
@@ -29,6 +29,8 @@ import {
   PopUpComponent,
   LoaderComponent,
 } from './shared/components';
+import { GlobalResolver } from './shared/resolver';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -57,11 +59,12 @@ import {
   imports: [
     BrowserModule,
     AppRoutingModule,
+    HttpClientModule,
     ReactiveFormsModule,
     NgbModule,
     PopUpModule,
   ],
-  providers: [],
+  providers: [CommonService, GlobalResolver],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

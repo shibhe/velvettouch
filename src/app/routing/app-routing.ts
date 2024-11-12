@@ -23,7 +23,6 @@ export const routes: Routes = [
   {
     path: 'oln',
     component: MainComponent,
-    resolve: { info: GlobalResolver },
     canActivate: [RoleGuard],
     data: { title: 'Home | One luxury night' },
     children: [
@@ -34,6 +33,7 @@ export const routes: Routes = [
       },
       {
         path: 'home',
+        resolve: { info: GlobalResolver },
         component: HomeComponent,
         data: { title: 'Home | One luxury night' },
       },
