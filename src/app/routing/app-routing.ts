@@ -56,7 +56,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    data: { title: 'Admin | One luxury night' },
+    data: { title: 'Admin | One luxury night', role: ['admin'] },
     loadChildren: () =>
       import(
         '../components/features/dashboard/routing/admin-routing.module'
@@ -64,7 +64,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    data: { title: 'Dashboard | One luxury night' },
+    data: { title: 'Dashboard | One luxury night', role: ['user'] },
     loadChildren: () =>
       import(
         '../components/features/dashboard/routing/escort-routing.module'

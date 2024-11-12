@@ -1,1 +1,8 @@
-<p>checkbox works!</p>
+<form [formGroup]="form">
+  <div class="form-checkbox">
+    <div class="form-group">
+      <input type="checkbox" id="html" formControlName="globalName" required />
+      <label for="html">{{ label }}</label>
+    </div>
+  </div>
+</form>
