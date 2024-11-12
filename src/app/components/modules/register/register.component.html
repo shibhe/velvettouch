@@ -36,9 +36,9 @@
 
                 <div class="col-md-12">
                   <input
-                    type="email"
+                    type="text"
                     class="form-control"
-                    name="email"
+                    name="phoneNumber"
                     placeholder="Phone number"
                     formControlName="phoneNumber"
                     required
@@ -47,24 +47,42 @@
 
                 <div class="col-6">
                   <input
-                    type="password"
+                    [type]="togglePassword ? 'text' : 'password'"
                     class="form-control"
                     name="password"
                     placeholder="Password"
                     formControlName="password"
                     required
                   />
+                  <span
+                    toggle="#password-field"
+                    class="bi field-icon toggle-password"
+                    (click)="toggle()"
+                    [ngClass]="{
+                      'bi-eye-slash': togglePassword,
+                      'bi-eye': !togglePassword
+                    }"
+                  ></span>
                 </div>
 
                 <div class="col-6">
                   <input
-                    type="password"
+                    [type]="confirmTogglePassword ? 'text' : 'password'"
                     class="form-control"
                     name="confirmPassword"
                     placeholder="Confirm password"
                     formControlName="confirmPassword"
                     required
                   />
+                  <span
+                    toggle="#password-field"
+                    class="bi bi-eye field-icon toggle-password"
+                    (click)="confirmToggle()"
+                    [ngClass]="{
+                      'bi-eye-slash': confirmTogglePassword,
+                      'bi-eye': !confirmTogglePassword
+                    }"
+                  ></span>
                   <div
                     class="error-message"
                     *ngIf="f['confirmPassword'].errors?.['PasswordNoMatch']"

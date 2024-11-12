@@ -14,6 +14,8 @@ import { confirmPasswordValidator } from 'src/app/shared/validators';
 })
 export class RegisterComponent {
   form: FormGroup;
+  togglePassword = false;
+  confirmTogglePassword = false;
 
   constructor(private fb: FormBuilder) {
     this.form = this.fb.group(
@@ -31,6 +33,14 @@ export class RegisterComponent {
 
   get f() {
     return this.form.controls;
+  }
+
+  toggle() {
+    this.togglePassword = !this.togglePassword;
+  }
+
+  confirmToggle() {
+    this.confirmTogglePassword = !this.confirmTogglePassword;
   }
 
   register() {
