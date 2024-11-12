@@ -70,4 +70,9 @@ export const routes: Routes = [
         '../components/features/dashboard/routing/escort-routing.module'
       ).then((m) => m.EscortRoutingModule),
   },
+  {
+    path: '**',
+    component: TermsAndConditionsComponent,
+    data: { title: 'Terms and condtions | One luxury night' },
+  },
 ];
