@@ -26,27 +26,33 @@
                 <div class="col-md-12">
                   <input
                     type="text"
-                    name="name"
-                    class="form-control"
-                    placeholder="Nickname"
-                    formControlName="nickName"
-                    required
-                  />
-                </div>
-
-                <div class="col-md-12">
-                  <input
-                    type="text"
+                    id="phoneNumber"
                     class="form-control"
                     name="phoneNumber"
                     placeholder="Phone number"
                     formControlName="phoneNumber"
                     required
                   />
+                  <div *ngIf="phoneNumber?.touched && phoneNumber?.errors?.['pattern']">
+                    <small class="text-danger">
+                      Please enter a valid mobile number.
+                      
+                    </small>
+                  </div>
+                  <div *ngIf="phoneNumber?.touched && phoneNumber?.errors?.['required']">
+                    <small class="text-danger">Contact number is required.</small>
+                  </div>
+                  <div *ngIf="phoneNumber?.touched && phoneNumber?.errors?.['minlength']">
+                    <small class="text-danger">Phone number must be at least 10 digits.</small>
+                  </div>
+                  <div *ngIf="phoneNumber?.touched && phoneNumber?.errors?.['maxlength']">
+                    <small class="text-danger">Phone number cannot exceed 15 digits.</small>
+                  </div>
                 </div>
-
+                
                 <div class="col-6">
                   <input
+                    id="password"
                     [type]="togglePassword ? 'text' : 'password'"
                     class="form-control"
                     name="password"
@@ -55,7 +61,7 @@
                     required
                   />
                   <span
-                    toggle="#password-field"
+                    toggle="#password"
                     class="bi field-icon toggle-password"
                     (click)="toggle()"
                     [ngClass]="{
@@ -63,10 +69,16 @@
                       'bi-eye': !togglePassword
                     }"
                   ></span>
+                  
+                  
+                  <div *ngIf="password?.touched && password?.errors?.['required']">
+                    <small class="text-danger">Password is required.</small>
+                  </div>
                 </div>
-
+                
                 <div class="col-6">
                   <input
+                    id="confirmPassword"
                     [type]="confirmTogglePassword ? 'text' : 'password'"
                     class="form-control"
                     name="confirmPassword"
@@ -75,22 +87,30 @@
                     required
                   />
                   <span
-                    toggle="#password-field"
-                    class="bi bi-eye field-icon toggle-password"
+                    toggle="#confirmPassword"
+                    class="bi field-icon toggle-password"
                     (click)="confirmToggle()"
                     [ngClass]="{
                       'bi-eye-slash': confirmTogglePassword,
                       'bi-eye': !confirmTogglePassword
                     }"
                   ></span>
+                
+                 
+                  <div *ngIf="confirmPassword?.touched && confirmPassword?.errors?.['required']">
+                    <small class="text-danger">Confirm password is required.</small>
+                  </div>
+                
+                  
                   <div
                     class="error-message"
-                    *ngIf="f['confirmPassword'].errors?.['PasswordNoMatch']"
+                    *ngIf="form?.errors?.['PasswordNoMatch'] && confirmPassword?.touched"
                   >
-                    Password does not match.
+                    <small class="text-danger">Password does not match.</small>
                   </div>
                 </div>
-
+                
+                
                 <div class="col-12">
                   <textarea
                     class="form-control"
