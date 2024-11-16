@@ -31,6 +31,7 @@ import {
 } from './shared/components';
 import { GlobalResolver } from './shared/resolver';
 import { HttpClientModule } from '@angular/common/http';
+import { ProfileComponent } from './components/features/dashboard/escort/profile/profile.component';
 
 @NgModule({
   declarations: [
@@ -55,6 +56,7 @@ import { HttpClientModule } from '@angular/common/http';
     FooterComponent,
     PopUpComponent,
     LoaderComponent,
+    ProfileComponent,
   ],
   imports: [
     BrowserModule,
