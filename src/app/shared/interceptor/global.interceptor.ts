@@ -3,16 +3,30 @@ import {
   HttpRequest,
   HttpHandler,
   HttpEvent,
-  HttpInterceptor
+  HttpInterceptor,
 } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
 
 @Injectable()
 export class GlobalInterceptor implements HttpInterceptor {
+  token = '';
+  constructor(private _store: Store) {
+    this._store.subscribe((store: any) => {
+      this.token = store?.state?.token;
+    });
+  }
 
-  constructor() {}
-
-  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    return next.handle(request);
+  intercept(
+    request: HttpRequest<unknown>,
+    next: HttpHandler
+  ): Observable<HttpEvent<unknown>> {
+    const modifiedReq = request.clone({
+      setHeaders: {
+        Authorization: `Bearer ${this.token}`,
+      },
+    });
+    const req = this.token ? modifiedReq : request;
+    return next.handle(req);
   }
 }

@@ -30,9 +30,11 @@ import {
   LoaderComponent,
 } from './shared/components';
 import { GlobalResolver } from './shared/resolver';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ProfileComponent } from './components/features/dashboard/escort/profile/profile.component';
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
+import { AppStoreModule } from './shared/configs/store';
+import { GlobalInterceptor } from './shared/interceptor';
 
 @NgModule({
   declarations: [
@@ -63,12 +65,17 @@ import { ImagesComponent } from './components/features/dashboard/escort/images/i
   imports: [
     BrowserModule,
     AppRoutingModule,
+    AppStoreModule,
     HttpClientModule,
     ReactiveFormsModule,
     NgbModule,
     PopUpModule,
   ],
-  providers: [CommonService, GlobalResolver],
+  providers: [
+    CommonService,
+    GlobalResolver,
+    { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
