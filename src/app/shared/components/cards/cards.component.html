@@ -1,19 +1,4 @@
 <section id="recent-posts" class="recent-posts section">
-  <div class="container section-title mb-3" data-aos="fade-up">
-    <h2>All profiles: <span>8</span></h2>
-    <ng-container class="mb-5">
-      <button class="btn badge filter">Eastern Cape</button>
-      <button class="btn badge filter">Free State</button>
-      <button class="btn badge filter">Gauteng</button>
-      <button class="btn badge filter">KwaZulu-Natal</button>
-      <button class="btn badge filter">Limpopo</button>
-      <button class="btn badge filter">Mpumalanga</button>
-      <button class="btn badge filter">Northern Cape</button>
-      <button class="btn badge filter">North West</button>
-      <button class="btn badge filter">Western Cape</button>
-    </ng-container>
-  </div>
-
   <div class="container">
     <div
       class="isotope-layout"
@@ -21,67 +6,64 @@
       data-layout="masonry"
       data-sort="original-order"
     >
-      <div
-        class="row gy-4 isotope-container"
-        data-aos="fade-up"
-        data-aos-delay="200"
-      >
-        <div *ngFor="let item of items" class="col-lg-4 col-md-4">
-          <div class="post-item position-relative h-100">
-            <div class="post-img position-relative overflow-hidden">
-              <img
-                [src]="item.picture"
-                class="img-fluid"
-                [alt]="item.nickName"
-              />
-              <span class="post-date">{{ item.type }}</span>
-            </div>
-
-            <div class="post-content d-flex flex-column">
-              <h3 class="post-title">
-                {{ item.nickName }}
-              </h3>
-              <p>{{ item.town }}, {{ item.city }}</p>
-              <div class="meta d-flex align-items-center">
-                <div class="d-flex align-items-center">
-                  <i class="bi bi-phone"></i>
-                  <span class="ps-2">{{ item.phoneNumber }}</span>
-                </div>
-                <span class="px-3 text-black-50">/</span>
-                <div class="d-flex align-items-center">
-                  <i class="bi bi-person"></i>
-                  <span class="ps-2">{{ item.age }} years</span>
-                </div>
+      <ng-container *ngIf="items?.length; else noResults">
+        <div
+          class="row gy-4 isotope-container"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <div *ngFor="let item of items" class="col-lg-4 col-md-4">
+            <div class="post-item position-relative h-100">
+              <div class="post-img position-relative overflow-hidden">
+                <img
+                  [src]="item.picture"
+                  class="img-fluid"
+                  [alt]="item.nickName"
+                />
+                <span
+                  [ngClass]="{ 'user-avialable': item?.isAvailable }"
+                  class="post-date"
+                  >{{ item.type }}</span
+                >
               </div>
 
-              <hr />
-              <button
-                class="btn badge profile w-100 mt-1"
-                routerLink="../card-details"
-              >
-                -- View profile --
-              </button>
+              <div class="post-content d-flex flex-column">
+                <h3 class="post-title">
+                  {{ item.nickName }}
+                </h3>
+                <p>{{ item.town }}, {{ item.city }}</p>
+                <div class="meta d-flex align-items-center">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-phone"></i>
+                    <span class="ps-2">{{ item.phoneNumber }}</span>
+                  </div>
+                  <span class="px-3 text-black-50">/</span>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-person"></i>
+                    <span class="ps-2">{{ item.age }} years</span>
+                  </div>
+                </div>
+
+                <hr />
+                <button
+                  class="btn badge profile w-100 mt-1"
+                  routerLink="../card-details"
+                >
+                  -- View profile --
+                </button>
+              </div>
             </div>
           </div>
         </div>
-        <!-- <div *ngFor="let item of items" class="col-lg-3 col-md-4">
-          <div class="portfolio-item isotope-item filter-app">
-            <img [src]="item.picture" class="img-fluid" [alt]="item.nickName" />
-            <div class="portfolio-info text-center">
-              <h4>{{ item.nickName }} - {{ item.age }} years</h4>
-              <p>{{ item.town }}, {{ item.city }}</p>
-              <p>{{ item.phoneNumber }}</p>
-              <button
-                class="btn badge profile w-100 mt-1"
-                routerLink="../card-details"
-              >
-                -- View profile --
-              </button>
-            </div>
-          </div>
-        </div> -->
-      </div>
-      <oln-pagination [pages]="10" [currentPage]="1"></oln-pagination>
+        <oln-pagination [pages]="10" [currentPage]="1"></oln-pagination>
+      </ng-container>
     </div>
   </div>
 </section>
+<ng-template #noResults>
+  <div class="row">
+    <div class="col-12">
+      <h1>No records found</h1>
+    </div>
+  </div>
+</ng-template>

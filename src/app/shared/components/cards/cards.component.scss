@@ -63,3 +63,7 @@
 .recent-posts .post-item:hover .post-img img {
   transform: scale(1.1);
 }
+
+.user-avialable {
+  background-color: var(--available-background-color) !important;
+}

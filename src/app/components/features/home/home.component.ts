@@ -8,9 +8,11 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class HomeComponent {
   escortList = [];
+  loader = true;
 
   constructor(private activatedRoute: ActivatedRoute) {
     console.log('activatedRoute', this.activatedRoute.snapshot);
     this.escortList = this.activatedRoute.snapshot.data['info'].data;
+    this.loader = this.activatedRoute.snapshot.data['info'].loader;
   }
 }

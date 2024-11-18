@@ -1,8 +1,25 @@
-<div class="row">
+<oln-loader *ngIf="loader"></oln-loader>
+<div class="row" *ngIf="!loader">
   <div class="col-md-3">
     <oln-sidebar></oln-sidebar>
   </div>
   <div class="col-md-9">
+    <div class="container section-title mb-3" data-aos="fade-up">
+      <h2>
+        All escorts in Gauteng: <span>{{ escortList?.length }}</span>
+      </h2>
+      <ng-container class="mb-5">
+        <button class="btn badge filter">Eastern Cape</button>
+        <button class="btn badge filter">Free State</button>
+        <button class="btn badge filter">Gauteng</button>
+        <button class="btn badge filter">KwaZulu-Natal</button>
+        <button class="btn badge filter">Limpopo</button>
+        <button class="btn badge filter">Mpumalanga</button>
+        <button class="btn badge filter">Northern Cape</button>
+        <button class="btn badge filter">North West</button>
+        <button class="btn badge filter">Western Cape</button>
+      </ng-container>
+    </div>
     <oln-cards [items]="escortList"></oln-cards>
   </div>
   <!-- <div class="col-md-2">

@@ -17,10 +17,15 @@ export class GlobalResolver implements Resolve<any> {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<any> {
-    return this.service.getUsers().pipe(
+    const paginator = {
+      pageNumber: 1,
+      pageSize: 25,
+    };
+    return this.service.getUsers(paginator).pipe(
       map((res) => {
         return {
           ...res,
+          loader: false,
         };
       })
     );

@@ -42,7 +42,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "5",
@@ -53,7 +55,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "6",
@@ -75,7 +79,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "8",
@@ -86,7 +92,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "9",
@@ -97,7 +105,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "10",
@@ -119,7 +129,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "12",
@@ -141,7 +153,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "14",
@@ -152,7 +166,9 @@
       "city": "Midrand",
       "town": "Noordwyk",
       "picture": "assets/img/1.png",
-      "usersNumber": 0
+      "usersNumber": 0,
+      "isAvailable": true,
+      "lastAvailableOn": "20 minutes ago"
     },
     {
       "id": "15",
