@@ -20,4 +20,12 @@ export class CommonService {
       params: this.params,
     });
   }
+
+  login(payload: any) {
+    return this.http.post(`${this.baseUrl}User/authenticate`, payload);
+  }
+
+  register(payload: any) {
+    return this.http.post(`${this.baseUrl}User/register`, payload);
+  }
 }

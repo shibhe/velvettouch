@@ -587,3 +587,15 @@ h6 {
 .oln .oln-form {
   text-align: center;
 }
+
+.field-icon {
+  float: right;
+  margin-top: -40px;
+  margin-right: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.text-danger {
+  text-align: start !important;
+}

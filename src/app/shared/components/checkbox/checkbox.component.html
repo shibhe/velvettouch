@@ -4,5 +4,16 @@
       <input type="checkbox" id="html" formControlName="globalName" required />
       <label for="html">{{ label }}</label>
     </div>
+    <div
+      *ngIf="
+        form.get('globalName')?.invalid &&
+        (form.get('globalName')?.dirty || form.get('globalName')?.touched)
+      "
+      class="text-danger"
+    >
+      <div *ngIf="form.get('globalName')?.errors?.['required']">
+        {{ errorMessage }}
+      </div>
+    </div>
   </div>
 </form>

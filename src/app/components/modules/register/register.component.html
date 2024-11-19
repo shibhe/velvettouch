@@ -20,6 +20,16 @@
                   <option value="1">Individual</option>
                   <option value="2">Bulk users</option>
                 </select>
+                <div
+                  *ngIf="
+                    f['type'].invalid && (f['type'].dirty || f['type'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['type'].errors?.['required']">
+                    Type is required.
+                  </div>
+                </div>
               </div>
 
               <div class="col-md-12">
@@ -31,6 +41,17 @@
                   formControlName="nickName"
                   required
                 />
+                <div
+                  *ngIf="
+                    f['nickName'].invalid &&
+                    (f['nickName'].dirty || f['nickName'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['nickName'].errors?.['required']">
+                    Nickname is required.
+                  </div>
+                </div>
               </div>
 
               <div class="col-md-12">
@@ -42,6 +63,17 @@
                   formControlName="phoneNumber"
                   required
                 />
+                <div
+                  *ngIf="
+                    f['phoneNumber'].invalid &&
+                    (f['phoneNumber'].dirty || f['phoneNumber'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['phoneNumber'].errors?.['required']">
+                    Phone number is required.
+                  </div>
+                </div>
               </div>
 
               <div class="col-6">
@@ -62,6 +94,17 @@
                     'bi-eye': !togglePassword
                   }"
                 ></span>
+                <div
+                  *ngIf="
+                    f['password'].invalid &&
+                    (f['password'].dirty || f['password'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['password'].errors?.['required']">
+                    Password is required.
+                  </div>
+                </div>
               </div>
 
               <div class="col-6">
@@ -83,10 +126,18 @@
                   }"
                 ></span>
                 <div
-                  class="error-message"
-                  *ngIf="f['confirmPassword'].errors?.['PasswordNoMatch']"
+                  *ngIf="
+                    f['confirmPassword'].invalid &&
+                    (f['confirmPassword'].dirty || f['confirmPassword'].touched)
+                  "
+                  class="text-danger"
                 >
-                  Password does not match.
+                  <div *ngIf="f['confirmPassword'].errors?.['required']">
+                    Confirm password is required.
+                  </div>
+                  <div *ngIf="f['confirmPassword'].errors?.['PasswordNoMatch']">
+                    Password does not match.
+                  </div>
                 </div>
               </div>
 
@@ -99,15 +150,33 @@
                   formControlName="message"
                   required
                 ></textarea>
+                <div
+                  *ngIf="
+                    f['message'].invalid &&
+                    (f['message'].dirty || f['message'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['message'].errors?.['required']">
+                    Message is required.
+                  </div>
+                </div>
               </div>
 
               <div class="col-12 d-flex justify-content-start">
                 <oln-checkbox
                   [label]="'I agree to and accept the terms and conditions'"
+                  [errorMessage]="'Confirm is required.'"
+                  (resultEvt)="resultEvt($event)"
                 ></oln-checkbox>
               </div>
               <div class="col-12 text-center">
-                <button type="button" class="btn" (click)="register()">
+                <button
+                  type="button"
+                  class="btn"
+                  [disabled]="form.invalid"
+                  (click)="register()"
+                >
                   Register
                 </button>
               </div>
