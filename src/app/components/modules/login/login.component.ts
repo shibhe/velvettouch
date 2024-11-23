@@ -6,6 +6,12 @@ import {
   Validators,
 } from '@angular/forms';
 import { CommonService } from 'src/app/shared/services';
+import {
+  action,
+  initialState,
+} from '../../../shared/configs/store/app-state.store';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'oln-login',
@@ -15,8 +21,16 @@ import { CommonService } from 'src/app/shared/services';
 export class LoginComponent {
   form: FormGroup;
   togglePassword = false;
+  success = true;
+  message = '';
 
-  constructor(private fb: FormBuilder, private service: CommonService) {
+  constructor(
+    private fb: FormBuilder,
+    private service: CommonService,
+    private router: Router,
+    private _store: Store,
+    private activatedRoute: ActivatedRoute
+  ) {
     this.form = this.fb.group({
       password: new FormControl('', [Validators.required]),
       username: new FormControl('', [Validators.required]),
@@ -24,16 +38,42 @@ export class LoginComponent {
   }
 
   login() {
-    console.log('form', this.f);
-    console.log('value', this.form.value);
     this.service.login(this.form.value).subscribe(
-      (value) => {
-        console.log('response', value);
+      (response: any) => {
+        this.success = response.success;
+        if (this.success) {
+          const user = this.decodeToken(response?.response?.token);
+
+          this._store.dispatch(
+            action({
+              token: response?.response?.token,
+              nickName: user.nickname,
+              phoneNumber: user.phoneNumber,
+              role: user.role,
+              id: user.userId,
+            })
+          );
+          const route = user.role == 'admin' ? 'oln/dashboard' : 'oln/dashboard';
+          this.router.navigate([`${route}`]);
+        }
       },
       (error) => {
         console.log(error);
+        this.success = false;
+        this.message =
+          error?.error?.message ||
+          error?.error?.Message ||
+          error?.Message ||
+          error?.message;
+        setTimeout(() => {
+          this.success = true;
+        }, 5000);
       }
     );
+  }
+
+  decodeToken(token: string) {
+    return JSON.parse(atob(token.split('.')[1]));
   }
 
   toggle() {

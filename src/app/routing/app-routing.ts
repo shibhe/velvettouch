@@ -2,12 +2,13 @@ import { Routes } from '@angular/router';
 import { MainComponent } from '../shared/components/main/main.component';
 import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
-import { RoleGuard } from '../shared/guard/role.guard';
+import { EscortRoleGuard } from '../shared/guard/escort-role.guard';
 import { LoginComponent, RegisterComponent } from '../components/modules';
 import {
   CardDetailComponent,
   TermsAndConditionsComponent,
 } from '../shared/components';
+import { UserResolver } from '../shared/resolver';
 
 export const routes: Routes = [
   {
@@ -23,7 +24,6 @@ export const routes: Routes = [
   {
     path: 'oln',
     component: MainComponent,
-    canActivate: [RoleGuard],
     data: { title: 'Home | One luxury night' },
     children: [
       {
@@ -52,24 +52,27 @@ export const routes: Routes = [
         component: CardDetailComponent,
         data: { title: 'Register | One luxury night' },
       },
+      {
+        path: 'admin',
+        data: { title: 'Admin | One luxury night', role: ['admin'] },
+        loadChildren: () =>
+          import(
+            '../components/features/dashboard/routing/admin-routing.module'
+          ).then((m) => m.AdminRoutingModule),
+      },
+      {
+        path: 'dashboard',
+        data: { title: 'Dashboard | One luxury night', role: ['user'] },
+        resolve: { info: UserResolver },
+        canActivate: [EscortRoleGuard],
+        loadChildren: () =>
+          import(
+            '../components/features/dashboard/routing/escort-routing.module'
+          ).then((m) => m.EscortRoutingModule),
+      },
     ],
   },
-  {
-    path: 'admin',
-    data: { title: 'Admin | One luxury night', role: ['admin'] },
-    loadChildren: () =>
-      import(
-        '../components/features/dashboard/routing/admin-routing.module'
-      ).then((m) => m.AdminRoutingModule),
-  },
-  {
-    path: 'dashboard',
-    data: { title: 'Dashboard | One luxury night', role: ['user'] },
-    loadChildren: () =>
-      import(
-        '../components/features/dashboard/routing/escort-routing.module'
-      ).then((m) => m.EscortRoutingModule),
-  },
+
   {
     path: '**',
     component: TermsAndConditionsComponent,

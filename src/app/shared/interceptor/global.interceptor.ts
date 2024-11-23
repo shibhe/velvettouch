@@ -12,7 +12,7 @@ import { Store } from '@ngrx/store';
 export class GlobalInterceptor implements HttpInterceptor {
   token = '';
   constructor(private _store: Store) {
-    this._store.subscribe((store: any) => {
+    this._store.subscribe((store: any) => { 
       this.token = store?.state?.token;
     });
   }

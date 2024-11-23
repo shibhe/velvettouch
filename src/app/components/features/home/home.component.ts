@@ -11,8 +11,7 @@ export class HomeComponent {
   loader = true;
 
   constructor(private activatedRoute: ActivatedRoute) {
-    console.log('activatedRoute', this.activatedRoute.snapshot);
-    this.escortList = this.activatedRoute.snapshot.data['info'].data;
+    this.escortList = this.activatedRoute.snapshot.data['info']?.response;
     this.loader = this.activatedRoute.snapshot.data['info'].loader;
   }
 }

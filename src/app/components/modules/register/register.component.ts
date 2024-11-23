@@ -31,28 +31,21 @@ export class RegisterComponent {
         Validators.maxLength(15),
       ]),
       password: new FormControl('', [Validators.required]),
-      confirmPassword: new FormControl('', [
-        Validators.required,
-        this.confirmPasswordValidator,
-      ]),
-      message: new FormControl('', [Validators.required]),
+      // confirmPassword: new FormControl('', [Validators.required]),
+      // message: new FormControl('', [Validators.required]),
       confirm: new FormControl('', [Validators.required]),
     });
+    console.log('form', this.form);
   }
 
   confirmPasswordValidator: ValidatorFn = (
     control: AbstractControl
   ): ValidationErrors | null => {
-    if (this.form) {
-      const password = this.f['password']?.value;
-      const confirmPassword = control.value;
-      return password &&
-        confirmPassword &&
-        password.value !== confirmPassword.value
-        ? { PasswordNoMatch: true }
-        : null;
-    }
-    return null;
+    const password = this.form.get('password')?.value;
+    const confirmPassword = control?.value;
+    return password.value !== confirmPassword.value
+      ? { PasswordNoMatch: true }
+      : null;
   };
 
   get f() {

@@ -29,7 +29,7 @@ import {
   PopUpComponent,
   LoaderComponent,
 } from './shared/components';
-import { GlobalResolver } from './shared/resolver';
+import { GlobalResolver, UserResolver } from './shared/resolver';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { ProfileComponent } from './components/features/dashboard/escort/profile/profile.component';
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
@@ -74,6 +74,7 @@ import { GlobalInterceptor } from './shared/interceptor';
   providers: [
     CommonService,
     GlobalResolver,
+    UserResolver,
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
   ],
   bootstrap: [AppComponent],

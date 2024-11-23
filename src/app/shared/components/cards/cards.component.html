@@ -16,7 +16,7 @@
             <div class="post-item position-relative h-100">
               <div class="post-img position-relative overflow-hidden">
                 <img
-                  [src]="item.picture"
+                  [src]="item.picture || 'assets/img/exotic-naked-.jpg'"
                   class="img-fluid"
                   [alt]="item.nickName"
                 />
@@ -31,11 +31,14 @@
                 <h3 class="post-title">
                   {{ item.nickName }}
                 </h3>
-                <p>{{ item.town }}, {{ item.city }}</p>
+                <p>
+                  {{ item.town || "Centurion" }},
+                  {{ item.city || "Heuweloord" }}
+                </p>
                 <div class="meta d-flex align-items-center">
                   <div class="d-flex align-items-center">
                     <i class="bi bi-phone"></i>
-                    <span class="ps-2">{{ item.phoneNumber }}</span>
+                    <span class="ps-2">{{ item.phoneNumber || '079 539 1243' }}</span>
                   </div>
                   <span class="px-3 text-black-50">/</span>
                   <div class="d-flex align-items-center">
