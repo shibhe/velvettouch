@@ -48,7 +48,7 @@ export const routes: Routes = [
         data: { title: 'Register | One luxury night' },
       },
       {
-        path: 'card-details',
+        path: 'escorts-details/:id',
         component: CardDetailComponent,
         data: { title: 'Register | One luxury night' },
       },
@@ -72,10 +72,9 @@ export const routes: Routes = [
       },
     ],
   },
-
-  {
-    path: '**',
-    component: TermsAndConditionsComponent,
-    data: { title: 'Terms and condtions | One luxury night' },
-  },
+  // {
+  //   path: '**',
+  //   component: TermsAndConditionsComponent,
+  //   data: { title: 'Terms and condtions | One luxury night' },
+  // },
 ];

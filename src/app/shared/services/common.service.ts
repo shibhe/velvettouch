@@ -16,7 +16,7 @@ export class CommonService {
     this.params = new HttpParams()
       .set('pageNumber', paginator?.pageNumber)
       .set('pageSize', paginator?.pageSize);
-    return this.http.get(`${this.baseUrl}User/getPaginatedUsers`, {
+    return this.http.get(`${this.baseUrl}User/users-list`, {
       params: this.params,
     });
   }
@@ -26,7 +26,7 @@ export class CommonService {
   }
 
   login(payload: any) {
-    return this.http.post(`${this.baseUrl}User/authenticate`, payload);
+    return this.http.post(`${this.baseUrl}Auth/authenticate`, payload);
   }
 
   register(payload: any) {

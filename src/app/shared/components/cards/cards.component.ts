@@ -7,5 +7,11 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 export class CardsComponent {
   @Input() items: any[] = [];
+  @Input() pages: any;
+  @Input() currentPage: any;
   @Output() returnEvt = new EventEmitter();
+
+  selectPageControl(event: any) {
+    console.log(event);
+  }
 }

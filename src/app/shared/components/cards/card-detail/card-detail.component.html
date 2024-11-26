@@ -1,146 +1,29 @@
 <div class="text-white bg-red py-1">
   <div class="breadcrumb mb-3">
-    <a routerLink="../home">Home</a> / <span>breadcrumbs</span>
+    <a routerLink="../../home" style="padding-right: 5px">Home </a> /
+    <span style="padding-left: 5px">escort details</span>
   </div>
-  <h1>JOSEPH SIBIYA</h1>
+  <h1>
+    {{ data?.nickName }} in {{ data?.city ? data?.city : "Centurion" }},
+    {{ data?.town ? data?.town : "Heuweloord" }}
+  </h1>
   <div class="row">
     <div class="col-md-8">
       <section id="oln" class="oln section">
         <div class="container">
           <div class="row gy-4">
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
+            <ng-container *ngIf="data?.images">
+              <div
+                class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
+                data-aos="fade-up"
+                data-aos-delay="100"
+                *ngFor="let item of data?.images"
+              >
+                <div class="card">
+                  <img [src]="item?.name" alt="oln" class="img-fluid" />
+                </div>
               </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="200"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="300"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="400"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="500"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="600"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="400"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="500"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
-
-            <div
-              class="col-xl-4 col-md-6 col-sm-6 col-lg-6"
-              data-aos="fade-up"
-              data-aos-delay="600"
-            >
-              <div class="card">
-                <img
-                  src="assets/img/portfolio/books-1.jpg"
-                  alt="oln"
-                  class="img-fluid"
-                />
-              </div>
-            </div>
-            <!-- End Property Item -->
+            </ng-container>
           </div>
         </div>
       </section>
@@ -148,12 +31,7 @@
 
     <div class="col-md-4">
       <h2>About me</h2>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipiscing elit, convallis
-        bibendum potenti magna integer varius donec primis, eleifend phasellus
-        tempus euismod ridiculus litora. Mus ultricies aptent sem nulla
-        habitasse porta dis orci malesuada et risus consequat magnis.
-      </p>
+      <p>{{ data?.aboutMe }}</p>
 
       <!-- Profile Details Section -->
 
@@ -166,15 +44,15 @@
             <p><strong>Age:</strong></p>
           </div>
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>23</p>
+            <p>{{ data?.age }}</p>
           </div>
         </div>
         <div class="row">
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p><strong>Height:</strong></p>
+            <p><strong>Travel:</strong></p>
           </div>
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>178cm</p>
+            <p>{{ data?.canTravel ? "Yes" : "No" }}</p>
           </div>
         </div>
         <div class="row">
@@ -182,15 +60,7 @@
             <p><strong>Bust:</strong></p>
           </div>
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>35D</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p><strong>Dress Size:</strong></p>
-          </div>
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>10</p>
+            <p>{{ data?.bust }}</p>
           </div>
         </div>
         <div class="row">
@@ -198,7 +68,7 @@
             <p><strong>Hair:</strong></p>
           </div>
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>Brown</p>
+            <p>{{ data?.hair }}</p>
           </div>
         </div>
         <div class="row">
@@ -206,23 +76,7 @@
             <p><strong>Eyes:</strong></p>
           </div>
           <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>Black</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p><strong>Nationality:</strong></p>
-          </div>
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>Russian</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p><strong>Languages:</strong></p>
-          </div>
-          <div class="col-md-6 col-sm-6 col-lg-6">
-            <p>English</p>
+            <p>{{ data?.eyes }}</p>
           </div>
         </div>
       </div>
@@ -234,55 +88,21 @@
         <div class="d-flex justify-content-between">
           <p>
             Phone:<br /><span class="contact-info"
-              ><strong>079 921 2404</strong></span
+              ><strong>{{ data?.phoneNumber }}</strong></span
             >
           </p>
         </div>
+        <div class="d-flex justify-content-between">
+          <p>(Please mention oneluxurynights.co.za)</p>
+        </div>
       </div>
       <hr class="solid" />
-
+      <!-- 
       <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
-        <h3>Customer reviews</h3>
-
-        <!-- Name Field -->
-        <div class="mb-3">
-          <label for="name" class="form-label">Name</label>
-          <input
-            type="text"
-            class="form-control"
-            id="name"
-            formControlName="name"
-            placeholder="Enter your name"
-          />
-        </div>
-
-        <!-- Email Address Field -->
-        <div class="mb-3">
-          <label for="email" class="form-label">Email address</label>
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            formControlName="email"
-            placeholder="Enter your email"
-          />
-        </div>
-
-        <!-- Date of Visit Field -->
-        <div class="mb-3">
-          <label for="date" class="form-label">Date of visit</label>
-          <input
-            type="date"
-            class="form-control"
-            id="date"
-            formControlName="date"
-          />
-        </div>
-
-        <!-- Rating Field -->
+        <h3>Add a new review</h3>
         <div class="mb-3">
           <label class="form-label">Rate your experience</label>
-          <div class="rating-stars">
+          <div class="supaview__rating">
             <i
               class="bi bi-star-fill"
               *ngFor="let star of stars; let i = index"
@@ -293,7 +113,6 @@
           </div>
         </div>
 
-        <!-- Review Textarea -->
         <div class="mb-3">
           <label for="review" class="form-label">Write your review</label>
           <textarea
@@ -305,9 +124,10 @@
           ></textarea>
         </div>
 
-        <!-- Submit Button -->
-        <button type="submit" class="btn badge profile w-100 mt-1">Post review</button>
-      </form>
+        <button type="submit" class="btn badge profile w-100 mt-1">
+          Submit review
+        </button>
+      </form> -->
     </div>
   </div>
 

@@ -1,49 +1,62 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { CommonService } from 'src/app/shared/services';
 
 @Component({
   selector: 'oln-card-detail',
   templateUrl: './card-detail.component.html',
-  styleUrls: ['./card-detail.component.scss']
+  styleUrls: ['./card-detail.component.scss'],
 })
-
-
-
 export class CardDetailComponent {
-
   reviewForm: FormGroup;
-    stars = Array(5).fill(0); 
-    rating = 0; 
+  stars = Array(5).fill(0);
+  rating = 0;
+  loader = true;
+  starrs = Array(5).fill(0);
+  customerRating = 0;
+  data: any;
 
-    
-    starrs = Array(5).fill(0); 
-    customerRating = 0;
-
-  constructor(private fb:FormBuilder){
-      // Initialize the form group with form controls
-      this.reviewForm = this.fb.group({
-        name: [''],
-        email: [''],
-        date: [''],
-        review: [''],
-        customerReview:['']
+  constructor(
+    private fb: FormBuilder,
+    private activatedRoute: ActivatedRoute,
+    private service: CommonService
+  ) {
+    this.activatedRoute.params.subscribe((params) => {
+      const id = params['id'];
+      this.service.getUserDetails(id).subscribe((value: any) => {
+        this.loader = false;
+        this.data = value?.response;
+        console.log(value);
       });
+      console.log('params', params);
+    });
+    // Initialize the form group with form controls
+    this.reviewForm = this.fb.group({
+      name: [''],
+      email: [''],
+      date: [''],
+      review: [''],
+      customerReview: [''],
+    });
   }
 
   rateExperience(rating: number): void {
-    this.rating = rating; 
+    this.rating = rating;
   }
-  customerReview(customerRating:number):void{
+  customerReview(customerRating: number): void {
     this.customerRating;
   }
 
   onSubmit(): void {
     if (this.reviewForm.valid) {
-      const formData = { ...this.reviewForm.value, rating: this.rating,customerRating: this.customerRating };
+      const formData = {
+        ...this.reviewForm.value,
+        rating: this.rating,
+        customerRating: this.customerRating,
+      };
       console.log('Review Submitted:', formData);
       // Here, you can send the data to your server or display a success message
     }
   }
-
 }
-
