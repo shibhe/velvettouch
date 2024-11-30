@@ -35,6 +35,7 @@ import { ProfileComponent } from './components/features/dashboard/escort/profile
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
+import { ReviewEscortComponent } from './components/features/dashboard/escort/review-escort.component';
 
 @NgModule({
   declarations: [
@@ -61,6 +62,7 @@ import { GlobalInterceptor } from './shared/interceptor';
     LoaderComponent,
     ProfileComponent,
     ImagesComponent,
+   
   ],
   imports: [
     BrowserModule,

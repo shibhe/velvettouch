@@ -1,45 +1,130 @@
+<!-- Inactive page -->
 <div class="container">
-  <div class="row profile">
-    <div class="col-md-3">
-      <div class="profile-sidebar">
-        <div class="profile-userpic">
-          <img
-            src="assets/img/exotic-naked-.jpg"
-            class="img-responsive"
-            alt=""
-          />
-        </div>
-        <div class="profile-usertitle">
-          <div class="profile-usertitle-name">Escort name</div>
-          <div class="profile-usertitle-job">Individual escort</div>
-        </div>
-        <div class="profile-userbuttons">
-          <button type="button" class="btn btn-success btn-sm">
-            Update details
-          </button>
-          <button type="button" class="btn btn-danger btn-sm">Reviews</button>
-        </div>
-
-        <div class="portlet light bordered">
-          <div class="row list-separated profile-stat">
-            <div class="col-md-4 col-sm-4 col-xs-6">
-              <div class="uppercase profile-stat-title">10</div>
-              <div class="uppercase profile-stat-text">Pictures</div>
-            </div>
-            <div class="col-md-4 col-sm-4 col-xs-6">
-              <div class="uppercase profile-stat-title">51</div>
-              <div class="uppercase profile-stat-text">Reviews</div>
-            </div>
-            <div class="col-md-4 col-sm-4 col-xs-6">
-              <div class="uppercase profile-stat-title">61</div>
-              <div class="uppercase profile-stat-text">Uploads</div>
-            </div>
+  <div *ngIf="!isActive" class="inactive-page">
+    <div class="row profile">
+      <div class="col-md-3">
+        <div class="profile-sidebar">
+          <div class="profile-userpic">
+            <img
+              src="assets/img/exotic-naked-.jpg"
+              class="img-responsive"
+              alt=""
+            />
+          </div>
+          <div class="profile-usertitle">
+            <div class="profile-usertitle-name">Escort name</div>
+            <div class="profile-usertitle-job">Individual escort</div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-9">
-      <div class="profile-content">Some user related content goes here...</div>
+      <div class="col-md-9">
+        <div class="profile-content">
+          <section id="inactive-account" class="inactive-account section light-background">
+            <div class="container text-center">
+ 
+              <h1 class="mb-4">Welcome, {{ nickname }}</h1>
+
+              <p class="mb-5">
+                This account is either closed or inactive. Please send a WhatsApp text to
+                activate your account and service.
+              </p>
+              <button class="btn btn-primary d-flex align-items-center justify-content-center mx-auto mt-10" (click)="sendRequest()">
+                <span>Send request</span>
+                <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+
+    <!-- Active Page -->
+    <div *ngIf="isActive" class="active-page text-center">
+      <div class="row profile">
+        <div class="col-md-3">
+          <div class="profile-sidebar">
+            <div class="profile-userpic">
+              <img
+                src="assets/img/exotic-naked-.jpg"
+                class="img-responsive"
+                alt=""
+              />
+            </div>
+            <div class="profile-usertitle">
+              <div class="profile-usertitle-name">Escort  {{ nickname }}</div>
+              <div class="profile-usertitle-job">Individual escort</div>
+            </div>
+            <div class="profile-userbuttons">
+              <button type="button" class="btn btn-success btn-sm">
+                Update details
+              </button>
+              <button type="button" class="btn btn-danger btn-sm"
+              [routerLink]="['../review-escort']">Reviews</button>
+            </div>
+    
+            <div class="portlet light bordered">
+              <div class="row list-separated profile-stat">
+                <div class="col-md-4 col-sm-4 col-xs-6">
+                  <div class="uppercase profile-stat-title">10</div>
+                  <div class="uppercase profile-stat-text">Pictures</div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-6">
+                  <div class="uppercase profile-stat-title">51</div>
+                  <div class="uppercase profile-stat-text">Reviews</div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-6">
+                  <div class="uppercase profile-stat-title">61</div>
+                  <div class="uppercase profile-stat-text">Uploads</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+          <div class="profile-content">
+            <h1>Welcome  {{ nickname }}</h1>
+  <h2>Manage user details</h2>
+
+  <div class="row mb-3">
+    <div class="col-3" *ngFor="let image of [1, 2, 3, 4]">
+      <div class="card">
+        <img src="assets/img/exotic-naked-.jpg" class="card-img-top" alt="Image">
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="userDetailsForm" (ngSubmit)="onUpdate()">
+    <div class="row mb-3">
+      <div class="col">
+        <label for="nickname" class="form-label">Nickname</label>
+        <input
+          id="nickname"
+          type="text"
+          class="form-control"
+          formControlName="nickname"
+        />
+      </div>
+      <div class="col">
+        <label for="phoneNumber" class="form-label">Phone number</label>
+        <input
+          id="phoneNumber"
+          type="text"
+          class="form-control"
+          formControlName="phoneNumber"
+        />
+      </div>
+
+          </div>
+          <button type="submit" class="btn btn-primary" [disabled]="userDetailsForm.invalid">
+            Update
+          </button>
+  </form>
+          </div>
+          </div>
+          
+        
+        
+      
+    
+ 
