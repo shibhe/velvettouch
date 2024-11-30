@@ -35,7 +35,6 @@ export class RegisterComponent {
       // message: new FormControl('', [Validators.required]),
       confirm: new FormControl('', [Validators.required]),
     });
-    console.log('form', this.form);
   }
 
   confirmPasswordValidator: ValidatorFn = (
@@ -66,7 +65,6 @@ export class RegisterComponent {
 
   // Register function
   register() {
-    console.log('value', this.form.value);
     this.service.register(this.form.value).subscribe(
       (value) => {
         console.log('response', value);

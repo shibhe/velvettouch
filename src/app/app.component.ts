@@ -8,6 +8,8 @@ import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { filter, map, mergeMap } from 'rxjs/operators';
 import { PopUpModule } from './shared/services';
+import { Store } from '@ngrx/store';
+import { action } from './shared/configs/store';
 
 @Component({
   selector: 'app-root',
@@ -19,12 +21,21 @@ export class AppComponent implements OnInit {
     private router: Router,
     private activeRouter: ActivatedRoute,
     private title: Title,
-    private cd: ChangeDetectorRef,
-    private modal: PopUpModule
+    private _store: Store
   ) {
+    const savedToken = JSON.parse(localStorage.getItem('appState') || '{}');
+    if (savedToken)
+      this._store.dispatch(
+        action({
+          token: savedToken?.token,
+          nickName: savedToken.nickName,
+          phoneNumber: savedToken.phoneNumber,
+          role: savedToken.id,
+          id: savedToken.id,
+        })
+      );
     this.setTitleAndHeading();
     this.getLocation();
-    // this.modal.termsAndConditions();
   }
 
   ngOnInit(): void {}
@@ -73,10 +84,6 @@ export class AppComponent implements OnInit {
         (position) => {
           if (position) {
             console.log('Latitude: ' + position);
-            // this.lat = position.coords.latitude;
-            // this.lng = position.coords.longitude;
-            // console.log(this.lat);
-            // console.log(this.lat);
           }
         },
         (error) => console.log(error)
@@ -87,8 +94,8 @@ export class AppComponent implements OnInit {
   }
 
   // How to make disable right click function in the application
- // @HostListener('contextmenu', ['$event'])
+  // @HostListener('contextmenu', ['$event'])
   onRightClick(event: any) {
-   // event.preventDefault();
+    // event.preventDefault();
   }
 }

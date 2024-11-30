@@ -27,9 +27,7 @@ export class CardDetailComponent {
       this.service.getUserDetails(id).subscribe((value: any) => {
         this.loader = false;
         this.data = value?.response;
-        console.log(value);
       });
-      console.log('params', params);
     });
     // Initialize the form group with form controls
     this.reviewForm = this.fb.group({
@@ -55,7 +53,6 @@ export class CardDetailComponent {
         rating: this.rating,
         customerRating: this.customerRating,
       };
-      console.log('Review Submitted:', formData);
       // Here, you can send the data to your server or display a success message
     }
   }

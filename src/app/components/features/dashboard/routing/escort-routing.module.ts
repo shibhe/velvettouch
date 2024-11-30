@@ -1,6 +1,6 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
-import { EscortComponent, ProfileComponent } from '../escort';
+import { EscortComponent } from '../escort';
 import { EscortRoleGuard } from 'src/app/shared/guard';
 
 const routes: Routes = [

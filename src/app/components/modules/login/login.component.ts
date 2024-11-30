@@ -43,22 +43,21 @@ export class LoginComponent {
         this.success = response.success;
         if (this.success) {
           const user = this.decodeToken(response?.response?.token);
-
-          this._store.dispatch(
-            action({
-              token: response?.response?.token,
-              nickName: user.nickname,
-              phoneNumber: user.phoneNumber,
-              role: user.role,
-              id: user.userId,
-            })
-          );
-          const route = user.role == 'admin' ? 'oln/dashboard' : 'oln/dashboard';
+          const userDetail = {
+            token: response?.response?.token,
+            nickName: user.nickname,
+            phoneNumber: user.phoneNumber,
+            role: user.role,
+            id: user.userId,
+          };
+          localStorage.setItem('appState', JSON.stringify(userDetail));
+          this._store.dispatch(action(userDetail));
+          const route =
+            user.role == 'admin' ? 'oln/dashboard' : 'oln/dashboard';
           this.router.navigate([`${route}`]);
         }
       },
       (error) => {
-        console.log(error);
         this.success = false;
         this.message =
           error?.error?.message ||

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { homeMenu } from 'src/app/shared/model/data';
 
 @Component({
   selector: 'oln-home',
@@ -8,12 +9,12 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class HomeComponent {
   escortList = [];
+  homeMenu = homeMenu
   loader = true;
   pages: any;
   currentPage: any;
 
   constructor(private activatedRoute: ActivatedRoute) {
-    console.log(this.activatedRoute.snapshot.data['info'])
     this.escortList = this.activatedRoute.snapshot.data['info']?.response;
     this.pages =  this.activatedRoute.snapshot.data['info'].meta?.totalPages
     this.currentPage =  this.activatedRoute.snapshot.data['info'].meta?.currentPage

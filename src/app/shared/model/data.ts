@@ -6,3 +6,63 @@ export const fetishEscorts = [
 ];
 
 export const cities = [{}];
+
+export const escortMenu = [
+  {
+    name: 'Manage',
+    url: '../dashboard',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+  {
+    name: 'Users',
+    url: '../users',
+    icon: 'bi bi-card-list',
+    showTab: true,
+  },
+  {
+    name: 'Reviews',
+    url: '../review',
+    icon: 'bi bi-card-list',
+    showTab: true,
+  },
+  {
+    name: 'Logout',
+    url: '../home',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+];
+
+export const homeMenu = [
+  {
+    name: 'Register',
+    url: '../register',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+  {
+    name: 'Login',
+    url: '../login',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+  {
+    name: 'Terms and conditions',
+    url: '../terms-and-conditions',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+  {
+    name: 'Disclaimer',
+    url: '../disclaimer',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+  {
+    name: 'Contact us',
+    url: '../contact-us',
+    icon: 'bi bi-card-list',
+    showTab: false,
+  },
+];

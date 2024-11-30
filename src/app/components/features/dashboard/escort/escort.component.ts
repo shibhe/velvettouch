@@ -1,39 +1,60 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { escortMenu } from 'src/app/shared/model/data';
 
 @Component({
   selector: 'oln-escort',
   templateUrl: './escort.component.html',
   styleUrls: ['./escort.component.scss'],
 })
-
-
 export class EscortComponent {
   userDetailsForm: FormGroup;
+  data = {
+    phoneNumber: '',
+    nickName: '',
+  };
+  isActive = true;
+  escortMenu = escortMenu;
+  isUpdate = false;
 
-  constructor(private activatedRoute: ActivatedRoute,private fb: FormBuilder) {
-    console.log('actived route', this.activatedRoute,);
-    // this.escortList = this.activatedRoute.snapshot.data['info']?.response;
-    // this.loader = this.activatedRoute.snapshot.data['info'].loader;
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private fb: FormBuilder,
+    private _store: Store
+  ) {
+    this._store.subscribe((store: any) => {
+      this.data = {
+        nickName: store.state.nickName,
+        phoneNumber: store.state.phoneNumber,
+      };
+    });
     this.userDetailsForm = this.fb.group({
-      nickname: ['Nick name', Validators.required],
-      phoneNumber: ['011111111', [Validators.required, Validators.pattern(/^\d{10}$/)]]
+      nickname: [this.data.nickName, Validators.required],
+      phoneNumber: [
+        this.data.phoneNumber,
+        [Validators.required, Validators.pattern(/^\d{10}$/)],
+      ],
     });
   }
-  nickname: string = 'nickname'; 
 
   onUpdate() {
+    this.isUpdate = !this.isUpdate;
     if (this.userDetailsForm.valid) {
       console.log('Updated details:', this.userDetailsForm.value);
     }
   }
 
   sendRequest() {
-    // Logic to send the activation request
-    console.log('Send activation request clicked!');
+    const phoneNumber = '+27686494265';
+    const message =
+      'Thank you for contacting one luxery nights! Please let us know how we can help you.';
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+    window.open(url, '_blank');
   }
-  isActive: boolean = false; // Default state: inactive
 
   // Toggle between active and inactive states
   toggleStatus(): void {

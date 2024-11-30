@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Store, StoreModule } from '@ngrx/store';
-import { tokenReducer } from './app-state.store';
+import { tokenReducer } from '.';
 
 @NgModule({
   imports: [StoreModule.forRoot({ state: tokenReducer })],
