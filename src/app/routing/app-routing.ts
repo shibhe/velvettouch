@@ -9,6 +9,7 @@ import {
   TermsAndConditionsComponent,
 } from '../shared/components';
 import { UserResolver } from '../shared/resolver';
+import { ReviewEscortComponent } from '../components/features/dashboard/escort/review-escort.component';
 
 export const routes: Routes = [
   {
@@ -31,11 +32,17 @@ export const routes: Routes = [
         redirectTo: '/home',
         pathMatch: 'full',
       },
+      
       {
         path: 'home',
         resolve: { info: GlobalResolver },
         component: HomeComponent,
         data: { title: 'Home | One luxury night' },
+      },
+      {
+        path: 'review-escort',
+        component: ReviewEscortComponent,
+        data: { title: 'Review | One luxury night' },
       },
       {
         path: 'login',
