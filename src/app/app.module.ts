@@ -11,7 +11,7 @@ import {
   HomeComponent,
 } from './components/features';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { LoginComponent, RegisterComponent } from './components/modules';
+import { DisclaimerComponent, LoginComponent, RegisterComponent } from './components/modules';
 import {
   PaginationComponent,
   TableComponent,
@@ -62,7 +62,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort/re
     LoaderComponent,
     ProfileComponent,
     ImagesComponent,
-   
+    DisclaimerComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,7 +1,15 @@
 <oln-nav></oln-nav>
-<main class="mb-5">
-  <div class="container container-main overview">
-    <router-outlet></router-outlet>
+<div class="row">
+  <div class="col-md-3 mb-3">
+    <oln-sidebar [menus]="homeMenu"></oln-sidebar>
   </div>
-</main>
+  <div class="col-md-9">
+    <main class="mb-5">
+      <div class="container container-main overview">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
+
 <onl-footer></onl-footer>

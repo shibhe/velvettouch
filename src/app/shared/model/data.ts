@@ -37,31 +37,31 @@ export const escortMenu = [
 export const homeMenu = [
   {
     name: 'Register',
-    url: '../register',
+    url: './register',
     icon: 'bi bi-card-list',
     showTab: false,
   },
   {
     name: 'Login',
-    url: '../login',
+    url: './login',
     icon: 'bi bi-card-list',
     showTab: false,
   },
   {
     name: 'Terms and conditions',
-    url: '../terms-and-conditions',
+    url: './terms-and-conditions',
     icon: 'bi bi-card-list',
     showTab: false,
   },
   {
     name: 'Disclaimer',
-    url: '../disclaimer',
+    url: './disclaimer',
     icon: 'bi bi-card-list',
     showTab: false,
   },
   {
     name: 'Contact us',
-    url: '../contact-us',
+    url: './contact-us',
     icon: 'bi bi-card-list',
     showTab: false,
   },

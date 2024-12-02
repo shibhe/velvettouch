@@ -3,7 +3,11 @@ import { MainComponent } from '../shared/components/main/main.component';
 import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
 import { EscortRoleGuard } from '../shared/guard/escort-role.guard';
-import { LoginComponent, RegisterComponent } from '../components/modules';
+import {
+  DisclaimerComponent,
+  LoginComponent,
+  RegisterComponent,
+} from '../components/modules';
 import {
   CardDetailComponent,
   TermsAndConditionsComponent,
@@ -32,7 +36,7 @@ export const routes: Routes = [
         redirectTo: '/home',
         pathMatch: 'full',
       },
-      
+
       {
         path: 'home',
         resolve: { info: GlobalResolver },
@@ -53,6 +57,11 @@ export const routes: Routes = [
         path: 'register',
         component: RegisterComponent,
         data: { title: 'Register | One luxury night' },
+      },
+      {
+        path: 'disclaimer',
+        component: DisclaimerComponent,
+        data: { title: 'Disclaimer | One luxury night' },
       },
       {
         path: 'escorts-details/:id',

@@ -1,9 +1,7 @@
 <oln-loader *ngIf="loader"></oln-loader>
 <div class="row" *ngIf="!loader">
-  <div class="col-md-3">
-    <oln-sidebar [menus]="homeMenu"></oln-sidebar>
-  </div>
-  <div class="col-md-9">
+
+  <div class="col-md-12">
     <div class="container section-title mb-3" data-aos="fade-up">
       <h2 style="color: white;">
         All escorts: <span>{{ escortList?.length }}</span>
