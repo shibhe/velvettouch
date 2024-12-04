@@ -11,5 +11,4 @@ export * from './pop-up/pop-up.component';
 export * from './radio/radio.component';
 export * from './sidebar/sidebar.component';
 export * from './table/table.component';
-export * from './terms-and-conditions/terms-and-conditions.component';
 export * from './top-escorts/top-escorts.component';

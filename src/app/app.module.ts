@@ -12,9 +12,11 @@ import {
 } from './components/features';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {
+  ContactUsComponent,
   DisclaimerComponent,
   LoginComponent,
   RegisterComponent,
+  TermsAndConditionsComponent,
 } from './components/modules';
 import {
   PaginationComponent,
@@ -25,7 +27,6 @@ import {
   CardDetailComponent,
   SidebarComponent,
   ActionButtonsComponent,
-  TermsAndConditionsComponent,
   NavComponent,
   MainComponent,
   TopEscortsComponent,
@@ -66,6 +67,7 @@ import { GlobalInterceptor } from './shared/interceptor';
     ProfileComponent,
     ImagesComponent,
     DisclaimerComponent,
+    ContactUsComponent
   ],
   imports: [
     BrowserModule,

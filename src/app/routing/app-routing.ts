@@ -4,13 +4,14 @@ import { HomeComponent } from '../components/features/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
 import { EscortRoleGuard } from '../shared/guard/escort-role.guard';
 import {
+  ContactUsComponent,
   DisclaimerComponent,
   LoginComponent,
   RegisterComponent,
+  TermsAndConditionsComponent,
 } from '../components/modules';
 import {
   CardDetailComponent,
-  TermsAndConditionsComponent,
 } from '../shared/components';
 import { UserResolver } from '../shared/resolver';
 import { ReviewEscortComponent } from '../components/features/dashboard/escort/review-escort.component';
@@ -60,6 +61,11 @@ export const routes: Routes = [
         path: 'register',
         component: RegisterComponent,
         data: { title: 'Register | VelvetTouch.co.za' },
+      },
+      {
+        path: 'contact-us',
+        component: ContactUsComponent,
+        data: { title: 'Contact Us | VelvetTouch.co.za' },
       },
       {
         path: 'disclaimer',

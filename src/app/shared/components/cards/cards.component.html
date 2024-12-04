@@ -42,11 +42,13 @@
                       item.phoneNumber || "079 539 1243"
                     }}</span>
                   </div>
-                  <!-- <span class="px-3 text-black-50">/</span>
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-person"></i>
-                    <span class="ps-2">{{ item.age }} years</span>
-                  </div> -->
+                  <ng-container *ngIf="item.usersNumber">
+                    <span class="px-3 text-black-50">/</span>
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-people"></i>
+                      <span class="ps-2">{{ item.usersNumber }}</span>
+                    </div>
+                  </ng-container>
                 </div>
 
                 <hr />
