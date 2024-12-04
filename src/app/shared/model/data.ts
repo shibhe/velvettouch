@@ -38,19 +38,19 @@ export const homeMenu = [
   {
     name: 'Register',
     url: './register',
-    icon: 'bi bi-card-list',
+    icon: 'bi bi-plus-circle',
     showTab: false,
   },
   {
     name: 'Login',
     url: './login',
-    icon: 'bi bi-card-list',
+    icon: 'bi bi-person',
     showTab: false,
   },
   {
     name: 'Terms and conditions',
     url: './terms-and-conditions',
-    icon: 'bi bi-card-list',
+    icon: 'bi bi-briefcase',
     showTab: false,
   },
   {
@@ -62,7 +62,7 @@ export const homeMenu = [
   {
     name: 'Contact us',
     url: './contact-us',
-    icon: 'bi bi-card-list',
+    icon: 'bi bi-telephone',
     showTab: false,
   },
 ];

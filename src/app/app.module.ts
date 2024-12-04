@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -11,7 +11,11 @@ import {
   HomeComponent,
 } from './components/features';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { DisclaimerComponent, LoginComponent, RegisterComponent } from './components/modules';
+import {
+  DisclaimerComponent,
+  LoginComponent,
+  RegisterComponent,
+} from './components/modules';
 import {
   PaginationComponent,
   TableComponent,
@@ -35,7 +39,6 @@ import { ProfileComponent } from './components/features/dashboard/escort/profile
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
-import { ReviewEscortComponent } from './components/features/dashboard/escort/review-escort.component';
 
 @NgModule({
   declarations: [
@@ -78,6 +81,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort/re
     GlobalResolver,
     UserResolver,
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
   ],
   bootstrap: [AppComponent],
 })

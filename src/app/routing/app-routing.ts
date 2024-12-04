@@ -18,18 +18,21 @@ import { ReviewEscortComponent } from '../components/features/dashboard/escort/r
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'terms-and-conditions',
+    redirectTo: 'landing',
     pathMatch: 'full',
   },
   {
-    path: 'terms-and-conditions',
+    path: 'landing',
     component: TermsAndConditionsComponent,
-    data: { title: 'Terms and condtions | One luxury night' },
+    data: {
+      title:
+        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
+    },
   },
   {
     path: 'oln',
     component: MainComponent,
-    data: { title: 'Home | One luxury night' },
+    data: { title: 'Home | VelvetTouch.co.za' },
     children: [
       {
         path: '',
@@ -41,36 +44,36 @@ export const routes: Routes = [
         path: 'home',
         resolve: { info: GlobalResolver },
         component: HomeComponent,
-        data: { title: 'Home | One luxury night' },
+        data: { title: 'Home | VelvetTouch.co.za' },
       },
       {
         path: 'review-escort',
         component: ReviewEscortComponent,
-        data: { title: 'Review | One luxury night' },
+        data: { title: 'Review | VelvetTouch.co.za' },
       },
       {
         path: 'login',
         component: LoginComponent,
-        data: { title: 'Login | One luxury night' },
+        data: { title: 'Login | VelvetTouch.co.za' },
       },
       {
         path: 'register',
         component: RegisterComponent,
-        data: { title: 'Register | One luxury night' },
+        data: { title: 'Register | VelvetTouch.co.za' },
       },
       {
         path: 'disclaimer',
         component: DisclaimerComponent,
-        data: { title: 'Disclaimer | One luxury night' },
+        data: { title: 'Disclaimer | VelvetTouch.co.za' },
       },
       {
         path: 'escorts-details/:id',
         component: CardDetailComponent,
-        data: { title: 'Register | One luxury night' },
+        data: { title: 'Register | VelvetTouch.co.za' },
       },
       {
         path: 'admin',
-        data: { title: 'Admin | One luxury night', role: ['admin'] },
+        data: { title: 'Admin | VelvetTouch.co.za', role: ['admin'] },
         loadChildren: () =>
           import(
             '../components/features/dashboard/routing/admin-routing.module'
@@ -78,7 +81,7 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        data: { title: 'Dashboard | One luxury night', role: ['user'] },
+        data: { title: 'Dashboard | VelvetTouch.co.za', role: ['user'] },
         resolve: { info: UserResolver },
         canActivate: [EscortRoleGuard],
         loadChildren: () =>
@@ -88,9 +91,12 @@ export const routes: Routes = [
       },
     ],
   },
-  // {
-  //   path: '**',
-  //   component: TermsAndConditionsComponent,
-  //   data: { title: 'Terms and condtions | One luxury night' },
-  // },
+  {
+    path: '**',
+    component: TermsAndConditionsComponent,
+    data: {
+      title:
+        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
+    },
+  },
 ];
