@@ -1,6 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Config } from '../configs/app-config';
+import { Store } from '@ngrx/store';
+import { action, initialState } from '../configs/store';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +10,7 @@ import { Config } from '../configs/app-config';
 export class CommonService {
   params = new HttpParams();
   baseUrl: any;
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private _store: Store) {
     this.baseUrl = Config.baseUrl;
   }
 
@@ -27,6 +29,20 @@ export class CommonService {
 
   login(payload: any) {
     return this.http.post(`${this.baseUrl}Auth/authenticate`, payload);
+  }
+
+  logout() {
+    localStorage.clear();
+    sessionStorage.clear();
+    this._store.dispatch(
+      action({
+        token: '',
+        nickName: '',
+        phoneNumber: '',
+        role: '',
+        id: '',
+      })
+    );
   }
 
   register(payload: any) {

@@ -40,6 +40,7 @@ import { ProfileComponent } from './components/features/dashboard/escort/profile
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
+import { PermissionDirective } from './shared/directives/permission.directive';
 
 @NgModule({
   declarations: [
@@ -67,7 +68,8 @@ import { GlobalInterceptor } from './shared/interceptor';
     ProfileComponent,
     ImagesComponent,
     DisclaimerComponent,
-    ContactUsComponent
+    ContactUsComponent,
+    PermissionDirective
   ],
   imports: [
     BrowserModule,
@@ -78,6 +80,7 @@ import { GlobalInterceptor } from './shared/interceptor';
     NgbModule,
     PopUpModule,
   ],
+  exports: [],
   providers: [
     CommonService,
     GlobalResolver,
