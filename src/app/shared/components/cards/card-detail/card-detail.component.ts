@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -20,14 +20,20 @@ export class CardDetailComponent {
   constructor(
     private fb: FormBuilder,
     private activatedRoute: ActivatedRoute,
-    private service: CommonService
+    private service: CommonService,
+    private router: Router
   ) {
     this.activatedRoute.params.subscribe((params) => {
       const id = params['id'];
-      this.service.getUserDetails(id).subscribe((value: any) => {
-        this.loader = false;
-        this.data = value?.response;
-      });
+      this.service.getUserDetails(id).subscribe(
+        (value: any) => {
+          this.loader = false;
+          this.data = value?.response;
+        },
+        (error) => {
+          //this.router.navigate(['../home']);
+        }
+      );
     });
     // Initialize the form group with form controls
     this.reviewForm = this.fb.group({

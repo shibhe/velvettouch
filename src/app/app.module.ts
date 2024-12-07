@@ -4,7 +4,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonService, PopUpModule } from './shared/services';
+import { CommonService, PopUpModule, ToastService } from './shared/services';
 import {
   AdminComponent,
   EscortComponent,
@@ -69,7 +69,7 @@ import { PermissionDirective } from './shared/directives/permission.directive';
     ImagesComponent,
     DisclaimerComponent,
     ContactUsComponent,
-    PermissionDirective
+    PermissionDirective,
   ],
   imports: [
     BrowserModule,
@@ -87,6 +87,7 @@ import { PermissionDirective } from './shared/directives/permission.directive';
     UserResolver,
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
     { provide: LocationStrategy, useClass: HashLocationStrategy },
+    ToastService,
   ],
   bootstrap: [AppComponent],
 })

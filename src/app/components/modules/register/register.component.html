@@ -10,34 +10,11 @@
           <form>
             <div class="row gy-4">
               <div class="col-md-12">
-                <select
-                  class="form-select"
-                  required
-                  formControlName="type"
-                  aria-label="Default select example"
-                >
-                  <option selected value="" disabled>Select type</option>
-                  <option value="1">Individual</option>
-                  <option value="2">Bulk users</option>
-                </select>
-                <div
-                  *ngIf="
-                    f['type'].invalid && (f['type'].dirty || f['type'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['type'].errors?.['required']">
-                    Type is required.
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-12">
                 <input
                   type="text"
                   name="name"
                   class="form-control"
-                  placeholder="Nickname"
+                  placeholder="Profile/Nick name"
                   formControlName="nickName"
                   required
                 />
@@ -49,7 +26,7 @@
                   class="text-danger"
                 >
                   <div *ngIf="f['nickName'].errors?.['required']">
-                    Nickname is required.
+                    Profile/Nick name is required.
                   </div>
                 </div>
               </div>
@@ -107,62 +84,15 @@
                   </div>
                 </div>
               </div>
-
-              <!-- <div class="col-6">
+              <div class="col-md-12">
                 <input
-                  [type]="confirmTogglePassword ? 'text' : 'password'"
+                  type="text"
                   class="form-control"
-                  name="confirmPassword"
-                  placeholder="Confirm password"
-                  formControlName="confirmPassword"
-                  required
+                  name="referralPhoneNumber"
+                  placeholder="Referral phone number"
+                  formControlName="referralPhoneNumber"
                 />
-                <span
-                  toggle="#password-field"
-                  class="bi bi-eye field-icon toggle-password"
-                  (click)="confirmToggle()"
-                  [ngClass]="{
-                    'bi-eye-slash': confirmTogglePassword,
-                    'bi-eye': !confirmTogglePassword
-                  }"
-                ></span>
-                <div
-                  *ngIf="
-                    f['confirmPassword'].invalid &&
-                    (f['confirmPassword'].dirty || f['confirmPassword'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['confirmPassword'].errors?.['required']">
-                    Confirm password is required.
-                  </div>
-                  <div *ngIf="f['confirmPassword'].errors?.['PasswordNoMatch']">
-                    Password does not match.
-                  </div>
-                </div>
-              </div> -->
-
-              <!-- <div class="col-12">
-                <textarea
-                  class="form-control"
-                  name="message"
-                  rows="6"
-                  placeholder="Message"
-                  formControlName="message"
-                  required
-                ></textarea>
-                <div
-                  *ngIf="
-                    f['message'].invalid &&
-                    (f['message'].dirty || f['message'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['message'].errors?.['required']">
-                    Message is required.
-                  </div>
-                </div>
-              </div> -->
+              </div>
 
               <div class="col-12 d-flex justify-content-start">
                 <oln-checkbox

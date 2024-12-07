@@ -1,3 +1,5 @@
+import { environment } from 'src/environment/environment';
+
 export const Config = {
-  baseUrl: 'https://ctbusinesssolutions.co.za/api/',
+  baseUrl: environment.apiUrl,
 };

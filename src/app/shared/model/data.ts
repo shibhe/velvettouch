@@ -47,12 +47,12 @@ export const homeMenu = [
     icon: 'bi bi-person',
     showTab: false,
   },
-  {
-    name: 'Terms and conditions',
-    url: './terms-and-conditions',
-    icon: 'bi bi-briefcase',
-    showTab: false,
-  },
+  // {
+  //   name: 'Terms and conditions',
+  //   url: './terms-and-conditions',
+  //   icon: 'bi bi-briefcase',
+  //   showTab: false,
+  // },
   {
     name: 'Disclaimer',
     url: './disclaimer',

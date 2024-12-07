@@ -10,6 +10,7 @@ import { filter, map, mergeMap } from 'rxjs/operators';
 import { PopUpModule } from './shared/services';
 import { Store } from '@ngrx/store';
 import { action } from './shared/configs/store';
+import { homeMenu } from './shared/model';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ import { action } from './shared/configs/store';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
+  homeMenu = homeMenu;
   constructor(
     private router: Router,
     private activeRouter: ActivatedRoute,
@@ -35,7 +37,7 @@ export class AppComponent implements OnInit {
         })
       );
     this.setTitleAndHeading();
-    this.getLocation();
+    // this.getLocation();
   }
 
   ngOnInit(): void {}
@@ -93,7 +95,6 @@ export class AppComponent implements OnInit {
     }
   }
 
-  // How to make disable right click function in the application
   // @HostListener('contextmenu', ['$event'])
   onRightClick(event: any) {
     // event.preventDefault();

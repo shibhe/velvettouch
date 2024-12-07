@@ -20,12 +20,9 @@ export class PermissionDirective implements OnDestroy {
   ) {}
 
   // how to use in your html *hasPermission="'admin'"
-  @Input('hasPermission') set hasPermission(role: any) {
+  @Input('hasPermission') set hasPermission(roles: any[]) {
     this._store.pipe(takeUntil(this.onDestroy$)).subscribe((user: any) => {
-      if (
-        this.replaceWhiteSpaces(user?.state?.role) ===
-        this.replaceWhiteSpaces(role)
-      ) {
+      if (roles?.includes(user?.state?.role)) {
         this.viewContainer.createEmbeddedView(this.templateRef);
       } else {
         this.viewContainer.clear();
