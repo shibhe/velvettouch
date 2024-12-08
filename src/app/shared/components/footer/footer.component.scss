@@ -1,13 +1,17 @@
 .footer-bottom {
-  min-height: 30px;
-  width: 100%;
+  position: absolute;
+  bottom: 0;
+  width: 90%;
+  height: 2.5rem;  
 }
+
 .copyright {
   color: #fff;
   line-height: 30px;
   min-height: 30px;
   padding: 7px 0;
 }
+
 .design {
   color: #fff;
   line-height: 30px;
@@ -15,6 +19,7 @@
   padding: 7px 0;
   text-align: right;
 }
+
 .design a {
   color: #fff;
 }
