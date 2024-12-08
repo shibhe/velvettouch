@@ -9,6 +9,7 @@ import {
   ValidatorFn,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Regex } from 'src/app/shared/model';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -21,19 +22,31 @@ export class RegisterComponent {
   togglePassword = false;
   confirmTogglePassword = false;
 
-  constructor(private fb: FormBuilder, private service: CommonService, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private service: CommonService,
+    private router: Router
+  ) {
     this.form = this.fb.group({
+      type: new FormControl('1'),
       nickName: new FormControl('', [Validators.required]),
-      type: new FormControl('', [Validators.required]),
       phoneNumber: new FormControl('', [
         Validators.required,
-        Validators.pattern(/^(\+|0)/),
+        Validators.pattern(/^(\+27|0)\d{9}/),
         Validators.minLength(10),
         Validators.maxLength(15),
       ]),
-      password: new FormControl('', [Validators.required]),
-      referralPhoneNumber: new FormControl(''),
-      // message: new FormControl('', [Validators.required]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        ),
+      ]),
+      referralPhoneNumber: new FormControl('', [
+        Validators.pattern(/^(\+27|0)\d{9}/),
+        Validators.minLength(10),
+        Validators.maxLength(15),
+      ]),
       confirm: new FormControl('', [Validators.required]),
     });
   }
@@ -51,7 +64,7 @@ export class RegisterComponent {
   get f() {
     return this.form.controls;
   }
-  // Toggle password visibility
+
   toggle() {
     this.togglePassword = !this.togglePassword;
   }
@@ -62,18 +75,13 @@ export class RegisterComponent {
 
   resultEvt(event: any) {
     this.form.get('confirm')?.setValue(event);
-    const route = `oln/disclaimer`
-    const url = this.router.serializeUrl(
-      this.router.createUrlTree([route])
-    );
-    window.open(url, '_blank');
   }
 
   // Register function
   register() {
     this.service.register(this.form.value).subscribe(
       (value) => {
-        console.log('response', value);
+        this.form.reset();
       },
       (error) => {
         console.log(error);

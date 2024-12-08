@@ -1,7 +1,13 @@
 <form [formGroup]="form">
   <div class="form-checkbox">
     <div class="form-group">
-      <input type="checkbox" id="html" formControlName="globalName" required />
+      <input
+        type="checkbox"
+        id="html"
+        routerLinkActive="router-link-active"
+        formControlName="globalName"
+        required
+      />
       <label for="html">{{ label }}</label>
     </div>
     <div

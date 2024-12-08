@@ -32,7 +32,12 @@ export class LoginComponent {
     private activatedRoute: ActivatedRoute
   ) {
     this.form = this.fb.group({
-      password: new FormControl('', [Validators.required]),
+      password: new FormControl('', [
+        Validators.required,
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        ),
+      ]),
       username: new FormControl('', [Validators.required]),
     });
   }
@@ -49,6 +54,7 @@ export class LoginComponent {
             phoneNumber: user.phoneNumber,
             role: user.role,
             id: user.userId,
+            isActive: user.isActive,
           };
           localStorage.setItem('appState', JSON.stringify(userDetail));
           this._store.dispatch(action(userDetail));

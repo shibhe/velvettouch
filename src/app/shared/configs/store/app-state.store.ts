@@ -6,6 +6,7 @@ export interface AppState {
   phoneNumber?: string;
   role?: string;
   id: any;
+  isActive: boolean;
 }
 
 export const action = createAction(
@@ -16,6 +17,7 @@ export const action = createAction(
     phoneNumber: string;
     role: string;
     id: any;
+    isActive: boolean;
   }>()
 );
 
@@ -25,11 +27,12 @@ export const initialState: AppState = {
   phoneNumber: '',
   role: '',
   id: '',
+  isActive: false,
 };
 
 export const tokenReducer = createReducer(
   initialState,
-  on(action, (state, { token, nickName, phoneNumber, role, id }) => {
+  on(action, (state, { token, nickName, phoneNumber, role, id, isActive }) => {
     return {
       ...state,
       token: token,
@@ -37,6 +40,7 @@ export const tokenReducer = createReducer(
       phoneNumber: phoneNumber,
       role: role,
       id: id,
+      isActive: false,
     };
   })
 );

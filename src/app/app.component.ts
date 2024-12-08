@@ -34,6 +34,7 @@ export class AppComponent implements OnInit {
           phoneNumber: savedToken.phoneNumber,
           role: savedToken.id,
           id: savedToken.id,
+          isActive: savedToken.isActive
         })
       );
     this.setTitleAndHeading();

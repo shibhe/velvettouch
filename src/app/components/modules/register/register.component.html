@@ -50,6 +50,9 @@
                   <div *ngIf="f['phoneNumber'].errors?.['required']">
                     Phone number is required.
                   </div>
+                  <div *ngIf="f['phoneNumber'].errors?.['pattern']">
+                    The phone number is invalid
+                  </div>
                 </div>
               </div>
 
@@ -82,6 +85,11 @@
                   <div *ngIf="f['password'].errors?.['required']">
                     Password is required.
                   </div>
+                  <div *ngIf="f['password'].errors?.['pattern']">
+                    Password must be at least 8 characters long, contain an
+                    uppercase letter, a lowercase letter, a number, and a
+                    special character.
+                  </div>
                 </div>
               </div>
               <div class="col-md-12">
@@ -92,6 +100,18 @@
                   placeholder="Referral phone number"
                   formControlName="referralPhoneNumber"
                 />
+                <div
+                  *ngIf="
+                    f['referralPhoneNumber'].invalid &&
+                    (f['referralPhoneNumber'].dirty ||
+                      f['referralPhoneNumber'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['referralPhoneNumber'].errors?.['pattern']">
+                    The phone number is invalid
+                  </div>
+                </div>
               </div>
 
               <div class="col-12 d-flex justify-content-start">

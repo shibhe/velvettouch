@@ -14,20 +14,18 @@ export class EscortComponent {
   data = {
     phoneNumber: '',
     nickName: '',
+    isActive: false,
   };
   isActive = true;
   escortMenu = escortMenu;
   isUpdate = false;
 
-  constructor(
-    private activatedRoute: ActivatedRoute,
-    private fb: FormBuilder,
-    private _store: Store
-  ) {
+  constructor(private fb: FormBuilder, private _store: Store) {
     this._store.subscribe((store: any) => {
       this.data = {
         nickName: store.state.nickName,
         phoneNumber: store.state.phoneNumber,
+        isActive: store.state.isActive,
       };
     });
     this.userDetailsForm = this.fb.group({
