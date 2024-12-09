@@ -41,6 +41,7 @@ import { ImagesComponent } from './components/features/dashboard/escort/images/i
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
 import { PermissionDirective } from './shared/directives/permission.directive';
+import { GoogleMapsModule } from '@angular/google-maps';
 
 @NgModule({
   declarations: [
@@ -79,6 +80,7 @@ import { PermissionDirective } from './shared/directives/permission.directive';
     ReactiveFormsModule,
     NgbModule,
     PopUpModule,
+    GoogleMapsModule
   ],
   exports: [],
   providers: [

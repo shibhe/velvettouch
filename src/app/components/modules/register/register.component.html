@@ -9,7 +9,31 @@
 
           <form>
             <div class="row gy-4">
-              <div class="col-md-12">
+              <div class="col-md-12 col-sm-12">
+                <div class="address-search">
+                  <input
+                    type="text"
+                    placeholder="Enter an address"
+                    class="form-control"
+                    formControlName="address"
+                    required
+                    #searchInput
+                    (input)="onInputChange(searchInput.value)"
+                  />
+                  <div
+                    *ngIf="
+                      f['address'].invalid &&
+                      (f['address'].dirty || f['address'].touched)
+                    "
+                    class="text-danger"
+                  >
+                    <div *ngIf="f['address'].errors?.['required']">
+                      Address is required.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
                 <input
                   type="text"
                   name="name"
@@ -31,7 +55,7 @@
                 </div>
               </div>
 
-              <div class="col-md-12">
+              <div class="col-md-6 col-sm-12">
                 <input
                   type="text"
                   class="form-control"
@@ -56,7 +80,133 @@
                 </div>
               </div>
 
-              <div class="col-12">
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="hours"
+                  placeholder="Available hours"
+                  formControlName="hours"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['hours'].invalid &&
+                    (f['hours'].dirty || f['hours'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['hours'].errors?.['required']">
+                    Available hours is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="age"
+                  placeholder="Age"
+                  formControlName="age"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['age'].invalid && (f['age'].dirty || f['age'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['age'].errors?.['required']">
+                    Age is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="gender"
+                  placeholder="Gender"
+                  formControlName="gender"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['gender'].invalid &&
+                    (f['gender'].dirty || f['gender'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['gender'].errors?.['required']">
+                    Gender is required.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="bust"
+                  placeholder="Bust"
+                  formControlName="bust"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['bust'].invalid && (f['bust'].dirty || f['bust'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['bust'].errors?.['required']">
+                    Bust is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="hair"
+                  placeholder="Hair color"
+                  formControlName="hair"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['hair'].invalid && (f['hair'].dirty || f['hair'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['hair'].errors?.['required']">
+                    Hair color is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-12">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="eyes"
+                  placeholder="Eyes color"
+                  formControlName="eyes"
+                  required
+                />
+                <div
+                  *ngIf="
+                    f['eyes'].invalid && (f['eyes'].dirty || f['eyes'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['eyes'].errors?.['required']">
+                    Eyes color is required.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 col-sm-12">
                 <input
                   [type]="togglePassword ? 'text' : 'password'"
                   class="form-control"
@@ -92,7 +242,7 @@
                   </div>
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12 col-sm-12">
                 <input
                   type="text"
                   class="form-control"
@@ -113,15 +263,35 @@
                   </div>
                 </div>
               </div>
+              <div class="col-md-12 col-sm-12">
+                <textarea
+                  type="text"
+                  class="form-control"
+                  name="description"
+                  placeholder="Description"
+                  formControlName="description"
+                ></textarea>
+                <div
+                  *ngIf="
+                    f['description'].invalid &&
+                    (f['description'].dirty || f['description'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['description'].errors?.['required']">
+                    Description is required
+                  </div>
+                </div>
+              </div>
 
-              <div class="col-12 d-flex justify-content-start">
+              <div class="col-md-12 col-sm-12 d-flex justify-content-start">
                 <oln-checkbox
                   [label]="'I agree to and accept the terms and conditions'"
                   [errorMessage]="'Confirm is required.'"
                   (resultEvt)="resultEvt($event)"
                 ></oln-checkbox>
               </div>
-              <div class="col-12 text-center">
+              <div class="col-md-12 col-sm-12 text-center">
                 <button
                   type="button"
                   class="btn"
