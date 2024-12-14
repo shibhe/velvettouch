@@ -12,6 +12,7 @@ export class CardListComponent {
   escorts = [
     {
       town: 'Pretoria & Centurion Escorts & Strippers',
+      title: 'Escorts & Strippers in Johannesburg',
       city: 'thwane',
       escorts: [
         {
