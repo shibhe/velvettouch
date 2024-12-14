@@ -9,15 +9,16 @@ import { homeMenu } from 'src/app/shared/model/data';
 })
 export class HomeComponent {
   escortList = [];
-  homeMenu = homeMenu
-  loader = true;
+  homeMenu = homeMenu;
+  loader = false;
   pages: any;
   currentPage: any;
 
   constructor(private activatedRoute: ActivatedRoute) {
     this.escortList = this.activatedRoute.snapshot.data['info']?.response;
-    this.pages =  this.activatedRoute.snapshot.data['info'].meta?.totalPages
-    this.currentPage =  this.activatedRoute.snapshot.data['info'].meta?.currentPage
-    this.loader = this.activatedRoute.snapshot.data['info'].loader;
+    this.pages = this.activatedRoute.snapshot.data['info']?.meta?.totalPages;
+    this.currentPage =
+      this.activatedRoute.snapshot.data['info']?.meta?.currentPage;
+    this.loader = this.activatedRoute.snapshot.data['info']?.loader;
   }
 }

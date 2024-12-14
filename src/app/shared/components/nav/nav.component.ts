@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'oln-nav',
   templateUrl: './nav.component.html',
-  styleUrls: ['./nav.component.scss']
+  styleUrls: ['./nav.component.scss'],
 })
 export class NavComponent {
   isToggle = false;
-
+  @Output() evtResult = new EventEmitter();
 
   toggle() {
     this.isToggle = !this.isToggle;
@@ -34,5 +34,9 @@ export class NavComponent {
         });
       });
     }
+  }
+
+  clickEvt(value: any) {
+    this.evtResult.emit(value);
   }
 }

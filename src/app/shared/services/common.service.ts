@@ -9,23 +9,17 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class CommonService {
-  private loggedIn$ = new BehaviorSubject<boolean>(false);
-  token = '';
   params = new HttpParams();
   baseUrl: any;
-  constructor(private http: HttpClient, private _store: Store) {
+  constructor(private http: HttpClient) {
     this.baseUrl = Config.baseUrl;
-    const savedToken = localStorage.getItem('authToken');
-    if (savedToken) {
-      this.token = savedToken;
-      this.loggedIn$.next(true);
-    }
   }
 
-  getUsers(paginator: any) {
+  getUsers(paginator: any, keyword?: any) {
     this.params = new HttpParams()
       .set('pageNumber', paginator?.pageNumber)
       .set('pageSize', paginator?.pageSize);
+    if (keyword) this.params = this.params.set('keywork', keyword);
     return this.http.get(`${this.baseUrl}User/users-list`, {
       params: this.params,
     });
@@ -37,25 +31,6 @@ export class CommonService {
 
   login(payload: any) {
     return this.http.post(`${this.baseUrl}Auth/authenticate`, payload);
-  }
-
-  get isLoggedIn() {
-    return this.loggedIn$.asObservable();
-  }
-
-  logout() {
-    localStorage.clear();
-    sessionStorage.clear();
-    this._store.dispatch(
-      action({
-        token: '',
-        nickName: '',
-        phoneNumber: '',
-        role: '',
-        id: '',
-        isActive: false,
-      })
-    );
   }
 
   register(payload: any) {

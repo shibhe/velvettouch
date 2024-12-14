@@ -1,13 +1,7 @@
-import {
-  Component,
-  OnInit,
-  ChangeDetectorRef,
-  HostListener,
-} from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { filter, map, mergeMap } from 'rxjs/operators';
-import { PopUpModule } from './shared/services';
 import { Store } from '@ngrx/store';
 import { action } from './shared/configs/store';
 import { homeMenu } from './shared/model';
@@ -34,11 +28,10 @@ export class AppComponent implements OnInit {
           phoneNumber: savedToken.phoneNumber,
           role: savedToken.id,
           id: savedToken.id,
-          isActive: savedToken.isActive
+          isActive: savedToken.isActive,
         })
       );
     this.setTitleAndHeading();
-    // this.getLocation();
   }
 
   ngOnInit(): void {}
@@ -96,8 +89,8 @@ export class AppComponent implements OnInit {
     }
   }
 
-  // @HostListener('contextmenu', ['$event'])
+  @HostListener('contextmenu', ['$event'])
   onRightClick(event: any) {
-    // event.preventDefault();
+   // event.preventDefault();
   }
 }

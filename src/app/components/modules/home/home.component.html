@@ -1,0 +1,24 @@
+<oln-loader *ngIf="loader"></oln-loader>
+<div class="row" *ngIf="!loader">
+  <div class="col-md-12">
+    <div class="container section-title mb-3" data-aos="fade-up">
+      <div class="form-group has-search mb-3">
+        <span class="bi bi-search form-control-feedback"></span>
+        <input type="text" class="form-control" placeholder="Search" />
+      </div>
+    </div>
+    <oln-card-list
+      [items]="escortList"
+      [pages]="pages"
+      [currentPage]="currentPage"
+    ></oln-card-list>
+    <!-- <oln-cards
+      [items]="escortList"
+      [pages]="pages"
+      [currentPage]="currentPage"
+    ></oln-cards> -->
+  </div>
+  <!-- <div class="col-md-2">
+    <div class="">Advertisement</div>
+  </div> -->
+</div>

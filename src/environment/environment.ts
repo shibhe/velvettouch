@@ -1,4 +1,4 @@
 export const environment = {
-  production: true,
-  apiUrl: 'https://dev.velvettouch.co.za/api/',
+  production: false,
+  apiUrl: 'http://dev.velvettouch.co.za/api/',
 };

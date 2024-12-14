@@ -1,13 +1,21 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { homeMenu } from '../../model';
+import { AuthService } from '../../services';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
   selector: 'oln-main',
-  standalone: false,
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.css']
+  styleUrls: ['./main.component.css'],
 })
 export class MainComponent {
-  homeMenu = homeMenu
+  isLoggedIn$ = new BehaviorSubject<boolean>(false);
+  homeMenu = homeMenu;
+
+  constructor(public service: AuthService) {
+    this.service.isLoggedIn.subscribe((value) => {
+      console.log('auth', value);
+      this.isLoggedIn$.next(value);
+    });
+  }
 }

@@ -20,59 +20,64 @@
           >
         </li>
         <li class="nav-item rounded">
-          <a class="nav-link" href="#"
-            >Escorts & Strippers by City Areas/Suburbs</a
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'Witbank']"
+            [state]="{ title: 'Escorts & Strippers in Witbank' }"
+            >Escorts in Witbank</a
           >
         </li>
         <li class="nav-item rounded">
-          <a class="nav-link" href="#">Escorts in Witbank</a>
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'Pretoria']"
+            [state]="{ title: 'Escorts & Strippers in Pretoria & Centurion' }"
+            >Escorts in Pretoria</a
+          >
         </li>
         <li class="nav-item rounded">
-          <a class="nav-link" href="#">Escorts in Pretoria</a>
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'johannesburg']"
+            [state]="{ title: 'Escorts & Strippers in Johannesburg' }"
+            >Escorts in Johannesburg</a
+          >
         </li>
         <li class="nav-item rounded">
-          <a class="nav-link" href="#">Escorts in Johannesburg</a>
-        </li>
-        <li class="nav-item rounded">
-          <a class="nav-link" href="#">Escorts in Durban</a>
-        </li>
-        <li class="nav-item rounded">
-          <a class="nav-link" href="#">Other provinces</a>
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'durban']"
+            [state]="{ title: 'Escorts & Strippers in Durban' }"
+            >Escorts in Durban</a
+          >
         </li>
         <!-- <li class="nav-item rounded">
-          <a class="nav-link" href="#">Massage only</a>
-        </li>
-        <li class="nav-item rounded">
-          <a class="nav-link" href="#">Male Escorts</a>
-        </li>
-        <li class="nav-item rounded">
-          <a class="nav-link" href="#">Gay Escorts</a>
-        </li>
-        <li class="nav-item rounded">
-          <a class="nav-link" href="#">Selfies</a>
+          <a class="nav-link" href="#" (click)="clickEvt('Witbank')">Other provinces</a>
         </li> -->
-        <!-- <li class="nav-item dropdown rounded">
+        <li class="nav-item rounded">
           <a
-            class="nav-link dropdown-toggle"
-            href="#"
-            id="navbarDropdown"
-            role="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-            ><i class="bi bi-person-fill me-2"></i>Escorts in Pretoria</a
+            class="nav-link"
+            [routerLink]="['./escorts', 'massage']"
+            [state]="{ title: 'Strictly Massage Only Services' }"
+            >Massage only</a
           >
-          <ul
-            class="dropdown-menu dropdown-menu-end"
-            aria-labelledby="navbarDropdown"
+        </li>
+        <li class="nav-item rounded">
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'male']"
+            [state]="{ title: 'Male Escorts' }"
+            >Male Escorts</a
           >
-            <li><a class="dropdown-item" href="#">Account</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li>
-              <hr class="dropdown-divider" />
-            </li>
-            <li><a class="dropdown-item" href="#">Logout</a></li>
-          </ul>
-        </li> -->
+        </li>
+        <li class="nav-item rounded">
+          <a
+            class="nav-link"
+            [routerLink]="['./escorts', 'gay']"
+            [state]="{ title: 'Gay Escorts' }"
+            >Gay Escorts</a
+          >
+        </li>
       </ul>
     </div>
   </div>

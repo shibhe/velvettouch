@@ -83,8 +83,8 @@ export class RegisterComponent implements OnInit {
     const autocomplete = new google.maps.places.Autocomplete(
       this.searchInput?.nativeElement,
       {
-        types: ['geocode'], // Restrict results to addresses
-        componentRestrictions: { country: 'za' }, // Optional: Restrict to specific country
+        types: ['geocode'],
+        componentRestrictions: { country: 'za' },
       }
     );
 

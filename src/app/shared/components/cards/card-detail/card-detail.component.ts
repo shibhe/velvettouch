@@ -25,6 +25,7 @@ export class CardDetailComponent {
   ) {
     this.activatedRoute.params.subscribe((params) => {
       const id = params['id'];
+      console.log(id)
       this.service.getUserDetails(id).subscribe(
         (value: any) => {
           this.loader = false;

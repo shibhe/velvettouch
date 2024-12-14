@@ -599,3 +599,24 @@ h6 {
 .text-danger {
   text-align: start !important;
 }
+
+.accordion-header,
+.accordion-button,
+.accordion-button:not(.collapsed) {
+  background-color: #e62929;
+}
+
+.accordion-item:first-of-type > .accordion-header .accordion-button {
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+}
+
+.accordion-item {
+  color: unset;
+  background-color: var(--bs-accordion-bg);
+  border: none;
+}
+
+.accordion-button::after {
+  content: unset;
+}

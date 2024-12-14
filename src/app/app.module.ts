@@ -4,7 +4,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { CommonService, PopUpModule, ToastService } from './shared/services';
+import { AuthService, CommonService, PopUpModule, ToastService } from './shared/services';
 import {
   AdminComponent,
   EscortComponent,
@@ -42,6 +42,9 @@ import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
 import { PermissionDirective } from './shared/directives/permission.directive';
 import { GoogleMapsModule } from '@angular/google-maps';
+import { EscortListComponent } from './components/modules/escort-list/escort-list.component';
+import { CardListComponent } from './shared/components/cards/card-list/card-list.component';
+import { DashboardMainComponent } from './components/features/dashboard/dashboard-main/dashboard-main.component';
 
 @NgModule({
   declarations: [
@@ -71,6 +74,9 @@ import { GoogleMapsModule } from '@angular/google-maps';
     DisclaimerComponent,
     ContactUsComponent,
     PermissionDirective,
+    EscortListComponent,
+    CardListComponent,
+    DashboardMainComponent,
   ],
   imports: [
     BrowserModule,
@@ -87,6 +93,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
     CommonService,
     GlobalResolver,
     UserResolver,
+    AuthService,
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     ToastService,
