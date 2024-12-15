@@ -604,6 +604,7 @@ h6 {
 .accordion-button,
 .accordion-button:not(.collapsed) {
   background-color: #e62929;
+  color: var(--surface-color);
 }
 
 .accordion-item:first-of-type > .accordion-header .accordion-button {
