@@ -3,7 +3,7 @@
     class="accordion-item"
     *ngFor="let item of escorts"
     [routerLink]="['../escorts', item.city]"
-    [state]="{ title: item?.title}"
+    [state]="{ title: item?.title }"
   >
     <h2 class="accordion-header" id="headingOne">
       <label class="accordion-button">
@@ -26,7 +26,7 @@
             >
               <div
                 *ngFor="let escort of item.escorts | slice : 0 : 6"
-                class="col-lg-4 col-md-4"
+                class="col-lg-4 col-md-4 col-sm-4"
               >
                 <div class="post-item position-relative h-100">
                   <div class="post-img position-relative overflow-hidden">
