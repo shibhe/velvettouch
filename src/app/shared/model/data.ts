@@ -36,7 +36,7 @@ export const escortMenu = [
 
 export const homeMenu = [
   {
-    name: 'Register',
+    name: 'Register/Sign up',
     url: './register',
     icon: 'bi bi-plus-circle',
     showTab: false,
