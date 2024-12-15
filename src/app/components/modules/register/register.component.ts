@@ -1,4 +1,10 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -9,6 +15,7 @@ import {
   ValidatorFn,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -16,7 +23,8 @@ import { CommonService } from 'src/app/shared/services';
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
 })
-export class RegisterComponent implements OnInit {
+export class RegisterComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
   @ViewChild('searchInput') searchInput!: ElementRef;
   form: FormGroup;
   togglePassword = false;
@@ -138,13 +146,21 @@ export class RegisterComponent implements OnInit {
 
   // Register function
   register() {
-    this.service.register(this.form.value).subscribe(
-      (value) => {
-        this.form.reset();
-      },
-      (error) => {
-        console.log(error);
-      }
-    );
+    this.service
+      .register(this.form.value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (value) => {
+          this.form.reset();
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

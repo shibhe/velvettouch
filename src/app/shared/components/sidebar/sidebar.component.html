@@ -2,8 +2,12 @@
   <ul class="sidebar-nav" id="sidebar-nav">
     <li class="nav-item" *ngFor="let item of menus">
       <ng-container *ngIf="!item?.showTab">
-        <a class="nav-link collapsed" [routerLink]="item?.url">
-          <i [class]="item?.icon"></i>
+        <a
+          class="nav-link collapsed"
+          [routerLink]="item?.param ? [item?.url, item?.param] : item?.url"
+          [state]="{ title: item?.title }"
+        >
+          <i [class]="item?.icon" style="color: green;"></i>
           <span>{{ item?.name }}</span>
         </a>
       </ng-container>

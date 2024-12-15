@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -12,13 +12,15 @@ import {
 } from '../../../shared/configs/store/app-state.store';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'oln-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent {
+export class LoginComponent implements OnDestroy {
+  private destroy$ = new Subject<void>();
   form: FormGroup;
   togglePassword = false;
   success = true;
@@ -43,38 +45,41 @@ export class LoginComponent {
   }
 
   login() {
-    this.service.login(this.form.value).subscribe(
-      (response: any) => {
-        this.success = response.success;
-        if (this.success) {
-          const user = this.decodeToken(response?.response?.token);
-          const userDetail = {
-            token: response?.response?.token,
-            nickName: user.nickname,
-            phoneNumber: user.phoneNumber,
-            role: user.role,
-            id: user.userId,
-            isActive: user.isActive,
-          };
-          localStorage.setItem('appState', JSON.stringify(userDetail));
-          this._store.dispatch(action(userDetail));
-          const route =
-            user.role == 'admin' ? 'oln/dashboard' : 'oln/dashboard';
-          this.router.navigate([`${route}`]);
+    this.service
+      .login(this.form.value)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (response: any) => {
+          this.success = response.success;
+          if (this.success) {
+            const user = this.decodeToken(response?.response?.token);
+            const userDetail = {
+              token: response?.response?.token,
+              nickName: user.nickname,
+              phoneNumber: user.phoneNumber,
+              role: user.role,
+              id: user.userId,
+              isActive: user.isActive,
+            };
+            localStorage.setItem('appState', JSON.stringify(userDetail));
+            this._store.dispatch(action(userDetail));
+            const route =
+              user.role == 'admin' ? 'oln/dashboard' : 'oln/dashboard';
+            this.router.navigate([`${route}`]);
+          }
+        },
+        (error) => {
+          this.success = false;
+          this.message =
+            error?.error?.message ||
+            error?.error?.Message ||
+            error?.Message ||
+            error?.message;
+          setTimeout(() => {
+            this.success = true;
+          }, 5000);
         }
-      },
-      (error) => {
-        this.success = false;
-        this.message =
-          error?.error?.message ||
-          error?.error?.Message ||
-          error?.Message ||
-          error?.message;
-        setTimeout(() => {
-          this.success = true;
-        }, 5000);
-      }
-    );
+      );
   }
 
   decodeToken(token: string) {
@@ -87,5 +92,10 @@ export class LoginComponent {
 
   get f() {
     return this.form.controls;
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

@@ -1,5 +1,5 @@
 <section id="recent-posts" class="recent-posts section" *ngIf="!loader">
-  <div class="card-header container">
+  <div class="card-header">
     <h2 style="font-size: 1rem">{{ title }}: {{ items?.length }}</h2>
     <!-- <p>
       Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -25,7 +25,7 @@
             <div class="post-item position-relative h-100">
               <div class="post-img position-relative overflow-hidden">
                 <img
-                  [src]="item.picture || 'assets/img/exotic-naked-.jpg'"
+                  [src]="item.picture"
                   class="img-fluid"
                   [alt]="item.nickName"
                 />
@@ -41,8 +41,8 @@
                   {{ item.nickName }}
                 </h3>
                 <p>
-                  {{ item.town || "Centurion" }},
-                  {{ item.city || "Heuweloord" }}
+                  {{ item.town }},
+                  {{ item.city }}
                 </p>
                 <div class="meta d-flex align-items-center">
                   <div class="d-flex align-items-center">

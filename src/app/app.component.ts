@@ -5,6 +5,7 @@ import { filter, map, mergeMap } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { action } from './shared/configs/store';
 import { homeMenu } from './shared/model';
+import { environment } from 'src/environment/environment';
 
 @Component({
   selector: 'app-root',
@@ -91,6 +92,6 @@ export class AppComponent implements OnInit {
 
   @HostListener('contextmenu', ['$event'])
   onRightClick(event: any) {
-   // event.preventDefault();
+    if (environment.production) event.preventDefault();
   }
 }

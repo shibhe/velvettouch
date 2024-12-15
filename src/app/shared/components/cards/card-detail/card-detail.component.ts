@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subject, takeUntil } from 'rxjs';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -8,7 +9,8 @@ import { CommonService } from 'src/app/shared/services';
   templateUrl: './card-detail.component.html',
   styleUrls: ['./card-detail.component.scss'],
 })
-export class CardDetailComponent {
+export class CardDetailComponent implements OnDestroy {
+  private destroy$ = new Subject<void>();
   reviewForm: FormGroup;
   stars = Array(5).fill(0);
   rating = 0;
@@ -25,16 +27,19 @@ export class CardDetailComponent {
   ) {
     this.activatedRoute.params.subscribe((params) => {
       const id = params['id'];
-      console.log(id)
-      this.service.getUserDetails(id).subscribe(
-        (value: any) => {
-          this.loader = false;
-          this.data = value?.response;
-        },
-        (error) => {
-          //this.router.navigate(['../home']);
-        }
-      );
+      console.log(id);
+      this.service
+        .getUserDetails(id)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(
+          (value: any) => {
+            this.loader = false;
+            this.data = value?.response;
+          },
+          (error) => {
+            //this.router.navigate(['../home']);
+          }
+        );
     });
     // Initialize the form group with form controls
     this.reviewForm = this.fb.group({
@@ -62,5 +67,10 @@ export class CardDetailComponent {
       };
       // Here, you can send the data to your server or display a success message
     }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

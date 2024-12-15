@@ -1,16 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import {
   Resolve,
   RouterStateSnapshot,
   ActivatedRouteSnapshot,
 } from '@angular/router';
-import { map, Observable, of } from 'rxjs';
+import { map, Observable, of, Subject, takeUntil } from 'rxjs';
 import { CommonService } from '../services';
 
 @Injectable({
   providedIn: 'root',
 })
-export class GlobalResolver implements Resolve<any> {
+export class GlobalResolver implements Resolve<any>, OnDestroy {
+  private destroy$ = new Subject<void>();
   constructor(private service: CommonService) {}
 
   resolve(
@@ -22,6 +23,7 @@ export class GlobalResolver implements Resolve<any> {
       pageSize: 25,
     };
     return this.service.getUsers(paginator).pipe(
+      takeUntil(this.destroy$),
       map((res) => {
         return {
           ...res,
@@ -29,5 +31,10 @@ export class GlobalResolver implements Resolve<any> {
         };
       })
     );
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

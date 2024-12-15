@@ -47,12 +47,14 @@ export const homeMenu = [
     icon: 'bi bi-person',
     showTab: false,
   },
-  // {
-  //   name: 'Terms and conditions',
-  //   url: './terms-and-conditions',
-  //   icon: 'bi bi-briefcase',
-  //   showTab: false,
-  // },
+  {
+    name: 'Girls available now',
+    url: './escorts',
+    param: 'availablenow',
+    title: 'Available now in: Johannesburg - Durban - Pretoria - Witbank',
+    icon: 'bi bi-circle-fill',
+    showTab: false,
+  },
   {
     name: 'Disclaimer',
     url: './disclaimer',
