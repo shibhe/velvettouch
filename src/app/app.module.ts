@@ -45,6 +45,7 @@ import { GoogleMapsModule } from '@angular/google-maps';
 import { EscortListComponent } from './components/modules/escort-list/escort-list.component';
 import { CardListComponent } from './shared/components/cards/card-list/card-list.component';
 import { DashboardMainComponent } from './components/features/dashboard/dashboard-main/dashboard-main.component';
+import { BasicSearchComponent } from './shared/components/basic-search/basic-search.component';
 
 @NgModule({
   declarations: [
@@ -77,6 +78,7 @@ import { DashboardMainComponent } from './components/features/dashboard/dashboar
     EscortListComponent,
     CardListComponent,
     DashboardMainComponent,
+    BasicSearchComponent,
   ],
   imports: [
     BrowserModule,

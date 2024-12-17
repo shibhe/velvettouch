@@ -16,6 +16,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
+import { eyesColor, genderList, hairColors } from 'src/app/shared/model';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -27,6 +28,9 @@ export class RegisterComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   @ViewChild('searchInput') searchInput!: ElementRef;
   form: FormGroup;
+  hairColors = hairColors;
+  eyesColor = eyesColor;
+  genderList = genderList;
   togglePassword = false;
   confirmTogglePassword = false;
   selectedAddress: any;

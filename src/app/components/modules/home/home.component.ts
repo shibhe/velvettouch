@@ -21,4 +21,8 @@ export class HomeComponent {
       this.activatedRoute.snapshot.data['info']?.meta?.currentPage;
     this.loader = this.activatedRoute.snapshot.data['info']?.loader;
   }
+
+  search(event: any) {
+    console.log('search', event);
+  }
 }

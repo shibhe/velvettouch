@@ -2,10 +2,7 @@
 <div class="row" *ngIf="!loader">
   <div class="col-md-12">
     <div class="container section-title mb-3" data-aos="fade-up">
-      <div class="form-group has-search mb-3">
-        <span class="bi bi-search form-control-feedback"></span>
-        <input type="text" class="form-control" placeholder="Search" />
-      </div>
+      <oln-basic-search (searchTermEmitter)="search($event)"></oln-basic-search>
     </div>
     <oln-card-list
       [items]="escortList"

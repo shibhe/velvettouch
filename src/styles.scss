@@ -556,10 +556,10 @@ h6 {
   border-color: var(--accent-color);
 }
 
-.oln .oln-form .form-control::placeholder,
-.oln .oln-form .form-select::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 50%);
-}
+// .oln .oln-form .form-control::placeholder,
+// .oln .oln-form .form-select::placeholder {
+//   color: color-mix(in srgb, var(--default-color), transparent 50%);
+// }
 
 .oln .oln-form .btn {
   background-color: #e2b848;
@@ -600,11 +600,16 @@ h6 {
   text-align: start !important;
 }
 
+.accordion-body {
+  cursor: pointer;
+}
+
 .accordion-header,
 .accordion-button,
 .accordion-button:not(.collapsed) {
   background-color: #e62929;
   color: var(--surface-color);
+  cursor: pointer;
 }
 
 .accordion-item:first-of-type > .accordion-header .accordion-button {
@@ -616,6 +621,7 @@ h6 {
   color: unset;
   background-color: var(--bs-accordion-bg);
   border: none;
+  margin-bottom: 1rem;
 }
 
 .accordion-button::after {

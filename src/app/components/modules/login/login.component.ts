@@ -40,11 +40,17 @@ export class LoginComponent implements OnDestroy {
           /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
         ),
       ]),
-      username: new FormControl('', [Validators.required]),
+      username: new FormControl('', [
+        Validators.required,
+        Validators.pattern(/^(\+27|0)\d{9}/),
+        Validators.minLength(10),
+        Validators.maxLength(15),
+      ]),
     });
   }
 
   login() {
+    this.success = true;
     this.service
       .login(this.form.value)
       .pipe(takeUntil(this.destroy$))
@@ -75,9 +81,9 @@ export class LoginComponent implements OnDestroy {
             error?.error?.Message ||
             error?.Message ||
             error?.message;
-          setTimeout(() => {
-            this.success = true;
-          }, 5000);
+          // setTimeout(() => {
+          //   this.success = true;
+          // }, 10000);
         }
       );
   }

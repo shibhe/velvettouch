@@ -1,0 +1,12 @@
+<form [formGroup]="form">
+  <div class="form-group has-search mb-3">
+    <span class="bi bi-search form-control-feedback"></span>
+    <input
+      type="text"
+      formControlName="globalName"
+      [value]="value"
+      class="form-control"
+      [placeholder]="placeholder"
+    />
+  </div>
+</form>

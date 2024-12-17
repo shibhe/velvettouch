@@ -22,7 +22,7 @@
                   name="name"
                   class="form-control"
                   formControlName="username"
-                  placeholder="Username"
+                  placeholder="Phone number"
                   required
                 />
                 <div
@@ -34,6 +34,9 @@
                 >
                   <div *ngIf="f['username'].errors?.['required']">
                     Username is required.
+                  </div>
+                  <div *ngIf="f['username'].errors?.['pattern']">
+                    Username is invalid
                   </div>
                 </div>
               </div>
@@ -51,6 +54,7 @@
                   toggle="#password-field"
                   class="bi bi-eye field-icon toggle-password"
                   (click)="toggle()"
+                  *ngIf="f['password'].value"
                   [ngClass]="{
                     'bi-eye-slash': togglePassword,
                     'bi-eye': !togglePassword

@@ -125,14 +125,17 @@
               </div>
 
               <div class="col-md-4 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="gender"
-                  placeholder="Gender"
-                  formControlName="gender"
+                <select
+                  class="form-select form-control"
                   required
-                />
+                  aria-label="Default select example"
+                  formControlName="gender"
+                >
+                  <option value="" selected disabled>Select gender</option>
+                  <option [value]="item.value" *ngFor="let item of genderList">
+                    {{ item.name }}
+                  </option>
+                </select>
                 <div
                   *ngIf="
                     f['gender'].invalid &&
@@ -167,14 +170,17 @@
               </div>
 
               <div class="col-md-4 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="hair"
-                  placeholder="Hair color"
-                  formControlName="hair"
+                <select
+                  class="form-select form-control"
                   required
-                />
+                  aria-label="Default select example"
+                  formControlName="hair"
+                >
+                  <option value="" selected disabled>Select hair color</option>
+                  <option [value]="item.name" *ngFor="let item of hairColors">
+                    {{ item.name }}
+                  </option>
+                </select>
                 <div
                   *ngIf="
                     f['hair'].invalid && (f['hair'].dirty || f['hair'].touched)
@@ -188,14 +194,17 @@
               </div>
 
               <div class="col-md-4 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="eyes"
-                  placeholder="Eyes color"
-                  formControlName="eyes"
+                <select
+                  class="form-select form-control"
                   required
-                />
+                  aria-label="Default select example"
+                  formControlName="eyes"
+                >
+                  <option value="" selected disabled>Select eye color</option>
+                  <option [value]="item.name" *ngFor="let item of eyesColor">
+                    {{ item.name }}
+                  </option>
+                </select>
                 <div
                   *ngIf="
                     f['eyes'].invalid && (f['eyes'].dirty || f['eyes'].touched)
@@ -203,7 +212,7 @@
                   class="text-danger"
                 >
                   <div *ngIf="f['eyes'].errors?.['required']">
-                    Eyes color is required.
+                    Eye color is required.
                   </div>
                 </div>
               </div>
@@ -220,6 +229,7 @@
                 <span
                   toggle="#password-field"
                   class="bi field-icon toggle-password"
+                  *ngIf="f['password'].value"
                   (click)="toggle()"
                   [ngClass]="{
                     'bi-eye-slash': togglePassword,
