@@ -4,7 +4,7 @@ export interface AppState {
   token?: string;
   nickName?: string;
   phoneNumber?: string;
-  role?: string;
+  role: string;
   id: any;
   userType: string;
   isActive: boolean;

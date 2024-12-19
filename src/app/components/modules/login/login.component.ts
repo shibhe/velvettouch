@@ -5,7 +5,7 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { CommonService } from 'src/app/shared/services';
+import { AuthService, CommonService } from 'src/app/shared/services';
 import {
   action,
   initialState,
@@ -30,8 +30,8 @@ export class LoginComponent implements OnDestroy {
     private fb: FormBuilder,
     private service: CommonService,
     private router: Router,
-    private _store: Store,
-    private activatedRoute: ActivatedRoute
+    private authService: AuthService,
+    private _store: Store
   ) {
     this.form = this.fb.group({
       password: new FormControl('', [
@@ -59,6 +59,7 @@ export class LoginComponent implements OnDestroy {
           this.success = response.success;
           if (this.success) {
             const user = this.decodeToken(response?.response?.token);
+            console.log('user', user);
             const userDetail = {
               token: response?.response?.token,
               nickName: user.nickname,
@@ -69,9 +70,9 @@ export class LoginComponent implements OnDestroy {
               isActive: user.isActive,
             };
             localStorage.setItem('appState', JSON.stringify(userDetail));
+            this.authService.isLoggedIn = userDetail;
             this._store.dispatch(action(userDetail));
-            const route =
-              user.role == 'admin' ? 'oln/admin' : 'oln/user';
+            const route = user.role == 'admin' ? 'oln/admin' : 'oln/dashboard';
             this.router.navigate([`${route}`]);
           }
         },

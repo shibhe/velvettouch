@@ -14,7 +14,7 @@ export class EscortComponent {
   data = {
     phoneNumber: '',
     nickName: '',
-    isActive: false,
+    isActive: '',
   };
   isActive = true;
   escortMenu = escortMenu;
@@ -25,8 +25,9 @@ export class EscortComponent {
       this.data = {
         nickName: store.state.nickName,
         phoneNumber: store.state.phoneNumber,
-        isActive: store.state.isActive,
+        isActive: String(store.state.isActive).toLowerCase(),
       };
+      console.log(this.data);
     });
     this.userDetailsForm = this.fb.group({
       nickname: [this.data.nickName, Validators.required],

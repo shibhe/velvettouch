@@ -16,7 +16,7 @@ import { UserResolver } from '../shared/resolver';
 import { ReviewEscortComponent } from '../components/features/dashboard/escort/review-escort.component';
 import { RoleType } from '../shared/model';
 import { AuthGuard } from '../shared/guard';
-import { DashboardMainComponent } from '../components/features';
+import { DashboardMainComponent, EscortComponent } from '../components/features';
 
 export const routes: Routes = [
   {
@@ -110,7 +110,7 @@ export const routes: Routes = [
         },
         resolve: { info: UserResolver },
         canActivate: [AuthGuard],
-        component: DashboardMainComponent,
+        component: EscortComponent,
         // loadChildren: () =>
         //   import(
         //     '../components/features/dashboard/routing/escort-routing.module'

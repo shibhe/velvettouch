@@ -27,7 +27,7 @@ export class AppComponent implements OnInit {
           token: savedToken?.token,
           nickName: savedToken.nickName,
           phoneNumber: savedToken.phoneNumber,
-          role: savedToken.id,
+          role: savedToken.role,
           id: savedToken.id,
           isActive: savedToken.isActive,
           userType: savedToken.userType

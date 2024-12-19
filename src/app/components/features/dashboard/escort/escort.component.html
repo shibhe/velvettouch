@@ -1,11 +1,8 @@
 <!-- Inactive page -->
 <div class="container">
-  <div *ngIf="!data.isActive" class="inactive-page">
+  <div *ngIf="data.isActive == 'false'" class="inactive-page">
     <div class="row profile">
-      <div class="col-md-3">
-        <oln-sidebar [menus]="escortMenu"></oln-sidebar>
-      </div>
-      <div class="col-md-9">
+      <div class="col-md-12">
         <div class="profile-content">
           <section
             id="inactive-account"
@@ -33,7 +30,7 @@
   </div>
 
   <!-- Active Page -->
-  <div *ngIf="data.isActive" class="active-page text-center">
+  <div *ngIf="data?.isActive == 'true'" class="active-page text-center">
     <div class="row profile">
       <div class="col-md-3">
         <div class="profile-sidebar">
@@ -51,7 +48,11 @@
             <div class="profile-usertitle-job">Individual escort</div>
           </div>
           <div class="profile-userbuttons">
-            <button type="button" (click)="onUpdate()" class="btn btn-success btn-sm">
+            <button
+              type="button"
+              (click)="onUpdate()"
+              class="btn btn-success btn-sm"
+            >
               Update details
             </button>
             <button

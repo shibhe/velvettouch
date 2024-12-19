@@ -17,9 +17,10 @@ export class MainComponent {
     public service: AuthService,
     private navMenuService: NavMenuService
   ) {
-    this.service.isLoggedIn.subscribe((value) => {
+    this.service.isLoggedIn.subscribe((value: any) => {
       this.isLoggedIn = value;
       this.isLoggedIn$.next(value);
+      this.menuItems = [];
       this.getMenuItems();
     });
   }

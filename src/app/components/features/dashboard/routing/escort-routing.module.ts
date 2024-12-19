@@ -1,25 +1,23 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
-import { EscortComponent } from '../escort';
+import { EscortComponent, ProfileComponent } from '../escort';
 import { EscortRoleGuard } from 'src/app/shared/guard';
 
 const routes: Routes = [
   {
     path: '',
-    component: EscortComponent,
     canActivate: [EscortRoleGuard],
-    // children: [
-    //   {
-    //     path: '',
-    //     redirectTo: '/escorts',
-    //     pathMatch: 'full',
-    //   },
-    //   {
-    //     path: '',
-    //     redirectTo: 'escorts',
-    //     component: ProfileComponent,
-    //   },
-    // ],
+    children: [
+      {
+        path: 'escorts',
+        component: EscortComponent,
+      },
+      {
+        path: '',
+        redirectTo: 'profile',
+        component: ProfileComponent,
+      },
+    ],
   },
 ];
 

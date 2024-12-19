@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AuthService } from '../../services';
 
@@ -7,7 +7,7 @@ import { AuthService } from '../../services';
   templateUrl: './nav.component.html',
   styleUrls: ['./nav.component.scss'],
 })
-export class NavComponent implements OnInit {
+export class NavComponent implements OnInit, OnChanges {
   private _isLoggedIn = false;
   @Input() set isLoggedIn(value) {
     this._isLoggedIn = value;
@@ -31,6 +31,10 @@ export class NavComponent implements OnInit {
         type: value?.state?.userType,
       };
     });
+  }
+  
+  ngOnChanges(changes: SimpleChanges): void {
+    console.log('nav component', changes)
   }
 
   ngOnInit(): void {}

@@ -20,7 +20,6 @@ export class AuthGuard implements CanActivate {
   ): Observable<any | UrlTree> | Promise<any | UrlTree> | any | UrlTree {
     return this._store.pipe(
       map((user: any) => {
-        console.log('user', user);
         if (!user?.state?.nickName) {
           this.router.navigate(['/']);
           return false;

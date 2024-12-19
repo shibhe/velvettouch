@@ -19,6 +19,10 @@ export class AuthService {
     }
   }
 
+  set isLoggedIn(value: any) {
+    this.loggedIn$.next(value ? true : false);
+  }
+
   get isLoggedIn() {
     return this.loggedIn$.asObservable();
   }
@@ -38,6 +42,6 @@ export class AuthService {
         userType: '',
       })
     );
-    this.router.navigate(['../home'])
+    this.router.navigate(['../home']);
   }
 }
