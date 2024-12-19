@@ -4,7 +4,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AuthService, CommonService, PopUpModule, ToastService } from './shared/services';
+import { AuthService, CommonService, NavMenuService, PopUpModule, ToastService } from './shared/services';
 import {
   AdminComponent,
   EscortComponent,
@@ -88,7 +88,7 @@ import { BasicSearchComponent } from './shared/components/basic-search/basic-sea
     ReactiveFormsModule,
     NgbModule,
     PopUpModule,
-    GoogleMapsModule
+    GoogleMapsModule,
   ],
   exports: [],
   providers: [
@@ -99,6 +99,7 @@ import { BasicSearchComponent } from './shared/components/basic-search/basic-sea
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     ToastService,
+    NavMenuService
   ],
   bootstrap: [AppComponent],
 })

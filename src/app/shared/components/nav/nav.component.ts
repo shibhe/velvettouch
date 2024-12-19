@@ -1,13 +1,39 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { AuthService } from '../../services';
 
 @Component({
   selector: 'oln-nav',
   templateUrl: './nav.component.html',
   styleUrls: ['./nav.component.scss'],
 })
-export class NavComponent {
-  isToggle = false;
+export class NavComponent implements OnInit {
+  private _isLoggedIn = false;
+  @Input() set isLoggedIn(value) {
+    this._isLoggedIn = value;
+  }
+  get isLoggedIn() {
+    return this._isLoggedIn;
+  }
   @Output() evtResult = new EventEmitter();
+  isToggle = false;
+  user = {
+    role: '',
+    username: '',
+    type: '',
+  };
+
+  constructor(private _store: Store, private authService: AuthService) {
+    this._store.subscribe((value: any) => {
+      this.user = {
+        username: value?.state?.nickName,
+        role: value?.state?.role,
+        type: value?.state?.userType,
+      };
+    });
+  }
+
+  ngOnInit(): void {}
 
   toggle() {
     this.isToggle = !this.isToggle;
@@ -34,6 +60,10 @@ export class NavComponent {
         });
       });
     }
+  }
+
+  logout() {
+    this.authService.logout();
   }
 
   clickEvt(value: any) {

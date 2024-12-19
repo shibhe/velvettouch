@@ -103,7 +103,7 @@ export const routes: Routes = [
           ).then((m) => m.AdminRoutingModule),
       },
       {
-        path: 'dashboard',
+        path: 'user',
         data: {
           title: 'Dashboard | VelvetTouch.co.za',
           role: [RoleType.ESCORT, RoleType.SUPPORT, RoleType.VIEWER],

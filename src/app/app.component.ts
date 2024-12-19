@@ -30,6 +30,7 @@ export class AppComponent implements OnInit {
           role: savedToken.id,
           id: savedToken.id,
           isActive: savedToken.isActive,
+          userType: savedToken.userType
         })
       );
     this.setTitleAndHeading();

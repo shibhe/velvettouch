@@ -11,6 +11,7 @@ import { BehaviorSubject } from 'rxjs';
 export class CommonService {
   params = new HttpParams();
   baseUrl: any;
+
   constructor(private http: HttpClient) {
     this.baseUrl = Config.baseUrl;
   }

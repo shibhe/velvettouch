@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'oln-dashboard-main',
   templateUrl: './dashboard-main.component.html',
-  styleUrls: ['./dashboard-main.component.scss']
+  styleUrls: ['./dashboard-main.component.scss'],
 })
-export class DashboardMainComponent {
-
+export class DashboardMainComponent implements OnInit {
+  ngOnInit(): void {}
 }

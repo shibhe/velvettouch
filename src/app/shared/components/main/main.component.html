@@ -1,10 +1,13 @@
-<oln-nav></oln-nav>
+<oln-nav [isLoggedIn]="isLoggedIn$ | async"></oln-nav>
 <div class="row">
   <div class="col-md-3 col-sm-12 mb-3">
-    <oln-sidebar [menus]="homeMenu"></oln-sidebar>
+    <oln-sidebar
+      [menus]="menuItems"
+      [isLoggedIn]="isLoggedIn$ | async"
+    ></oln-sidebar>
   </div>
   <div class="col-md-9 col-sm-12">
-    <main class="mb-5">
+    <main class="mb-5" [ngClass]="{ main: isLoggedIn$ | async }">
       <div class="container-main overview">
         <router-outlet></router-outlet>
       </div>

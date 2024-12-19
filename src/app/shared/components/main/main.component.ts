@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { homeMenu } from '../../model';
+import { homeMenu, NavMenuService } from '../../model';
 import { AuthService } from '../../services';
 import { BehaviorSubject } from 'rxjs';
 
@@ -9,13 +9,26 @@ import { BehaviorSubject } from 'rxjs';
   styleUrls: ['./main.component.css'],
 })
 export class MainComponent {
-  isLoggedIn$ = new BehaviorSubject<boolean>(false);
-  homeMenu = homeMenu;
+  isLoggedIn$ = new BehaviorSubject<any>(false);
+  isLoggedIn = false;
+  menuItems: any[] = [];
 
-  constructor(public service: AuthService) {
+  constructor(
+    public service: AuthService,
+    private navMenuService: NavMenuService
+  ) {
     this.service.isLoggedIn.subscribe((value) => {
-      console.log('auth', value);
+      this.isLoggedIn = value;
       this.isLoggedIn$.next(value);
+      this.getMenuItems();
+    });
+  }
+
+  getMenuItems() {
+    this.navMenuService.getMainNavigationMenu().subscribe((items) => {
+      items.forEach((value) => {
+        this.menuItems.push(value);
+      });
     });
   }
 }
