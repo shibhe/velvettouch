@@ -25,7 +25,7 @@ export class EscortComponent {
       this.data = {
         nickName: store.state.nickName,
         phoneNumber: store.state.phoneNumber,
-        isActive: String(store.state.isActive).toLowerCase(),
+        isActive: store.state.isActive,
       };
       console.log(this.data);
     });

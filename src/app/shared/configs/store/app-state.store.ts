@@ -7,7 +7,7 @@ export interface AppState {
   role: string;
   id: any;
   userType: string;
-  isActive: boolean;
+  isActive: string | boolean;
 }
 
 export const action = createAction(
@@ -18,7 +18,7 @@ export const action = createAction(
     phoneNumber: string;
     role: string;
     id: any;
-    isActive: boolean;
+    isActive: string | boolean;
     userType: string;
   }>()
 );
