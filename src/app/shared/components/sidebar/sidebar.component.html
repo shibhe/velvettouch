@@ -1,7 +1,7 @@
 <aside id="sidebar" [ngClass]="{ sidebar: isLoggedIn }">
   <ul class="sidebar-nav" id="sidebar-nav">
     <li class="nav-item" *ngFor="let item of menus">
-      <ng-container *ngIf="!item?.showTab">
+      <ng-container *ngIf="item?.showTab === isLoggedIn">
         <a
           class="nav-link collapsed"
           [routerLink]="item?.param ? [item?.url, item?.param] : item?.url"

@@ -4,7 +4,13 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AuthService, CommonService, NavMenuService, PopUpModule, ToastService } from './shared/services';
+import {
+  AuthService,
+  CommonService,
+  NavMenuService,
+  PopUpModule,
+  ToastService,
+} from './shared/services';
 import {
   AdminComponent,
   EscortComponent,
@@ -40,12 +46,12 @@ import { ProfileComponent } from './components/features/dashboard/escort/profile
 import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
-import { PermissionDirective } from './shared/directives/permission.directive';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { EscortListComponent } from './components/modules/escort-list/escort-list.component';
 import { CardListComponent } from './shared/components/cards/card-list/card-list.component';
 import { DashboardMainComponent } from './components/features/dashboard/dashboard-main/dashboard-main.component';
 import { BasicSearchComponent } from './shared/components/basic-search/basic-search.component';
+import { IsLoggedInDirective, PermissionDirective } from './shared/directives';
 
 @NgModule({
   declarations: [
@@ -79,6 +85,7 @@ import { BasicSearchComponent } from './shared/components/basic-search/basic-sea
     CardListComponent,
     DashboardMainComponent,
     BasicSearchComponent,
+    IsLoggedInDirective,
   ],
   imports: [
     BrowserModule,
@@ -90,7 +97,7 @@ import { BasicSearchComponent } from './shared/components/basic-search/basic-sea
     PopUpModule,
     GoogleMapsModule,
   ],
-  exports: [],
+  exports: [SidebarComponent],
   providers: [
     CommonService,
     GlobalResolver,
@@ -99,7 +106,7 @@ import { BasicSearchComponent } from './shared/components/basic-search/basic-sea
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     ToastService,
-    NavMenuService
+    NavMenuService,
   ],
   bootstrap: [AppComponent],
 })

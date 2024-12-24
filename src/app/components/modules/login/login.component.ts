@@ -8,9 +8,8 @@ import {
 import { AuthService, CommonService } from 'src/app/shared/services';
 import {
   action,
-  initialState,
 } from '../../../shared/configs/store/app-state.store';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -50,6 +49,8 @@ export class LoginComponent implements OnDestroy {
   }
 
   login() {
+    // 0797591357
+    // Password1!
     this.success = true;
     this.service
       .login(this.form.value)

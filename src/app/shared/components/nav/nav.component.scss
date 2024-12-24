@@ -253,3 +253,7 @@
 .header-nav .profile .dropdown-item:hover {
   background-color: #f6f9ff;
 }
+
+.dropdown-item {
+  cursor: pointer !important;
+}

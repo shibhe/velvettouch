@@ -9,25 +9,25 @@ export class NavMenuService {
     const menuItems = [
       {
         name: 'Dashboard',
-        url: '../dashboard',
+        url: './user',
         icon: 'bi bi-grid',
-        showTab: false,
+        showTab: true,
       },
       {
         name: 'Profile',
-        url: '../profile',
+        url: './profile',
         icon: 'bi bi-person',
-        showTab: false,
+        showTab: true,
       },
       {
         name: 'Users',
-        url: '../users',
+        url: './users',
         icon: 'bi bi-people',
         showTab: true,
       },
       {
         name: 'Reviews',
-        url: '../review',
+        url: './review',
         icon: 'bi bi-card-list',
         showTab: true,
       },

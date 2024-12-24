@@ -48,7 +48,7 @@ export class EscortComponent {
   sendRequest() {
     const phoneNumber = '+27686494265';
     const message =
-      'Thank you for contacting one luxery nights! Please let us know how we can help you.';
+      'Thank you for contacting VelvetTouch.co.za! Please let us know how we can help you.';
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       message
     )}`;
