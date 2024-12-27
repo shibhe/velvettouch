@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { escortMenu } from 'src/app/shared/model/data';
 
@@ -27,7 +26,6 @@ export class EscortComponent {
         phoneNumber: store.state.phoneNumber,
         isActive: store.state.isActive,
       };
-      console.log(this.data);
     });
     this.userDetailsForm = this.fb.group({
       nickname: [this.data.nickName, Validators.required],
@@ -41,7 +39,6 @@ export class EscortComponent {
   onUpdate() {
     this.isUpdate = !this.isUpdate;
     if (this.userDetailsForm.valid) {
-      console.log('Updated details:', this.userDetailsForm.value);
     }
   }
 

@@ -14,7 +14,6 @@ import { Observable } from 'rxjs';
 export class EscortRoleGuard implements CanActivate {
   constructor(private _store: Store) {
     this._store.subscribe(value => {
-      console.log('value', value)
     })
   }
   canActivate(

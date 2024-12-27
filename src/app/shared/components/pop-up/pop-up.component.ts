@@ -7,7 +7,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./pop-up.component.scss'],
 })
 export class PopUpComponent {
-  @Input() details: any;
+  @Input() message: any;
+  @Input() className: any;
 
   constructor(private activeModal: NgbActiveModal) {}
 

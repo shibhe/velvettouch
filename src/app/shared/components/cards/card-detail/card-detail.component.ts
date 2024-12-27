@@ -1,6 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { CommonService } from 'src/app/shared/services';
 
@@ -11,6 +11,7 @@ import { CommonService } from 'src/app/shared/services';
 })
 export class CardDetailComponent implements OnDestroy {
   private destroy$ = new Subject<void>();
+  title = '';
   reviewForm: FormGroup;
   stars = Array(5).fill(0);
   rating = 0;
@@ -22,17 +23,16 @@ export class CardDetailComponent implements OnDestroy {
   constructor(
     private fb: FormBuilder,
     private activatedRoute: ActivatedRoute,
-    private service: CommonService,
-    private router: Router
+    private service: CommonService
   ) {
     this.activatedRoute.params.subscribe((params) => {
       const id = params['id'];
-      console.log(id);
       this.service
         .getUserDetails(id)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (value: any) => {
+            this.title = history?.state?.title;
             this.loader = false;
             this.data = value?.response;
           },

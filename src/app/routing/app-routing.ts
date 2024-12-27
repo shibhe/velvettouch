@@ -16,7 +16,10 @@ import { UserResolver } from '../shared/resolver';
 import { ReviewEscortComponent } from '../components/features/dashboard/escort/review-escort.component';
 import { RoleType } from '../shared/model';
 import { AuthGuard } from '../shared/guard';
-import { DashboardMainComponent, EscortComponent } from '../components/features';
+import {
+  DashboardMainComponent,
+  EscortComponent,
+} from '../components/features';
 
 export const routes: Routes = [
   {

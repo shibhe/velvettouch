@@ -16,7 +16,6 @@ export class UserResolver implements Resolve<boolean> {
   userId: any;
   constructor(private service: CommonService, private _store: Store) {
     this._store.subscribe((store: any) => {
-      console.log(store);
       this.userId = store?.state?.id;
     });
   }

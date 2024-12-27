@@ -16,8 +16,13 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
-import { eyesColor, genderList, hairColors } from 'src/app/shared/model';
-import { CommonService } from 'src/app/shared/services';
+import {
+  eyesColor,
+  genderList,
+  hairColors,
+  yesOrNo,
+} from 'src/app/shared/model';
+import { CommonService, ToastService } from 'src/app/shared/services';
 
 @Component({
   selector: 'oln-register',
@@ -28,9 +33,11 @@ export class RegisterComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   @ViewChild('searchInput') searchInput!: ElementRef;
   form: FormGroup;
+  message = '';
   hairColors = hairColors;
   eyesColor = eyesColor;
   genderList = genderList;
+  yesOrNo = yesOrNo;
   togglePassword = false;
   confirmTogglePassword = false;
   selectedAddress: any;
@@ -39,6 +46,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private service: CommonService,
+    private toastService: ToastService,
     private router: Router
   ) {
     this.form = this.fb.group({
@@ -70,13 +78,13 @@ export class RegisterComponent implements OnInit, OnDestroy {
       province: new FormControl(''),
       country: new FormControl(''),
       age: new FormControl('', [Validators.required]),
-      travel: new FormControl('', [Validators.required]),
-      eyes: new FormControl('', [Validators.required]),
+      canTravel: new FormControl('', [Validators.required]),
+      eyeColour: new FormControl('', [Validators.required]),
       bust: new FormControl('', [Validators.required]),
-      hair: new FormControl('', [Validators.required]),
-      hours: new FormControl('', [Validators.required]),
+      hairColour: new FormControl('', [Validators.required]),
+      hoursAvailable: new FormControl('', [Validators.required]),
       gender: new FormControl('', [Validators.required]),
-      description: new FormControl('', [Validators.required]),
+      aboutMe: new FormControl('', [Validators.required]),
     });
   }
 
@@ -122,6 +130,10 @@ export class RegisterComponent implements OnInit, OnDestroy {
     );
   }
 
+  setCanTravel(event: any) {
+    this.form.get('canTravel')?.setValue(Boolean(event?.target?.value));
+  }
+
   confirmPasswordValidator: ValidatorFn = (
     control: AbstractControl
   ): ValidationErrors | null => {
@@ -149,16 +161,27 @@ export class RegisterComponent implements OnInit, OnDestroy {
   }
 
   // Register function
-  register() {
+  register(standardTpl: any) {
     this.service
       .register(this.form.value)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        (value) => {
+        (value: any) => {
           this.form.reset();
+          this.message = value?.message;
+          this.toastService.show({
+            template: standardTpl,
+            classname: 'bg-success text-light',
+            delay: 15000,
+          });
         },
         (error) => {
-          console.log(error);
+          this.message = error.message;
+          this.toastService.show({
+            template: standardTpl,
+            classname: 'bg-danger text-light',
+            delay: 15000,
+          });
         }
       );
   }

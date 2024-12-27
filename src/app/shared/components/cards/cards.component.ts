@@ -1,11 +1,5 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnDestroy,
-  Output,
-} from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CommonService } from '../../services';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -26,32 +20,38 @@ export class CardsComponent implements OnDestroy {
   loader = true;
   data: any;
   title = '';
+  id: any;
 
   constructor(
     private activatedRoute: ActivatedRoute,
-    private service: CommonService,
-    private router: Router
+    private service: CommonService
   ) {
     this.activatedRoute.params.subscribe((params) => {
-      const id = params['id'];
-      this.service
-        .getUsers(this.paginator, id)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe(
-          (value: any) => {
-            this.title = history?.state?.title;
-            this.loader = false;
-            this.items = value?.response;
-          },
-          (error) => {
-            //this.router.navigate(['../home']);
-          }
-        );
+      this.id = params['id'];
+      this.getUsers();
     });
   }
 
+  getUsers() {
+    this.service
+      .getUsers(this.paginator, this.id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(
+        (value: any) => {
+          this.title = history?.state?.title;
+          this.loader = false;
+          this.items = value?.response;
+        },
+        (error) => {
+          this.items = [];
+          this.loader = false;
+        }
+      );
+  }
+
   selectPageControl(event: any) {
-    console.log(event);
+    this.paginator.pageNumber = event;
+    this.getUsers();
   }
 
   ngOnDestroy(): void {

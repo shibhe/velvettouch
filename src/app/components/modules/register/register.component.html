@@ -87,17 +87,17 @@
                   class="form-control"
                   name="hours"
                   placeholder="Available hours"
-                  formControlName="hours"
+                  formControlName="hoursAvailable"
                   required
                 />
                 <div
                   *ngIf="
-                    f['hours'].invalid &&
-                    (f['hours'].dirty || f['hours'].touched)
+                    f['hoursAvailable'].invalid &&
+                    (f['hoursAvailable'].dirty || f['hoursAvailable'].touched)
                   "
                   class="text-danger"
                 >
-                  <div *ngIf="f['hours'].errors?.['required']">
+                  <div *ngIf="f['hoursAvailable'].errors?.['required']">
                     Available hours is required.
                   </div>
                 </div>
@@ -105,7 +105,7 @@
 
               <div class="col-md-4 col-sm-12">
                 <input
-                  type="text"
+                  type="number"
                   class="form-control"
                   name="age"
                   placeholder="Age"
@@ -174,7 +174,7 @@
                   class="form-select form-control"
                   required
                   aria-label="Default select example"
-                  formControlName="hair"
+                  formControlName="hairColour"
                 >
                   <option value="" selected disabled>Select hair color</option>
                   <option [value]="item.name" *ngFor="let item of hairColors">
@@ -183,11 +183,12 @@
                 </select>
                 <div
                   *ngIf="
-                    f['hair'].invalid && (f['hair'].dirty || f['hair'].touched)
+                    f['hairColour'].invalid &&
+                    (f['hairColour'].dirty || f['hairColour'].touched)
                   "
                   class="text-danger"
                 >
-                  <div *ngIf="f['hair'].errors?.['required']">
+                  <div *ngIf="f['hairColour'].errors?.['required']">
                     Hair color is required.
                   </div>
                 </div>
@@ -198,7 +199,7 @@
                   class="form-select form-control"
                   required
                   aria-label="Default select example"
-                  formControlName="eyes"
+                  formControlName="eyeColour"
                 >
                   <option value="" selected disabled>Select eye color</option>
                   <option [value]="item.name" *ngFor="let item of eyesColor">
@@ -207,16 +208,41 @@
                 </select>
                 <div
                   *ngIf="
-                    f['eyes'].invalid && (f['eyes'].dirty || f['eyes'].touched)
+                    f['eyeColour'].invalid &&
+                    (f['eyeColour'].dirty || f['eyeColour'].touched)
                   "
                   class="text-danger"
                 >
-                  <div *ngIf="f['eyes'].errors?.['required']">
+                  <div *ngIf="f['eyeColour'].errors?.['required']">
                     Eye color is required.
                   </div>
                 </div>
               </div>
-              <div class="col-md-12 col-sm-12">
+              <div class="col-md-6 col-sm-12">
+                <select
+                  class="form-select form-control"
+                  required
+                  aria-label="Default select example"
+                  (change)="setCanTravel($event)"
+                >
+                  <option value="" selected disabled>Select can travel</option>
+                  <option [value]="item.value" *ngFor="let item of yesOrNo">
+                    {{ item?.name }}
+                  </option>
+                </select>
+                <div
+                  *ngIf="
+                    f['canTravel'].invalid &&
+                    (f['canTravel'].dirty || f['canTravel'].touched)
+                  "
+                  class="text-danger"
+                >
+                  <div *ngIf="f['canTravel'].errors?.['required']">
+                    Can travel is required.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
                 <input
                   [type]="togglePassword ? 'text' : 'password'"
                   class="form-control"
@@ -280,16 +306,16 @@
                   class="form-control"
                   name="description"
                   placeholder="Description"
-                  formControlName="description"
+                  formControlName="aboutMe"
                 ></textarea>
                 <div
                   *ngIf="
-                    f['description'].invalid &&
-                    (f['description'].dirty || f['description'].touched)
+                    f['aboutMe'].invalid &&
+                    (f['aboutMe'].dirty || f['aboutMe'].touched)
                   "
                   class="text-danger"
                 >
-                  <div *ngIf="f['description'].errors?.['required']">
+                  <div *ngIf="f['aboutMe'].errors?.['required']">
                     Description is required
                   </div>
                 </div>
@@ -307,7 +333,7 @@
                   type="button"
                   class="btn"
                   [disabled]="form.invalid"
-                  (click)="register()"
+                  (click)="register(standardTpl)"
                 >
                   Register
                 </button>
@@ -320,3 +346,4 @@
   </form>
 </section>
 <!-- /oln Section -->
+<ng-template #standardTpl> {{ message }} </ng-template>

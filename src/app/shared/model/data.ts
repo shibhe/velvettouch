@@ -87,3 +87,14 @@ export const escortMenu = [];
 export const homeMenu = [
  
 ];
+
+export const yesOrNo = [
+  {
+    name: 'Yes',
+    value: true,
+  },
+  {
+    name: 'No',
+    value: false,
+  },
+];

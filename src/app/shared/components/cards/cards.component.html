@@ -25,12 +25,14 @@
             <div class="post-item position-relative h-100">
               <div class="post-img position-relative overflow-hidden">
                 <img
-                  [src]="item.picture"
+                  [src]="item.picture || 'assets/logo/2.png'"
                   class="img-fluid"
                   [alt]="item.nickName"
                 />
                 <span
-                  [ngClass]="{ 'user-avialable': item?.isAvailable }"
+                  [ngClass]="{
+                    'user-avialable text-danger-glow blink': item?.isAvailable
+                  }"
                   class="post-date"
                   >{{ item.type }}</span
                 >

@@ -17,7 +17,6 @@ export class IsLoggedInDirective {
   }
 
   @Input() set appIsLoggedIn(condition: boolean) {
-    console.log('condition', condition);
     if (this.isLoggedIn === condition)
       this.viewContainer.createEmbeddedView(this.templateRef);
     else this.viewContainer.clear();

@@ -22,7 +22,7 @@ export class GlobalResolver implements Resolve<any>, OnDestroy {
       pageNumber: 1,
       pageSize: 25,
     };
-    return this.service.getUsers(paginator).pipe(
+    return this.service.getUsersList(paginator).pipe(
       takeUntil(this.destroy$),
       map((res) => {
         return {

@@ -1,6 +1,12 @@
 <div class="text-white bg-red py-1">
   <div class="breadcrumb mb-3">
-    <a routerLink="../../home" style="padding-right: 5px">Home </a> /
+    <a
+      [routerLink]="'../../home'"
+      [state]="{ title: title }"
+      style="padding-right: 5px"
+      >Home
+    </a>
+    /
     <span style="padding-left: 5px">escort details</span>
   </div>
   <h1>
@@ -20,7 +26,11 @@
                 *ngFor="let item of data?.images"
               >
                 <div class="card">
-                  <img [src]="item?.name" alt="oln" class="img-fluid" />
+                  <img
+                    [src]="item?.image || 'assets/logo/2.png'"
+                    [alt]="item?.imageName"
+                    class="img-fluid"
+                  />
                 </div>
               </div>
             </ng-container>

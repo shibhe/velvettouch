@@ -81,7 +81,6 @@ export class AppComponent implements OnInit {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           if (position) {
-            console.log('Latitude: ' + position);
           }
         },
         (error) => console.log(error)

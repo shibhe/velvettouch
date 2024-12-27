@@ -34,7 +34,6 @@ export class NavComponent implements OnInit, OnChanges {
   }
   
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('nav component', changes)
   }
 
   ngOnInit(): void {}

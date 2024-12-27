@@ -60,7 +60,6 @@ export class LoginComponent implements OnDestroy {
           this.success = response.success;
           if (this.success) {
             const user = this.decodeToken(response?.response?.token);
-            console.log('user', user);
             const userDetail = {
               token: response?.response?.token,
               nickName: user.nickname,

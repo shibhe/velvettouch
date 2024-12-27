@@ -24,6 +24,5 @@ export class SidebarComponent implements OnInit, OnChanges {
   ngOnInit(): void {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log('side bar', changes);
   }
 }
