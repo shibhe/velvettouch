@@ -12,6 +12,7 @@ export class CardListComponent {
   @Input() loader = false;
 
   constructor() {}
+  
   selectPageControl(event: any) {
     console.log(event);
   }

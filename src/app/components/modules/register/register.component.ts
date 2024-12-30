@@ -3,6 +3,7 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
+  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import {
@@ -31,6 +32,7 @@ import { CommonService, ToastService } from 'src/app/shared/services';
 })
 export class RegisterComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
+  @ViewChild('standardTpl', { static: true }) standardTpl!: TemplateRef<any>;
   @ViewChild('searchInput') searchInput!: ElementRef;
   form: FormGroup;
   message = '';
@@ -161,7 +163,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   }
 
   // Register function
-  register(standardTpl: any) {
+  register() {
     this.service
       .register(this.form.value)
       .pipe(takeUntil(this.destroy$))
@@ -170,15 +172,19 @@ export class RegisterComponent implements OnInit, OnDestroy {
           this.form.reset();
           this.message = value?.message;
           this.toastService.show({
-            template: standardTpl,
+            template: this.standardTpl,
             classname: 'bg-success text-light',
             delay: 15000,
           });
         },
         (error) => {
-          this.message = error.message;
+          this.message =
+            error?.error?.message ||
+            error?.error?.Message ||
+            error?.Message ||
+            error?.message;
           this.toastService.show({
-            template: standardTpl,
+            template: this.standardTpl,
             classname: 'bg-danger text-light',
             delay: 15000,
           });

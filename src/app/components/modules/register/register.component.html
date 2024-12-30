@@ -333,7 +333,7 @@
                   type="button"
                   class="btn"
                   [disabled]="form.invalid"
-                  (click)="register(standardTpl)"
+                  (click)="register()"
                 >
                   Register
                 </button>
@@ -347,3 +347,4 @@
 </section>
 <!-- /oln Section -->
 <ng-template #standardTpl> {{ message }} </ng-template>
+<oln-pop-up></oln-pop-up>

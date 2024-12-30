@@ -1,6 +1,10 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import {
+  HashLocationStrategy,
+  LocationStrategy,
+  NgTemplateOutlet,
+} from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -93,7 +97,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort';
     EscortsDashboardComponent,
     AdminDashboardComponent,
     ReviewsComponent,
-    ReviewEscortComponent
+    ReviewEscortComponent,
   ],
   imports: [
     BrowserModule,
@@ -104,6 +108,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort';
     NgbModule,
     PopUpModule,
     GoogleMapsModule,
+    NgTemplateOutlet,
   ],
   exports: [SidebarComponent],
   providers: [

@@ -11,7 +11,6 @@ export class DashboardMainComponent implements OnInit {
 
   constructor(private store: Store) {
     this.store.subscribe((user: any) => {
-      console.log('user', user);
       this.user = user?.state;
     });
   }
