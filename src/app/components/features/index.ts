@@ -4,7 +4,6 @@ export * from './dashboard/escort/escort.component';
 export * from './dashboard/escort/escorts.module';
 export * from './dashboard/escort/images/images.component';
 export * from './dashboard/escort/profile/profile.component';
-export * from './dashboard/escort/review-escort.component';
 export * from './dashboard/routing/admin-routing.module';
 export * from './dashboard/routing/escort-routing.module';
 export * from '../modules/home/home.component';

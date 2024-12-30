@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 import { action } from './shared/configs/store';
 import { homeMenu } from './shared/model';
 import { environment } from 'src/environment/environment';
+import { AuthService } from './shared/services';
 
 @Component({
   selector: 'app-root',
@@ -14,23 +15,25 @@ import { environment } from 'src/environment/environment';
 })
 export class AppComponent implements OnInit {
   homeMenu = homeMenu;
+  savedToken: any;
   constructor(
     private router: Router,
     private activeRouter: ActivatedRoute,
     private title: Title,
-    private _store: Store
+    private _store: Store,
+    private authService: AuthService
   ) {
-    const savedToken = JSON.parse(localStorage.getItem('appState') || '{}');
-    if (savedToken)
+    this.savedToken = JSON.parse(localStorage.getItem('appState') || '{}');
+    if (this.savedToken)
       this._store.dispatch(
         action({
-          token: savedToken?.token,
-          nickName: savedToken.nickName,
-          phoneNumber: savedToken.phoneNumber,
-          role: savedToken.role,
-          id: savedToken.id,
-          isActive: savedToken.isActive,
-          userType: savedToken.userType
+          token: this.savedToken?.token,
+          nickName: this.savedToken.nickName,
+          phoneNumber: this.savedToken.phoneNumber,
+          role: this.savedToken.role,
+          id: this.savedToken.id,
+          isActive: this.savedToken.isActive,
+          userType: this.savedToken.userType,
         })
       );
     this.setTitleAndHeading();

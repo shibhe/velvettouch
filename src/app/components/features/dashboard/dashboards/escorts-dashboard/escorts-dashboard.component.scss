@@ -1,0 +1,171 @@
+// Variables
+// ------------------
+$background: #f7f7f7;
+$offwhite: #fffffe;
+$primary: #37a39e;
+$secondary: #e45858;
+$dark: #3a3a3a;
+
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "dark": $dark,
+);
+
+.logo-wrap {
+  width: 75%;
+  margin: 0 auto;
+  max-width: 250px;
+  padding: 8px 0;
+  font-size: 28px;
+  color: #990011;
+}
+
+// Buttons / Links
+// ------------------
+a {
+  color: $primary;
+
+  &.btn {
+    &.btn-primary {
+      background: $primary;
+      border-color: $primary;
+      &:hover {
+        background: darken($primary, 3);
+      }
+    }
+  }
+  &.h-primary-outline {
+    color: initial;
+    &:hover {
+      & > .card {
+        border-color: $primary;
+      }
+    }
+  }
+}
+
+// Cards
+// ------------------
+.card {
+  border-color: rgba($color: $dark, $alpha: 0.15);
+}
+
+// Dropdowns
+// ------------------
+.dropdown-usrn {
+  margin-top: 0.25rem;
+}
+
+// Sidebar
+// ------------------
+#sidebar-toggle {
+  display: none;
+}
+
+#sidebar {
+  background: $dark;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  padding: 20px 0 0;
+  .bi {
+    max-width: 20px;
+    margin-right: 2px;
+    stroke: lighten($color: $dark, $amount: 40%);
+  }
+  ul {
+    li {
+      a {
+        color: #ffffff;
+        border-left: 3px solid transparent;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+        &.active {
+          border-left: 3px solid #6fd1cd;
+        }
+      }
+    }
+  }
+}
+
+// Tables
+// ------------------
+table {
+  tbody {
+    tr {
+      td {
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// Row Stats
+// ------------------
+.row-stats {
+  a {
+    text-decoration: none;
+    .bi {
+      fill: $primary;
+    }
+  }
+}
+
+// Search Group
+// ------------------
+.search-group {
+  position: relative;
+  .bi {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+  input {
+    padding-left: 40px;
+  }
+}
+
+.page-link {
+  color: $primary;
+}
+
+// Media Queries
+// ------------------
+
+// `sm` applies to x-small devices (portrait phones, less than 576px)
+@media (max-width: 575.98px) {
+}
+
+// `md` applies to small devices (landscape phones, less than 768px)
+@media (max-width: 767.98px) {
+  .dropdown-usrn {
+    display: none;
+  }
+  .search-group {
+    margin: 15px 0;
+  }
+  .row-stats {
+    a {
+      display: block;
+    }
+  }
+  .mb-2-sm {
+    margin-bottom: 20px !important;
+  }
+  #sidebar-toggle {
+    background: $primary;
+    display: inline-block;
+    position: absolute;
+    left: 6px;
+    z-index: 99999;
+    top: 15px;
+    color: #fff;
+    width: auto;
+  }
+  .search-group {
+    margin-left: 40px;
+  }
+}

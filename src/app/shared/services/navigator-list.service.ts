@@ -15,19 +15,19 @@ export class NavMenuService {
       },
       {
         name: 'Profile',
-        url: './profile',
+        url: './user/profile',
         icon: 'bi bi-person',
         showTab: true,
       },
       {
         name: 'Users',
-        url: './users',
+        url: './user/users',
         icon: 'bi bi-people',
         showTab: true,
       },
       {
         name: 'Reviews',
-        url: './review',
+        url: './user/review',
         icon: 'bi bi-card-list',
         showTab: true,
       },

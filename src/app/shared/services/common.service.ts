@@ -16,11 +16,12 @@ export class CommonService {
     this.baseUrl = Config.baseUrl;
   }
 
-  getUsers(paginator: any, keyword?: any) {
+  getUsers(paginator: any, city: string, keyword?: any) {
     this.params = new HttpParams()
       .set('pageNumber', paginator?.pageNumber)
       .set('pageSize', paginator?.pageSize);
     if (keyword) this.params = this.params.set('keywork', keyword);
+    if (city) this.params = this.params.set('city', city);
     return this.http.get(`${this.baseUrl}User/users-list`, {
       params: this.params,
     });
@@ -31,7 +32,7 @@ export class CommonService {
       .set('pageNumber', paginator?.pageNumber)
       .set('pageSize', paginator?.pageSize);
     if (keyword) this.params = this.params.set('keywork', keyword);
-    return this.http.get(`${this.baseUrl}User/users-list/search`, {
+    return this.http.get(`${this.baseUrl}User/user-list/search`, {
       params: this.params,
     });
   }

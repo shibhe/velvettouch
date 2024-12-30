@@ -52,6 +52,10 @@ import { CardListComponent } from './shared/components/cards/card-list/card-list
 import { DashboardMainComponent } from './components/features/dashboard/dashboard-main/dashboard-main.component';
 import { BasicSearchComponent } from './shared/components/basic-search/basic-search.component';
 import { IsLoggedInDirective, PermissionDirective } from './shared/directives';
+import { EscortsDashboardComponent } from './components/features/dashboard/dashboards/escorts-dashboard/escorts-dashboard.component';
+import { AdminDashboardComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin-dashboard.component';
+import { ReviewsComponent } from './shared/components/reviews/reviews.component';
+import { ReviewEscortComponent } from './components/features/dashboard/escort';
 
 @NgModule({
   declarations: [
@@ -86,6 +90,10 @@ import { IsLoggedInDirective, PermissionDirective } from './shared/directives';
     DashboardMainComponent,
     BasicSearchComponent,
     IsLoggedInDirective,
+    EscortsDashboardComponent,
+    AdminDashboardComponent,
+    ReviewsComponent,
+    ReviewEscortComponent
   ],
   imports: [
     BrowserModule,

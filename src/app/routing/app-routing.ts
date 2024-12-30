@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { MainComponent } from '../shared/components/main/main.component';
 import { HomeComponent } from '../components/modules/home/home.component';
 import { GlobalResolver } from '../shared/resolver/global.resolver';
-import { EscortRoleGuard } from '../shared/guard/escort-role.guard';
 import {
   ContactUsComponent,
   DisclaimerComponent,
@@ -13,27 +12,14 @@ import {
 } from '../components/modules';
 import { CardDetailComponent, CardsComponent } from '../shared/components';
 import { UserResolver } from '../shared/resolver';
-import { ReviewEscortComponent } from '../components/features/dashboard/escort/review-escort.component';
 import { RoleType } from '../shared/model';
 import { AuthGuard } from '../shared/guard';
-import {
-  DashboardMainComponent,
-  EscortComponent,
-} from '../components/features';
+import { DashboardMainComponent } from '../components/features';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'landing',
-    pathMatch: 'full',
-  },
-  {
-    path: 'landing',
     component: TermsAndConditionsComponent,
-    data: {
-      title:
-        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
-    },
   },
   {
     path: 'oln',
@@ -45,17 +31,11 @@ export const routes: Routes = [
         redirectTo: '/home',
         pathMatch: 'full',
       },
-
       {
         path: 'home',
         resolve: { info: GlobalResolver },
         component: HomeComponent,
         data: { title: 'Home | VelvetTouch.co.za' },
-      },
-      {
-        path: 'review-escort',
-        component: ReviewEscortComponent,
-        data: { title: 'Review | VelvetTouch.co.za' },
       },
       {
         path: 'login',
@@ -93,6 +73,12 @@ export const routes: Routes = [
           },
         ],
       },
+    ],
+  },
+  {
+    path: 'user',
+    component: DashboardMainComponent,
+    children: [
       {
         path: 'admin',
         data: {
@@ -106,27 +92,18 @@ export const routes: Routes = [
           ).then((m) => m.AdminRoutingModule),
       },
       {
-        path: 'user',
+        path: 'escort',
         data: {
           title: 'Dashboard | VelvetTouch.co.za',
           role: [RoleType.ESCORT, RoleType.SUPPORT, RoleType.VIEWER],
         },
         resolve: { info: UserResolver },
         canActivate: [AuthGuard],
-        component: EscortComponent,
-        // loadChildren: () =>
-        //   import(
-        //     '../components/features/dashboard/routing/escort-routing.module'
-        //   ).then((m) => m.EscortRoutingModule),
+        loadChildren: () =>
+          import(
+            '../components/features/dashboard/routing/escort-routing.module'
+          ).then((m) => m.EscortRoutingModule),
       },
     ],
-  },
-  {
-    path: '**',
-    component: TermsAndConditionsComponent,
-    data: {
-      title:
-        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
-    },
   },
 ];

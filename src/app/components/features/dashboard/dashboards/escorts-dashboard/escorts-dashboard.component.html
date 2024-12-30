@@ -1,0 +1,112 @@
+<div class="container-fluid mb-4">
+  <div class="row">
+    <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+      <div class="position-sticky sidebar-sticky">
+        <div class="logo-wrap text-center">VelvetTouch.co.za</div>
+        <ul class="nav flex-column mt-4">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              aria-current="page"
+              routerLink="./escort/overview"
+            >
+              <i class="bi bi-grid"></i>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="./escort/profile">
+              <i class="bi bi-person"></i>
+              User profile
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="./escort/users">
+              <i class="bi bi-people"></i>
+              Users
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <nav
+      class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-md-3 bg-white shadow-sm"
+    >
+      <div class="row">
+        <button class="btn btn-link" id="sidebar-toggle">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            fill="currentColor"
+            class="bi bi-list"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"
+            />
+          </svg>
+        </button>
+        <div class="col-md-4 ps-md-0 ps-4">
+          <form role="search">
+            <div class="search-group">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-search"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+                />
+              </svg>
+              <input
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+                aria-label="Search"
+              />
+            </div>
+          </form>
+          <!-- ./form -->
+        </div>
+        <!-- ./col -->
+        <div class="col-md-8">
+          <div class="dropdown text-end dropdown-usrn">
+            <a
+              href="#"
+              class="link-dark text-decoration-none dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              {{ user?.nickName }}
+            </a>
+            <ul class="dropdown-menu text-small">
+              <li>
+                <a class="dropdown-item" routerLink="./escort/profile"
+                  >Profile</a
+                >
+              </li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+              <li><a class="dropdown-item" (click)="logout()">Sign out</a></li>
+            </ul>
+          </div>
+          <!-- ./dropdown -->
+        </div>
+        <!-- ./col -->
+      </div>
+      <!-- ./row -->
+    </nav>
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  <!-- ./row -->
+</div>
+<!-- ./container-fluid -->

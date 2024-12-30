@@ -9,7 +9,9 @@ export class CardListComponent {
   @Input() items: any[] = [];
   @Input() pages: any;
   @Input() currentPage: any;
+  @Input() loader = false;
 
+  constructor() {}
   selectPageControl(event: any) {
     console.log(event);
   }

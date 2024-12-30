@@ -33,6 +33,7 @@ export class CardDetailComponent implements OnDestroy {
         .subscribe(
           (value: any) => {
             this.title = history?.state?.title;
+            console.log('title', this.title)
             this.loader = false;
             this.data = value?.response;
           },

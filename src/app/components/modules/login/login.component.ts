@@ -72,7 +72,7 @@ export class LoginComponent implements OnDestroy {
             localStorage.setItem('appState', JSON.stringify(userDetail));
             this.authService.isLoggedIn = userDetail;
             this._store.dispatch(action(userDetail));
-            const route = user.role == 'admin' ? 'oln/admin' : 'oln/user';
+            const route = user.role == 'admin' ? 'user/admin' : 'user/escort';
             this.router.navigate([`${route}`]);
           }
         },

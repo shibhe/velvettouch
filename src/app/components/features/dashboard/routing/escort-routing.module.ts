@@ -1,23 +1,35 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
-import { EscortComponent, ProfileComponent } from '../escort';
-import { EscortRoleGuard } from 'src/app/shared/guard';
+import {
+  EscortComponent,
+  ProfileComponent,
+  ReviewEscortComponent,
+} from '../escort';
 
 const routes: Routes = [
   {
     path: '',
-    canActivate: [EscortRoleGuard],
-    children: [
-      {
-        path: 'escorts',
-        component: EscortComponent,
-      },
-      {
-        path: '',
-        redirectTo: 'profile',
-        component: ProfileComponent,
-      },
-    ],
+    redirectTo: 'overview',
+    pathMatch: 'full',
+  },
+  {
+    path: 'overview',
+    data: {
+      title: 'Overview | VelvetTouch.co.za',
+    },
+    component: EscortComponent,
+  },
+  {
+    path: 'review',
+    component: ReviewEscortComponent,
+    data: { title: 'Review | VelvetTouch.co.za' },
+  },
+  {
+    path: 'profile',
+    data: {
+      title: 'Profile | VelvetTouch.co.za',
+    },
+    component: ProfileComponent,
   },
 ];
 

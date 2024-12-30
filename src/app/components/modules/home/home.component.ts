@@ -30,6 +30,7 @@ export class HomeComponent implements OnDestroy {
   }
 
   search(event: any) {
+    this.loader = true;
     this.searchText = event;
     this.service
       .getUsersList(
