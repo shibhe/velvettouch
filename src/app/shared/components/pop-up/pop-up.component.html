@@ -1,16 +1,10 @@
-<div
-  [class]="'toast align-items-center  border-0 ' + className"
-  role="alert"
-  aria-live="assertive"
-  aria-atomic="true"
->
-  <div class="d-flex">
-    <div class="toast-body">{{ message }}</div>
-    <button
-      type="button"
-      class="btn-close btn-close-white me-2 m-auto"
-      data-bs-dismiss="toast"
-      aria-label="Close"
-    ></button>
-  </div>
-</div>
+<ng-container *ngFor="let toast of toasts">
+  <ngb-toast
+    [class]="toast.classname"
+    [autohide]="true"
+    [delay]="toast.delay || 5000"
+    (hidden)="remove(toast)"
+  >
+    <ng-template [ngTemplateOutlet]="toast.template"></ng-template>
+  </ngb-toast>
+</ng-container>

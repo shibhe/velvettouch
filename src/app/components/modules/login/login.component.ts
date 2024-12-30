@@ -1,14 +1,23 @@
-import { Component, OnDestroy } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { AuthService, CommonService } from 'src/app/shared/services';
 import {
-  action,
-} from '../../../shared/configs/store/app-state.store';
+  AuthService,
+  CommonService,
+  ToastService,
+} from 'src/app/shared/services';
+import { action } from '../../../shared/configs/store/app-state.store';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
@@ -18,7 +27,8 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnDestroy {
+export class LoginComponent implements OnDestroy, OnInit {
+  @ViewChild('standardTpl', { static: true }) standardTpl!: TemplateRef<any>;
   private destroy$ = new Subject<void>();
   form: FormGroup;
   togglePassword = false;
@@ -30,6 +40,7 @@ export class LoginComponent implements OnDestroy {
     private service: CommonService,
     private router: Router,
     private authService: AuthService,
+    private toastService: ToastService,
     private _store: Store
   ) {
     this.form = this.fb.group({
@@ -48,6 +59,8 @@ export class LoginComponent implements OnDestroy {
     });
   }
 
+  ngOnInit(): void {}
+
   login() {
     // 0797591357
     // Password1!
@@ -59,6 +72,12 @@ export class LoginComponent implements OnDestroy {
         (response: any) => {
           this.success = response.success;
           if (this.success) {
+            this.toastService.show({
+              template: this.standardTpl,
+              classname: 'bg-success text-light',
+              delay: 10000,
+            });
+            this.message = 'Successful logged in';
             const user = this.decodeToken(response?.response?.token);
             const userDetail = {
               token: response?.response?.token,
@@ -83,6 +102,11 @@ export class LoginComponent implements OnDestroy {
             error?.error?.Message ||
             error?.Message ||
             error?.message;
+          this.toastService.show({
+            template: this.standardTpl,
+            classname: 'bg-danger text-light',
+            delay: 10000,
+          });
           // setTimeout(() => {
           //   this.success = true;
           // }, 10000);

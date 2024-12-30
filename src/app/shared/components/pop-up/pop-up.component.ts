@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Component } from '@angular/core';
+import { Toast, ToastService } from '../../services';
 
 @Component({
   selector: 'oln-pop-up',
@@ -7,12 +7,13 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
   styleUrls: ['./pop-up.component.scss'],
 })
 export class PopUpComponent {
-  @Input() message: any;
-  @Input() className: any;
+  toasts: Toast[] = [];
 
-  constructor(private activeModal: NgbActiveModal) {}
+  constructor(private toastService: ToastService) {
+    this.toasts = this.toastService.toasts;
+  }
 
-  close() {
-    this.activeModal.close('Close me');
+  remove(_t3: Toast) {
+    this.toastService.remove(_t3);
   }
 }
