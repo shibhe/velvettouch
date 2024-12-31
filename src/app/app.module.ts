@@ -117,7 +117,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort';
     UserResolver,
     AuthService,
     { provide: HTTP_INTERCEPTORS, useClass: GlobalInterceptor, multi: true },
-    { provide: LocationStrategy, useClass: HashLocationStrategy },
+    // { provide: LocationStrategy, useClass: HashLocationStrategy },
     ToastService,
     NavMenuService,
   ],

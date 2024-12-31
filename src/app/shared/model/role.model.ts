@@ -4,4 +4,5 @@ export enum RoleType {
   SUPPORT = 'SUPPORT',
   SUPER_USER = 'SUPER_USER',
   VIEWER = 'VIEWER',
+  VIP = 'VIP',
 }

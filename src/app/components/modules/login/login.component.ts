@@ -34,6 +34,7 @@ export class LoginComponent implements OnDestroy, OnInit {
   togglePassword = false;
   success = true;
   message = '';
+  loader = false;
 
   constructor(
     private fb: FormBuilder,
@@ -65,12 +66,14 @@ export class LoginComponent implements OnDestroy, OnInit {
     // 0797591357
     // Password1!
     this.success = true;
+    this.loader = true;
     this.service
       .login(this.form.value)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (response: any) => {
           this.success = response.success;
+          this.loader = false;
           if (this.success) {
             this.toastService.show({
               template: this.standardTpl,
@@ -97,6 +100,7 @@ export class LoginComponent implements OnDestroy, OnInit {
         },
         (error) => {
           this.success = false;
+          this.loader = false;
           this.message =
             error?.error?.message ||
             error?.error?.Message ||

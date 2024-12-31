@@ -2,7 +2,10 @@
   <!-- Section Title -->
   <div class="container section-title">
     <h2>Contact</h2>
-    <p>For enquiries and to list on ValvetTouch please email/call:</p>
+    <p>
+      For inquiries or to list on ValvetTouch.co.za, please contact us via email
+      or WhatsApp:
+    </p>
   </div>
   <!-- End Section Title -->
 
@@ -14,23 +17,27 @@
         <div
           class="info-item d-flex flex-column justify-content-center align-items-center"
           data-aos-delay="300"
+          (click)="sendRequest()"
+          style="cursor: pointer"
         >
           <i class="bi bi-whatsapp"></i>
-          <h3>Call/WhatsApp</h3>
+          <h3>WhatsApp</h3>
           <p>+27 68 649 4265</p>
         </div>
       </div>
       <!-- End Info Item -->
 
       <div class="col-lg-6 col-md-6">
-        <div
+        <a
           class="info-item d-flex flex-column justify-content-center align-items-center"
           data-aos-delay="400"
+          style="color: black"
+          href="mailto:velvettouchza@gmail.com"
         >
           <i class="bi bi-envelope"></i>
           <h3>Email Us</h3>
           <p>velvettouchza@gmail.com</p>
-        </div>
+        </a>
       </div>
       <!-- End Info Item -->
     </div>

@@ -35,11 +35,17 @@
   content: "";
   display: block;
   position: absolute;
-  top: 2px;
+  top: 5px;
   left: 9px;
   width: 6px;
   height: 14px;
   border: solid #dee2e6;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+}
+
+@media (max-width: 768px) {
+  .form-group input:checked + label:after {
+    left: 20px;
+  }
 }

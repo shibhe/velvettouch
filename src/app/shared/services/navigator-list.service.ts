@@ -8,30 +8,6 @@ export class NavMenuService {
   getMainNavigationMenu(): Observable<any[]> {
     const menuItems = [
       {
-        name: 'Dashboard',
-        url: './user',
-        icon: 'bi bi-grid',
-        showTab: true,
-      },
-      {
-        name: 'Profile',
-        url: './user/profile',
-        icon: 'bi bi-person',
-        showTab: true,
-      },
-      {
-        name: 'Users',
-        url: './user/users',
-        icon: 'bi bi-people',
-        showTab: true,
-      },
-      {
-        name: 'Reviews',
-        url: './user/review',
-        icon: 'bi bi-card-list',
-        showTab: true,
-      },
-      {
         name: 'Register',
         url: './register',
         icon: 'bi bi-plus-circle',

@@ -63,6 +63,7 @@
                   name="phoneNumber"
                   placeholder="Phone number"
                   formControlName="phoneNumber"
+                  maxlength="10"
                   required
                 />
                 <div
@@ -153,7 +154,7 @@
                   type="text"
                   class="form-control"
                   name="bust"
-                  placeholder="Bust"
+                  placeholder="Bust (in cm)"
                   formControlName="bust"
                   required
                 />
@@ -280,13 +281,24 @@
                 </div>
               </div>
               <div class="col-md-12 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="referralPhoneNumber"
-                  placeholder="Referral phone number"
-                  formControlName="referralPhoneNumber"
-                />
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="referralPhoneNumber"
+                    placeholder="Referral phone number"
+                    maxlength="10"
+                    formControlName="referralPhoneNumber"
+                    aria-label="referralPhoneNumber"
+                    style="border-right: none"
+                  />
+                  <span
+                    class="input-group-text"
+                    style="border-left: none; background: transparent"
+                    title="To earn referral rewards, the referee must either complete the necessary requirements or remain active for 2 months."
+                    ><i class="bi bi-info-circle"></i
+                  ></span>
+                </div>
                 <div
                   *ngIf="
                     f['referralPhoneNumber'].invalid &&
@@ -323,8 +335,12 @@
 
               <div class="col-md-12 col-sm-12 d-flex justify-content-start">
                 <oln-checkbox
-                  [label]="'I agree to and accept the terms and conditions'"
-                  [errorMessage]="'Confirmation is required.'"
+                  [label]="
+                    'Please confirm that you have read and agree to the terms and conditions'
+                  "
+                  [errorMessage]="
+                    'You must confirm that you have read and agree to the terms and conditions before proceed.'
+                  "
                   (resultEvt)="resultEvt($event)"
                 ></oln-checkbox>
               </div>
@@ -335,7 +351,12 @@
                   [disabled]="form.invalid"
                   (click)="register()"
                 >
-                  Register
+                  <span *ngIf="!loader">Register</span>
+                  <div
+                    class="spinner-border"
+                    *ngIf="loader"
+                    role="status"
+                  ></div>
                 </button>
               </div>
             </div>

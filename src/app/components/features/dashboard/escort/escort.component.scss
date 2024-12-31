@@ -1,3 +1,6 @@
+// @import "https://unpkg.com/jolty-ui/dist/jolty-ui.min.css";
+
+
 h1 {
   color: white;
 }
@@ -41,7 +44,6 @@ thead th img {
 
 thead th:nth-child(1) {
   position: relative;
-  display: block;
   padding: 10px 20px;
   color: black;
   box-shadow: 0 1px 2px #efefef;
@@ -64,7 +66,6 @@ tbody td {
 
 tbody tr td:nth-child(1) {
   position: relative;
-  display: block;
   background-color: #f5f9fb;
   border-bottom: 1px;
   border-right: 1px;
@@ -77,3 +78,5 @@ tbody tr td:nth-child(1) img {
   height: 50px;
   margin-right: 5px;
 }
+
+

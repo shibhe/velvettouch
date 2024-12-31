@@ -553,13 +553,7 @@ h6 {
 .oln .oln-form .form-control:focus,
 .oln .oln-form .form-select:focus {
   box-shadow: none;
-  border-color: var(--accent-color);
 }
-
-// .oln .oln-form .form-control::placeholder,
-// .oln .oln-form .form-select::placeholder {
-//   color: color-mix(in srgb, var(--default-color), transparent 50%);
-// }
 
 .oln .oln-form .btn {
   background-color: #e2b848;

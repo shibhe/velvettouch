@@ -5,6 +5,7 @@ import {
   ProfileComponent,
   ReviewEscortComponent,
 } from '../escort';
+import { EscortsUsersComponent } from '../escort/escorts-users/escorts-users.component';
 
 const routes: Routes = [
   {
@@ -30,6 +31,13 @@ const routes: Routes = [
       title: 'Profile | VelvetTouch.co.za',
     },
     component: ProfileComponent,
+  },
+  {
+    path: 'users',
+    data: {
+      title: 'Users | VelvetTouch.co.za',
+    },
+    component: EscortsUsersComponent,
   },
 ];
 

@@ -85,7 +85,12 @@
                   class="btn"
                   [disabled]="form.invalid"
                 >
-                  Login
+                  <span *ngIf="!loader">Login</span>
+                  <div
+                    class="spinner-border"
+                    *ngIf="loader"
+                    role="status"
+                  ></div>
                 </button>
               </div>
             </div>

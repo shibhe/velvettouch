@@ -44,6 +44,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   confirmTogglePassword = false;
   selectedAddress: any;
   place: any;
+  loader = false;
 
   constructor(
     private fb: FormBuilder,
@@ -164,11 +165,13 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
   // Register function
   register() {
+    this.loader = true;
     this.service
       .register(this.form.value)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
         (value: any) => {
+          this.loader = false;
           this.form.reset();
           this.message = value?.message;
           this.toastService.show({
@@ -178,6 +181,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
           });
         },
         (error) => {
+          this.loader = false;
           this.message =
             error?.error?.message ||
             error?.error?.Message ||

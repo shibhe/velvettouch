@@ -20,6 +20,10 @@ export const routes: Routes = [
   {
     path: '',
     component: TermsAndConditionsComponent,
+    data: {
+      title:
+        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
+    },
   },
   {
     path: 'oln',
