@@ -43,7 +43,7 @@ export class NavMenuService {
       {
         name: 'Scam alert',
         url: './safety',
-        icon: 'bi bi-search',
+        icon: 'bi bi-lightbulb',
         showTab: false,
       },
     ];

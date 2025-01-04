@@ -3,8 +3,8 @@
     <form [formGroup]="form">
       <div class="searchBox">
         <p class="mb-1">General Search</p>
-        <div class="searchContainer">
-          <div class="input-group">
+        <div class="row">
+          <div class="col-md-8 col-sm-12 mb-2">
             <input
               type="text"
               formControlName="globalName"
@@ -14,13 +14,15 @@
               class="form-control mr-2"
             />
           </div>
-          <button class="btn btn-primary" (click)="toggleFilters()">
-            Advanced search
-          </button>
+          <div class="col-md-4 col-sm-12">
+            <button class="btn btn-primary" (click)="toggleFilters()">
+              Advanced search
+            </button>
+          </div>
         </div>
 
-        <div class="filtersContainer" id="FiltersBox" *ngIf="isAdvancedSearch">
-          <div class="form-group">
+        <div class="row mt-3" id="FiltersBox" *ngIf="isAdvancedSearch">
+          <div class="form-group col-md-3 col-sm-12">
             <label> Gender: </label>
             <select class="form-control" formControlName="gender">
               <option value="" selected>Select gender</option>
@@ -30,7 +32,7 @@
             </select>
           </div>
 
-          <div class="form-group">
+          <div class="form-group col-md-3 col-sm-12">
             <label> Area: </label>
             <input
               type="text"
@@ -40,7 +42,7 @@
             />
           </div>
 
-          <div class="form-group">
+          <div class="form-group col-md-3 col-sm-12">
             <label> Hair: </label>
             <select class="form-control" formControlName="hair">
               <option value="" selected>Select hair color</option>
@@ -50,7 +52,7 @@
             </select>
           </div>
 
-          <div class="form-group">
+          <div class="form-group col-md-3 col-sm-12">
             <label> Eyes: </label>
             <select class="form-control" formControlName="eye">
               <option value="" selected>Select eye color</option>
@@ -59,7 +61,13 @@
               </option>
             </select>
           </div>
-          <button class="btn btn-primary" (click)="search()">Search</button>
+        </div>
+        <div class="row">
+          <div class="col">
+            <button class="btn btn-primary mt-3" (click)="search()">
+              Search
+            </button>
+          </div>
         </div>
       </div>
     </form>
