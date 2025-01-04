@@ -34,7 +34,6 @@ export class CardDetailComponent implements OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (value: any) => {
-            console.log(history.state);
             this.title = history?.state?.title;
             this.message = history?.state?.message;
             this.loader = false;
@@ -63,7 +62,6 @@ export class CardDetailComponent implements OnDestroy {
   }
 
   showPic(event: any) {
-    console.log(event);
     const imgElem = event.target;
     var target = event.target || event.srcElement || event.currentTarget;
     var srcAttr = target.attributes.src;
