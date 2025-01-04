@@ -1,6 +1,6 @@
 <oln-loader *ngIf="loader"></oln-loader>
 <div class="row" *ngIf="!loader">
-  <div class="col-md-12">
+  <div class="col-md-8 col-sm-9">
     <!-- <div class="section-title mb-3" data-aos="fade-up">
       <oln-basic-search (searchTermEmitter)="search($event)"></oln-basic-search>
     </div> -->
@@ -11,7 +11,41 @@
       [loader]="loader"
     ></oln-card-list>
   </div>
-  <!-- <div class="col-md-2">
-    <div class="">Advertisement</div>
-  </div> -->
+  <div class="col-md-4 col-sm-12">
+    <div class="pricing-container">
+      <div class="pricing-card popular">
+        <div class="inner-glow"></div>
+        <div class="highlight">SPECIAL</div>
+        <!-- <h2 class="plan-name">Special</h2> -->
+        <div class="price mb-3">Get 1 Month Free on us!</div>
+        <p>
+          We're offering you an exclusive one-month free subscription to enjoy
+          our full range of adult entertainment. Dive into a world of
+          high-quality videos, live streams, and more – all at no charge for the
+          next 30 days.
+        </p>
+        <p><b>How it works:</b></p>
+        <ul class="features">
+          <li>Sign up or log in to your account.</li>
+          <li>
+            Activate your free trial and start exploring our premium content.
+          </li>
+          <li>
+            After the first 30 days, you'll automatically be subscribed to our
+            regular plan, but you can cancel at any time before the trial ends.
+          </li>
+        </ul>
+        <button class="cta-button" routerLink="../register">
+          Register now
+        </button>
+        <p class="comparison">
+          Indulge in a premium experience with no obligation. It's time to treat
+          yourself with the best in adult entertainment!
+        </p>
+        <p class="comparison">
+          <b>Note:</b> You will only be charged for capturing pictures.
+        </p>
+      </div>
+    </div>
+  </div>
 </div>

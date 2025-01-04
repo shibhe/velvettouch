@@ -22,6 +22,7 @@ export class PaginationComponent {
 
   ngOnInit() {
     //set page count i.e number of pages to be displayed
+    console.log('pages', this.pages)
     if (this.pages < this.initialCount) {
       this.pageCount = this.pages;
     } else {
