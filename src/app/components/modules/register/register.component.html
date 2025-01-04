@@ -280,25 +280,20 @@
                   </div>
                 </div>
               </div>
-              <div class="col-md-12 col-sm-12">
-                <div class="input-group">
-                  <input
-                    type="text"
-                    class="form-control"
-                    name="referralPhoneNumber"
-                    placeholder="Referral phone number"
-                    maxlength="10"
-                    formControlName="referralPhoneNumber"
-                    aria-label="referralPhoneNumber"
-                    style="border-right: none"
-                  />
-                  <span
-                    class="input-group-text"
-                    style="border-left: none; background: transparent"
-                    title="To earn referral rewards, the referee must either complete the necessary requirements or remain active for 2 months."
-                    ><i class="bi bi-info-circle"></i
-                  ></span>
-                </div>
+              <div class="col-md-12 col-sm-12 text-start">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="referralPhoneNumber"
+                  placeholder="Referral phone number"
+                  maxlength="10"
+                  formControlName="referralPhoneNumber"
+                  aria-label="referralPhoneNumber"
+                />
+                <small
+                  >To earn referral rewards, the referee must remain active for
+                  2 months.</small
+                >
                 <div
                   *ngIf="
                     f['referralPhoneNumber'].invalid &&

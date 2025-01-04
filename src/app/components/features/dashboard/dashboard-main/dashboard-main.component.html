@@ -1,1 +1,2 @@
-<oln-escorts-dashboard [user]="user"></oln-escorts-dashboard>
+<oln-escorts-dashboard *ngIf="user.role !== 'admin'" [user]="user"></oln-escorts-dashboard>
+<oln-admin-dashboard *ngIf="user.role === 'admin'"></oln-admin-dashboard>

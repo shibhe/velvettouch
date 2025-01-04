@@ -1,12 +1,67 @@
-<form [formGroup]="form">
-  <div class="form-group has-search mb-3">
-    <span class="bi bi-search form-control-feedback"></span>
-    <input
-      type="text"
-      formControlName="globalName"
-      [value]="value"
-      class="form-control"
-      [placeholder]="placeholder"
-    />
+<div class="row">
+  <div class="col-md-12 col-sm-12">
+    <form [formGroup]="form">
+      <div class="searchBox">
+        <p class="mb-1">General Search</p>
+        <div class="searchContainer">
+          <div class="input-group">
+            <input
+              type="text"
+              formControlName="globalName"
+              [value]="value"
+              class="form-control"
+              [placeholder]="placeholder"
+              class="form-control mr-2"
+            />
+          </div>
+          <button class="btn btn-primary" (click)="toggleFilters()">
+            Advanced search
+          </button>
+        </div>
+
+        <div class="filtersContainer" id="FiltersBox" *ngIf="isAdvancedSearch">
+          <div class="form-group">
+            <label> Gender: </label>
+            <select class="form-control" formControlName="gender">
+              <option value="" selected>Select gender</option>
+              <option [value]="item.value" *ngFor="let item of genderList">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label> Area: </label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search area"
+              formControlName="area"
+            />
+          </div>
+
+          <div class="form-group">
+            <label> Hair: </label>
+            <select class="form-control" formControlName="hair">
+              <option value="" selected>Select hair color</option>
+              <option [value]="item.name" *ngFor="let item of hairColors">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label> Eyes: </label>
+            <select class="form-control" formControlName="eye">
+              <option value="" selected>Select eye color</option>
+              <option value="2" *ngFor="let item of eyesColor">
+                {{ item.name }}
+              </option>
+            </select>
+          </div>
+          <button class="btn btn-primary" (click)="search()">Search</button>
+        </div>
+      </div>
+    </form>
   </div>
-</form>
+</div>

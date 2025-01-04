@@ -9,6 +9,10 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrls: ['./cards.component.scss'],
 })
 export class CardsComponent implements OnDestroy {
+  message: any;
+search($event: any) {
+throw new Error('Method not implemented.');
+}
   private destroy$ = new Subject<void>();
   items: any[] = [];
   paginator = {
@@ -39,6 +43,7 @@ export class CardsComponent implements OnDestroy {
       .subscribe(
         (value: any) => {
           this.title = history?.state?.title;
+          this.message = history?.state?.message;
           this.loader = false;
           this.items = value?.response;
         },

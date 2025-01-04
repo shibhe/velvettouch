@@ -54,7 +54,11 @@
           <a
             class="nav-link"
             [routerLink]="['./escorts', 'massage']"
-            [state]="{ title: 'Strictly Massage Only Services' }"
+            [state]="{
+              title: 'Strictly Massage Only Services',
+              message:
+                'Please note these are MASSAGE ONLY services, no fully inclusive extras on offer.'
+            }"
             >Massage only</a
           >
         </li>

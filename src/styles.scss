@@ -621,3 +621,7 @@ h6 {
 .accordion-button::after {
   content: unset;
 }
+
+small {
+  color: var(--nav-hover-color);
+}

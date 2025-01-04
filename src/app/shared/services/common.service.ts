@@ -16,12 +16,24 @@ export class CommonService {
     this.baseUrl = Config.baseUrl;
   }
 
-  getUsers(paginator: any, city: string, keyword?: any) {
+  getUsers(
+    paginator: any,
+    keyword?: any,
+    area?: string,
+    city?: string,
+    hair?: string,
+    eye?: string,
+    gender?: string
+  ) {
     this.params = new HttpParams()
       .set('pageNumber', paginator?.pageNumber)
       .set('pageSize', paginator?.pageSize);
     if (keyword) this.params = this.params.set('keywork', keyword);
     if (city) this.params = this.params.set('city', city);
+    if (area) this.params = this.params.set('area', area);
+    if (hair) this.params = this.params.set('hair', hair);
+    if (eye) this.params = this.params.set('eye', eye);
+    if (gender) this.params = this.params.set('gender', gender);
     return this.http.get(`${this.baseUrl}User/users-list`, {
       params: this.params,
     });

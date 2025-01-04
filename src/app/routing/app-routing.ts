@@ -8,6 +8,7 @@ import {
   EscortListComponent,
   LoginComponent,
   RegisterComponent,
+  ScamAlertComponent,
   TermsAndConditionsComponent,
 } from '../components/modules';
 import { CardDetailComponent, CardsComponent } from '../shared/components';
@@ -60,6 +61,11 @@ export const routes: Routes = [
         path: 'disclaimer',
         component: DisclaimerComponent,
         data: { title: 'Disclaimer | VelvetTouch.co.za' },
+      },
+      {
+        path: 'safety',
+        component: ScamAlertComponent,
+        data: { title: 'Scam alert | VelvetTouch.co.za' },
       },
       {
         path: 'escorts',

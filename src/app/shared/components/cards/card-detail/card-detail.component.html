@@ -2,7 +2,7 @@
   <div class="breadcrumb mb-3">
     <a
       [routerLink]="'../../home'"
-      [state]="{ title: title }"
+      [state]="{ title: title, message: message }"
       style="padding-right: 5px"
       >Home
     </a>
@@ -30,6 +30,9 @@
                     [src]="item?.image || 'assets/img/1.png'"
                     [alt]="item?.imageName"
                     class="img-fluid"
+                    data-toggle="modal"
+                    data-target="#myModal"
+                    (click)="showPic($event)"
                   />
                 </div>
               </div>
@@ -162,4 +165,24 @@
     <div class="gallery"></div>
   </div>
   <div class="col-md-6 col-sm-6 col-lg-6"></div>
+</div>
+
+<div class="modal fade" id="myModal" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" #closebutton class="close" data-dismiss="modal">
+          &times;
+        </button>
+        <h4 class="modal-title">Modal Header</h4>
+      </div>
+      <div class="modal-body">
+        <img
+          src="{{ imgSrc }}"
+          style="max-width: 100%; cursor: pointer"
+          class="modal-hover-opacity"
+        />
+      </div>
+    </div>
+  </div>
 </div>

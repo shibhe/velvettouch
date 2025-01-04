@@ -1,16 +1,30 @@
-.has-search .form-control {
-  padding-left: 2.375rem;
+.searchBox {
+  background: #fff;
+  padding: 2rem;
+
+  .searchContainer {
+    display: grid;
+    grid-template-columns: auto 200px;
+    grid-gap: 15px;
+  }
+
+  .filtersContainer {
+    position: relative;
+    color: #333;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 15px;
+    align-items: center;
+    border-radius: 15px;
+  }
 }
 
-.has-search .form-control-feedback {
-  position: absolute;
-  z-index: 2;
+.resultsContainer {
+  background: #fff;
+  padding: 2rem;
+  border: solid 1px #c3c9d8;
+
   display: block;
-  width: 2.375rem;
-  height: 2.375rem;
-  line-height: 2.375rem;
-  text-align: center;
-  pointer-events: none;
-  color: #aaa;
+  margin: 20px auto;
 }
-

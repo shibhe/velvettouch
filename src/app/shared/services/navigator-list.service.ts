@@ -27,6 +27,7 @@ export class NavMenuService {
         icon: 'bi bi-circle-fill',
         showTab: false,
       },
+
       {
         name: 'Disclaimer',
         url: './disclaimer',
@@ -37,6 +38,12 @@ export class NavMenuService {
         name: 'Contact us',
         url: './contact-us',
         icon: 'bi bi-telephone',
+        showTab: false,
+      },
+      {
+        name: 'Scam alert',
+        url: './safety',
+        icon: 'bi bi-search',
         showTab: false,
       },
     ];

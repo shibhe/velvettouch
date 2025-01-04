@@ -111,9 +111,6 @@ export class LoginComponent implements OnDestroy, OnInit {
             classname: 'bg-danger text-light',
             delay: 10000,
           });
-          // setTimeout(() => {
-          //   this.success = true;
-          // }, 10000);
         }
       );
   }

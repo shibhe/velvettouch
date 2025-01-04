@@ -60,6 +60,7 @@ import { EscortsDashboardComponent } from './components/features/dashboard/dashb
 import { AdminDashboardComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin-dashboard.component';
 import { ReviewsComponent } from './shared/components/reviews/reviews.component';
 import { ReviewEscortComponent } from './components/features/dashboard/escort';
+import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.component';
 
 @NgModule({
   declarations: [
@@ -98,6 +99,7 @@ import { ReviewEscortComponent } from './components/features/dashboard/escort';
     AdminDashboardComponent,
     ReviewsComponent,
     ReviewEscortComponent,
+    ScamAlertComponent,
   ],
   imports: [
     BrowserModule,

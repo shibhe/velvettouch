@@ -5,6 +5,14 @@ import { NgModule } from '@angular/core';
 const adminRoutes: Routes = [
   {
     path: '',
+    redirectTo: 'overview',
+    pathMatch: 'full',
+  },
+  {
+    path: 'overview',
+    data: {
+      title: 'Overview | VelvetTouch.co.za',
+    },
     component: AdminComponent,
   },
 ];

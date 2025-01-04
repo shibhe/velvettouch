@@ -19,6 +19,8 @@ export class CardDetailComponent implements OnDestroy {
   starrs = Array(5).fill(0);
   customerRating = 0;
   data: any;
+  imgSrc: any;
+  message = '';
 
   constructor(
     private fb: FormBuilder,
@@ -32,7 +34,9 @@ export class CardDetailComponent implements OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe(
           (value: any) => {
+            console.log(history.state);
             this.title = history?.state?.title;
+            this.message = history?.state?.message;
             this.loader = false;
             this.data = value?.response;
           },
@@ -56,6 +60,14 @@ export class CardDetailComponent implements OnDestroy {
   }
   customerReview(customerRating: number): void {
     this.customerRating;
+  }
+
+  showPic(event: any) {
+    console.log(event);
+    const imgElem = event.target;
+    var target = event.target || event.srcElement || event.currentTarget;
+    var srcAttr = target.attributes.src;
+    this.imgSrc = srcAttr.nodeValue;
   }
 
   onSubmit(): void {
