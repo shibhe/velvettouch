@@ -56,6 +56,11 @@
 }
 
 .bi-whatsapp::before,
-.bi-envelope::before {
+.bi-envelope::before,
+.bi-clock::before {
   color: #47c654;
+}
+
+h3 {
+  margin-top: 0.5rem;
 }
