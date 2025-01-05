@@ -7,6 +7,7 @@ import {
   DisclaimerComponent,
   EscortListComponent,
   LoginComponent,
+  PrivacyPolicyComponent,
   RegisterComponent,
   ScamAlertComponent,
   TermsAndConditionsComponent,
@@ -66,6 +67,11 @@ export const routes: Routes = [
         path: 'safety',
         component: ScamAlertComponent,
         data: { title: 'Scam alert | VelvetTouch.co.za' },
+      },
+      {
+        path: 'privacy',
+        component: PrivacyPolicyComponent,
+        data: { title: 'Privacy Policy | VelvetTouch.co.za' },
       },
       {
         path: 'escorts',

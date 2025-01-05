@@ -80,7 +80,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       town: new FormControl(''),
       province: new FormControl(''),
       country: new FormControl(''),
-      age: new FormControl('', [Validators.required]),
+      age: new FormControl('', [Validators.required, Validators.min(18)]),
       canTravel: new FormControl('', [Validators.required]),
       eyeColour: new FormControl('', [Validators.required]),
       bust: new FormControl('', [Validators.required]),

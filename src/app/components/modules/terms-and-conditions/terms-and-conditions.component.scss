@@ -1,5 +1,5 @@
 .oln {
-  margin-top: 5rem;
+  margin-top: 6rem;
 }
 
 .oln h2 {
@@ -175,5 +175,12 @@
   .oln .dots-3 {
     width: 80px;
     height: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .oln {
+    margin-top: 2.5rem;
+    padding: 20px;
   }
 }

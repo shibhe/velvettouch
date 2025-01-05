@@ -122,6 +122,9 @@
                   <div *ngIf="f['age'].errors?.['required']">
                     Age is required.
                   </div>
+                  <div *ngIf="f['age'].errors?.['min']">
+                    You must be 18 years old or older.
+                  </div>
                 </div>
               </div>
 

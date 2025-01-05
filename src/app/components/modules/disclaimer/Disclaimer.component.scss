@@ -1,10 +1,15 @@
-.oln h2 {
+.oln h2,
+.oln h5 {
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 20px;
   padding-bottom: 20px;
   text-transform: uppercase;
   position: relative;
+}
+
+.oln h5 a:hover {
+  color: var(--contrast-color);
 }
 
 .oln h2:after {

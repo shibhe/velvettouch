@@ -27,7 +27,6 @@ export class NavMenuService {
         icon: 'bi bi-circle-fill',
         showTab: false,
       },
-
       {
         name: 'Disclaimer',
         url: './disclaimer',

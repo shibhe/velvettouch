@@ -61,6 +61,7 @@ import { AdminDashboardComponent } from './components/features/dashboard/dashboa
 import { ReviewsComponent } from './shared/components/reviews/reviews.component';
 import { ReviewEscortComponent } from './components/features/dashboard/escort';
 import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.component';
+import { PrivacyPolicyComponent } from './components/modules/privacy-policy/privacy-policy.component';
 
 @NgModule({
   declarations: [
@@ -100,6 +101,7 @@ import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.c
     ReviewsComponent,
     ReviewEscortComponent,
     ScamAlertComponent,
+    PrivacyPolicyComponent,
   ],
   imports: [
     BrowserModule,
