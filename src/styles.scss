@@ -625,3 +625,13 @@ h6 {
 small {
   color: var(--nav-hover-color);
 }
+
+.label-style {
+  border: none;
+  padding-left: 0px !important;
+  background-color: transparent;
+  color: inherit; /* Matches the surrounding text color */
+  font-family: inherit; /* Matches the surrounding text font */
+  font-size: inherit; /* Matches the surrounding text size */
+  pointer-events: none; /* Makes it non-interactive */
+}

@@ -4,7 +4,6 @@ import { EscortsUsersComponent } from './escorts-users/escorts-users.component';
 
 @NgModule({
   declarations: [
-    EscortsUsersComponent
   ],
   imports: [CommonModule],
 })

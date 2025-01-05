@@ -6,6 +6,7 @@ import {
   ReviewEscortComponent,
 } from '../escort';
 import { EscortsUsersComponent } from '../escort/escorts-users/escorts-users.component';
+import { UserResolver } from 'src/app/shared/resolver';
 
 const routes: Routes = [
   {
@@ -30,6 +31,7 @@ const routes: Routes = [
     data: {
       title: 'Profile | VelvetTouch.co.za',
     },
+    resolve: { user: UserResolver },
     component: ProfileComponent,
   },
   {

@@ -62,6 +62,7 @@ import { ReviewsComponent } from './shared/components/reviews/reviews.component'
 import { ReviewEscortComponent } from './components/features/dashboard/escort';
 import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.component';
 import { PrivacyPolicyComponent } from './components/modules/privacy-policy/privacy-policy.component';
+import { GalleryComponent, SettingsComponent, UserProfileComponent } from './components/features/dashboard/escort/profile';
 
 @NgModule({
   declarations: [
@@ -102,6 +103,9 @@ import { PrivacyPolicyComponent } from './components/modules/privacy-policy/priv
     ReviewEscortComponent,
     ScamAlertComponent,
     PrivacyPolicyComponent,
+    UserProfileComponent,
+    SettingsComponent,
+    GalleryComponent,
   ],
   imports: [
     BrowserModule,

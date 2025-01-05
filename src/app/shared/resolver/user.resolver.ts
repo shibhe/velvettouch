@@ -14,8 +14,10 @@ import { Store } from '@ngrx/store';
 })
 export class UserResolver implements Resolve<boolean> {
   userId: any;
+  state: any;
   constructor(private service: CommonService, private _store: Store) {
     this._store.subscribe((store: any) => {
+      this.state = store?.state;
       this.userId = store?.state?.id;
     });
   }
@@ -28,6 +30,7 @@ export class UserResolver implements Resolve<boolean> {
       map((res: any) => {
         return {
           ...res,
+          ...this.state,
           loader: false,
         };
       })
