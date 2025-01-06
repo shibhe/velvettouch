@@ -1,11 +1,7 @@
 .pricing-card {
   height: fit-content;
   padding: 1.5rem;
-  background: linear-gradient(
-    145deg,
-    rgba(28, 35, 65, 0.7) 0%,
-    rgba(24, 27, 44, 0.7) 100%
-  );
+  background: #9b000a;
   backdrop-filter: blur(20px);
   border: 1px solid rgba(103, 132, 255, 0.1);
   position: relative;
@@ -97,19 +93,19 @@ li {
   font-weight: 400;
 }
 
-.cta-button {
-  width: 100%;
-  padding: 1.25rem;
-  border: none;
-  background: linear-gradient(135deg, #6784ff, #4462ff);
-  color: white;
-  font-weight: 600;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
+// .cta-button {
+//   width: 100%;
+//   padding: 1.25rem;
+//   border: none;
+//   background: linear-gradient(135deg, #6784ff, #4462ff);
+//   color: white;
+//   font-weight: 600;
+//   font-size: 1.1rem;
+//   cursor: pointer;
+//   transition: all 0.3s ease;
+//   position: relative;
+//   overflow: hidden;
+// }
 
 .cta-button::after {
   content: "";
@@ -135,7 +131,7 @@ li {
 .highlight {
   position: absolute;
   right: -3rem;
-  background: linear-gradient(135deg, #6784ff, #4462ff);
+  background: #FFD700;
   color: white;
   padding: 0.5rem 4rem;
   transform: rotate(45deg);

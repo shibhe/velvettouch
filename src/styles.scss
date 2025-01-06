@@ -1,5 +1,6 @@
 @import url("assets/scss/colors.scss");
 @import url("assets/scss/fonts.scss");
+@import url("assets/scss/sizes.scss");
 
 body {
   color: var(--default-color);
@@ -82,7 +83,7 @@ h6 {
 .sidebar::-webkit-scrollbar {
   width: 5px;
   height: 8px;
-  background-color: #e62929;
+  background-color: #800000;
 }
 
 .sidebar::-webkit-scrollbar-thumb {
@@ -316,11 +317,12 @@ h6 {
   }
 
   &.profile {
-    background-color: #e2b848;
+    background-color: #9b000a;
   }
 
   &.profile:hover {
-    color: #2c2b28;
+    background-color: #ca4d66;
+    color: white;
   }
 
   &.profile:active {
@@ -556,10 +558,10 @@ h6 {
 }
 
 .oln .oln-form .btn {
-  background-color: #e2b848;
+  background-color: #9b000a;
   color: var(--contrast-color);
   padding: 1rem 2rem;
-  border-radius: 2rem;
+  border-radius: 0rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -601,7 +603,7 @@ h6 {
 .accordion-header,
 .accordion-button,
 .accordion-button:not(.collapsed) {
-  background-color: #e62929;
+  background-color: #800000;
   color: var(--surface-color);
   cursor: pointer;
 }
@@ -634,4 +636,21 @@ small {
   font-family: inherit; /* Matches the surrounding text font */
   font-size: inherit; /* Matches the surrounding text size */
   pointer-events: none; /* Makes it non-interactive */
+}
+
+.bi::before {
+  color: #800000;
+}
+
+.cta-button {
+  padding: 1.25rem;
+  border: none;
+  background: #ffbd00;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }

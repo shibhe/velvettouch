@@ -2,9 +2,9 @@
 // ------------------
 $background: #f7f7f7;
 $offwhite: #fffffe;
-$primary: #37a39e;
+$primary: #6c7293;
 $secondary: #e45858;
-$dark: #3a3a3a;
+$dark: #191c24;
 
 $theme-colors: (
   "primary": $primary,
@@ -24,7 +24,7 @@ $theme-colors: (
 // Buttons / Links
 // ------------------
 a {
-  color: $primary;
+  color: white;
 
   &.btn {
     &.btn-primary {
@@ -79,15 +79,30 @@ a {
   ul {
     li {
       a {
-        color: #ffffff;
         border-left: 3px solid transparent;
         padding-top: 0.7rem;
         padding-bottom: 0.7rem;
+        color: #6c7293;
         &.active {
           border-left: 3px solid #6fd1cd;
+          color: white;
+          background: #0f1015;
         }
       }
     }
+  }
+}
+
+.shadow-sm {
+  background-color: $dark;
+}
+
+form input {
+  background: #191c24;
+  padding: 13px 20px 11px 20px;
+  border: 1px solid #2c2e33;
+  &::placeholder {
+    color: white;
   }
 }
 
