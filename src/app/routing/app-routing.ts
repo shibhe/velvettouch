@@ -6,6 +6,7 @@ import {
   ContactUsComponent,
   DisclaimerComponent,
   EscortListComponent,
+  ForgotPasswordComponent,
   LoginComponent,
   PrivacyPolicyComponent,
   RegisterComponent,
@@ -49,6 +50,13 @@ export const routes: Routes = [
         data: { title: 'Login | VelvetTouch.co.za' },
       },
       {
+        path: 'forgot-password',
+        component: ForgotPasswordComponent,
+        data: {
+          title: "Forgotten Password | Can't log in | VelvetTouch.co.za",
+        },
+      },
+      {
         path: 'register',
         component: RegisterComponent,
         data: { title: 'Register | VelvetTouch.co.za' },
@@ -89,6 +97,11 @@ export const routes: Routes = [
           },
         ],
       },
+      {
+        path: '**',
+        component: HomeComponent,
+        data: { title: 'Home | VelvetTouch.co.za' },
+      },
     ],
   },
   {
@@ -121,5 +134,13 @@ export const routes: Routes = [
           ).then((m) => m.EscortRoutingModule),
       },
     ],
+  },
+  {
+    path: '**',
+    component: TermsAndConditionsComponent,
+    data: {
+      title:
+        'Models, Escorts, Strippers, and Companions in South Africa | VelvetTouch.co.za',
+    },
   },
 ];

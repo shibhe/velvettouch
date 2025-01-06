@@ -1,6 +1,7 @@
 export * from './contact-us/contactUs.component';
 export * from './disclaimer/Disclaimer.component';
 export * from './escort-list/escort-list.component';
+export * from './forgot-password/forgot-password.component';
 export * from './home/home.component';
 export * from './login/login.component';
 export * from './privacy-policy/privacy-policy.component';
