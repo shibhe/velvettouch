@@ -10,7 +10,6 @@ export class IsActiveDirective {
   ) {}
 
   @Input() set olnIsActive(value: any) {
-    console.log('value', value);
     if (value) this.viewContainer.clear();
     else this.viewContainer.createEmbeddedView(this.templateRef);
   }
