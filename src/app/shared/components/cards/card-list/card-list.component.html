@@ -3,7 +3,7 @@
     <div
       class="accordion-item"
       *ngFor="let item of items"
-      [routerLink]="['../escorts', item.city]"
+      [routerLink]="['../escorts', replaceString(item.city)]"
       [state]="{ title: item?.title }"
     >
       <h2 class="accordion-header" id="headingOne">

@@ -1,2 +1,2 @@
 export * from './auth.guard';
-export * from './escort-role.guard';
+export * from './escort.guard';

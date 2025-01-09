@@ -107,6 +107,7 @@ export const routes: Routes = [
   {
     path: 'user',
     component: DashboardMainComponent,
+    canActivate: [AuthGuard],
     children: [
       {
         path: 'admin',
@@ -114,7 +115,7 @@ export const routes: Routes = [
           title: 'Admin | VelvetTouch.co.za',
           role: [RoleType.ADMIN, RoleType.SUPER_USER],
         },
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         loadChildren: () =>
           import(
             '../components/features/dashboard/routing/admin-routing.module'

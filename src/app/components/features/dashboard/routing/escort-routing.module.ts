@@ -7,6 +7,7 @@ import {
 } from '../escort';
 import { EscortsUsersComponent } from '../escort/escorts-users/escorts-users.component';
 import { UserResolver } from 'src/app/shared/resolver';
+import { EscortGuard } from 'src/app/shared/guard';
 
 const routes: Routes = [
   {
@@ -25,6 +26,7 @@ const routes: Routes = [
     path: 'review',
     component: ReviewEscortComponent,
     data: { title: 'Review | VelvetTouch.co.za' },
+    canActivate: [EscortGuard],
   },
   {
     path: 'profile',
@@ -40,6 +42,15 @@ const routes: Routes = [
       title: 'Users | VelvetTouch.co.za',
     },
     component: EscortsUsersComponent,
+    canActivate: [EscortGuard],
+  },
+  {
+    path: 'reviews',
+    data: {
+      title: 'Reviews | VelvetTouch.co.za',
+    },
+    component: ReviewEscortComponent,
+    canActivate: [EscortGuard],
   },
 ];
 

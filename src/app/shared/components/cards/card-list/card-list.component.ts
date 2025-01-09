@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { replaceString } from 'src/app/shared/functions/global.functions';
 
 @Component({
   selector: 'oln-card-list',
@@ -12,8 +13,12 @@ export class CardListComponent {
   @Input() loader = false;
 
   constructor() {}
-  
+
   selectPageControl(event: any) {
     console.log(event);
+  }
+
+  replaceString(value: string) {
+    return replaceString(value);
   }
 }

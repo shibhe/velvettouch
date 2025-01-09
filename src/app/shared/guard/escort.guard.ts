@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
   CanActivate,
+  CanActivateChild,
   RouterStateSnapshot,
   UrlTree,
 } from '@angular/router';
@@ -11,11 +12,14 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class EscortRoleGuard implements CanActivate {
+export class EscortGuard implements CanActivate {
+  isActive: any;
   constructor(private _store: Store) {
-    this._store.subscribe(value => {
-    })
+    this._store.subscribe((value: any) => {
+      this.isActive = value?.state?.isActive;
+    });
   }
+
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
@@ -24,6 +28,6 @@ export class EscortRoleGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    return true;
+    return !this.isActive;
   }
 }

@@ -1,10 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {
-  HashLocationStrategy,
-  LocationStrategy,
-  NgTemplateOutlet,
-} from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { AppRoutingModule } from './routing/app-routing.module';
 import { AppComponent } from './app.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -62,8 +58,13 @@ import { ReviewsComponent } from './shared/components/reviews/reviews.component'
 import { ReviewEscortComponent } from './components/features/dashboard/escort';
 import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.component';
 import { PrivacyPolicyComponent } from './components/modules/privacy-policy/privacy-policy.component';
-import { GalleryComponent, SettingsComponent, UserProfileComponent } from './components/features/dashboard/escort/profile';
+import {
+  GalleryComponent,
+  SettingsComponent,
+  UserProfileComponent,
+} from './components/features/dashboard/escort/profile';
 import { ForgotPasswordComponent } from './components/modules/forgot-password/forgot-password.component';
+import { IsActiveDirective } from './shared/directives/is-active.directive';
 
 @NgModule({
   declarations: [
@@ -108,6 +109,7 @@ import { ForgotPasswordComponent } from './components/modules/forgot-password/fo
     SettingsComponent,
     GalleryComponent,
     ForgotPasswordComponent,
+    IsActiveDirective,
   ],
   imports: [
     BrowserModule,

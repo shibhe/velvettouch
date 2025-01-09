@@ -9,6 +9,7 @@ import { AuthService } from 'src/app/shared/services';
 export class EscortsDashboardComponent {
   _user = null;
   isLoggedIn = true;
+  @Input() isActive = false;
   @Input() set user(value: any) {
     this._user = value;
   }
