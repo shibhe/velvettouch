@@ -28,7 +28,10 @@
             <div class="post-item position-relative h-100">
               <div class="post-img position-relative overflow-hidden">
                 <img
-                  [src]="item.picture || 'assets/img/1.png'"
+                  [src]="
+                    'data:image/png;base64,' + item.picture ||
+                    'assets/img/1.png'
+                  "
                   class="img-fluid"
                   title="Click on view profile button to view escort's full profile."
                   [alt]="item.nickName"

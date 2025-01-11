@@ -32,7 +32,10 @@
                   <div class="post-item position-relative h-100">
                     <div class="post-img position-relative overflow-hidden">
                       <img
-                        [src]="escort.picture || 'assets/img/1.png'"
+                        [src]="
+                          'data:image/png;base64,' + escort.picture ||
+                          'assets/img/1.png'
+                        "
                         class="img-fluid"
                         [title]="'Click here to view all ' + item.title"
                         [alt]="escort.nickName"

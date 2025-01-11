@@ -27,7 +27,10 @@
               >
                 <div class="card">
                   <img
-                    [src]="item?.image || 'assets/img/1.png'"
+                    [src]="
+                      'data:image/png;base64,' + item?.image ||
+                      'assets/img/1.png'
+                    "
                     [alt]="item?.imageName"
                     class="img-fluid"
                     data-toggle="modal"
