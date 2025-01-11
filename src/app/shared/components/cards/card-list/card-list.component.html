@@ -33,8 +33,8 @@
                     <div class="post-img position-relative overflow-hidden">
                       <img
                         [src]="
-                          'data:image/png;base64,' + escort.picture ||
-                          'assets/img/1.png'
+                          'data:image/png;base64,' +
+                          (escort.picture || image.picture)
                         "
                         class="img-fluid"
                         [title]="'Click here to view all ' + item.title"

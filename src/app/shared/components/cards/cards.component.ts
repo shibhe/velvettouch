@@ -2,6 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonService } from '../../services';
 import { Subject, takeUntil } from 'rxjs';
+import { images } from '../../model';
 
 @Component({
   selector: 'oln-cards',
@@ -10,6 +11,7 @@ import { Subject, takeUntil } from 'rxjs';
 })
 export class CardsComponent implements OnDestroy {
   message: any;
+  image = images;
 search($event: any) {
 throw new Error('Method not implemented.');
 }

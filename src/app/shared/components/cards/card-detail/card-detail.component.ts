@@ -2,6 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
+import { images } from 'src/app/shared/model';
 import { CommonService } from 'src/app/shared/services';
 
 @Component({
@@ -11,6 +12,7 @@ import { CommonService } from 'src/app/shared/services';
 })
 export class CardDetailComponent implements OnDestroy {
   private destroy$ = new Subject<void>();
+  image = images;
   title = '';
   reviewForm: FormGroup;
   stars = Array(5).fill(0);

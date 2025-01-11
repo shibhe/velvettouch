@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { replaceString } from 'src/app/shared/functions/global.functions';
+import { images } from 'src/app/shared/model';
 
 @Component({
   selector: 'oln-card-list',
@@ -11,6 +12,7 @@ export class CardListComponent {
   @Input() pages: any;
   @Input() currentPage: any;
   @Input() loader = false;
+  image = images;
 
   constructor() {}
 
