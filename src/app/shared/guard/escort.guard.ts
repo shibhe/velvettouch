@@ -13,10 +13,10 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class EscortGuard implements CanActivate {
-  isActive: any;
+  userRole = '';
   constructor(private _store: Store) {
     this._store.subscribe((value: any) => {
-      this.isActive = value?.state?.isActive;
+      this.userRole = value?.state?.role;
     });
   }
 
@@ -28,6 +28,6 @@ export class EscortGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    return !this.isActive;
+    return this.userRole != 'admin';
   }
 }

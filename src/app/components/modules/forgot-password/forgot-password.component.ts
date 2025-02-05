@@ -32,6 +32,6 @@ export class ForgotPasswordComponent {
   }
 
   submit() {
-    console.log('submit');
+   // console.log('submit');
   }
 }

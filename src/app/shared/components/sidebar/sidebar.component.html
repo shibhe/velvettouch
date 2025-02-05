@@ -5,9 +5,10 @@
         <a
           class="nav-link collapsed"
           [routerLink]="item?.param ? [item?.url, item?.param] : item?.url"
+          routerLinkActive="active"
           [state]="{ title: item?.title }"
         >
-          <i [class]="item?.icon" style="color: green"></i>
+          <i [class]="item?.icon"></i>
           <span>{{ item?.name }}</span>
         </a>
       </ng-container>

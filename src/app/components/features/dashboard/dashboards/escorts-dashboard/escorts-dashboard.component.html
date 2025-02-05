@@ -2,7 +2,9 @@
   <div class="row">
     <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
       <div class="position-sticky sidebar-sticky">
-        <div class="logo-wrap text-center">VelvetTouch</div>
+        <div class="logo-wrap text-center" style="color: white">
+          VelvetTouch
+        </div>
         <ul class="nav flex-column mt-4">
           <li class="nav-item">
             <a
@@ -15,7 +17,7 @@
               Overview
             </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" *olnIsActive="isActive">
             <a
               class="nav-link"
               routerLink="./escort/profile"
@@ -92,22 +94,23 @@
               href="#"
               class="text-decoration-none dropdown-toggle"
               data-bs-toggle="dropdown"
+              style="color: white"
               aria-expanded="false"
             >
               {{ user?.nickName }}
             </a>
             <ul class="dropdown-menu text-small">
-              <li>
+              <li *olnIsActive="isActive">
                 <a class="dropdown-item" routerLink="./escort/profile"
                   >Profile</a
                 >
               </li>
-              <li>
+              <li *olnIsActive="isActive">
                 <a class="dropdown-item" routerLink="./escort/profile"
                   >Settings</a
                 >
               </li>
-              <li>
+              <li *olnIsActive="isActive">
                 <hr class="dropdown-divider" />
               </li>
               <li>
