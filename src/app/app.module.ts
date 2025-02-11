@@ -69,6 +69,7 @@ import {
   GalleryComponent,
 } from './components/features/dashboard/dashboards/escorts-dashboard/escort/profile';
 import { UserDetailsComponent } from './components/features/dashboard/dashboards/admin-dashboard';
+import { UpdateUserComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin/view-users/update-user/update-user.component';
 
 @NgModule({
   declarations: [
@@ -116,6 +117,7 @@ import { UserDetailsComponent } from './components/features/dashboard/dashboards
     IsActiveDirective,
     ViewUsersComponent,
     UserDetailsComponent,
+    UpdateUserComponent,
   ],
   imports: [
     BrowserModule,

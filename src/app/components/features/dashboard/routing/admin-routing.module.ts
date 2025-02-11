@@ -2,9 +2,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import {
   AdminComponent,
+  UpdateUserComponent,
   UserDetailsComponent,
   ViewUsersComponent,
 } from '../dashboards/admin-dashboard';
+import { ProfileComponent } from '../dashboards/escorts-dashboard/escort/profile';
 
 const adminRoutes: Routes = [
   {
@@ -20,6 +22,13 @@ const adminRoutes: Routes = [
     component: AdminComponent,
   },
   {
+    path: 'profile',
+    data: {
+      title: 'User Profile | VelvetTouch.co.za',
+    },
+    component: ProfileComponent,
+  },
+  {
     path: 'users',
     data: {
       title: 'Users | VelvetTouch.co.za',
@@ -32,6 +41,13 @@ const adminRoutes: Routes = [
           title: 'User Details | VelvetTouch.co.za',
         },
         component: UserDetailsComponent,
+      },
+      {
+        path: 'update/:id',
+        data: {
+          title: 'Update Details | VelvetTouch.co.za',
+        },
+        component: UpdateUserComponent,
       },
     ],
   },
