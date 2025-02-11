@@ -11,15 +11,11 @@ import {
   PopUpModule,
   ToastService,
 } from './shared/services';
-import {
-  AdminComponent,
-  EscortComponent,
-  HomeComponent,
-} from './components/features';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import {
   ContactUsComponent,
   DisclaimerComponent,
+  HomeComponent,
   LoginComponent,
   RegisterComponent,
   TermsAndConditionsComponent,
@@ -42,8 +38,6 @@ import {
 } from './shared/components';
 import { GlobalResolver, UserResolver } from './shared/resolver';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { ProfileComponent } from './components/features/dashboard/escort/profile/profile.component';
-import { ImagesComponent } from './components/features/dashboard/escort/images/images.component';
 import { AppStoreModule } from './shared/configs/store';
 import { GlobalInterceptor } from './shared/interceptor';
 import { GoogleMapsModule } from '@angular/google-maps';
@@ -55,16 +49,26 @@ import { IsLoggedInDirective, PermissionDirective } from './shared/directives';
 import { EscortsDashboardComponent } from './components/features/dashboard/dashboards/escorts-dashboard/escorts-dashboard.component';
 import { AdminDashboardComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin-dashboard.component';
 import { ReviewsComponent } from './shared/components/reviews/reviews.component';
-import { ReviewEscortComponent } from './components/features/dashboard/escort';
+
 import { ScamAlertComponent } from './components/modules/scam-alert/scam-alert.component';
 import { PrivacyPolicyComponent } from './components/modules/privacy-policy/privacy-policy.component';
-import {
-  GalleryComponent,
-  SettingsComponent,
-  UserProfileComponent,
-} from './components/features/dashboard/escort/profile';
+
 import { ForgotPasswordComponent } from './components/modules/forgot-password/forgot-password.component';
 import { IsActiveDirective } from './shared/directives/is-active.directive';
+import { AdminComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin/admin.component';
+import { ViewUsersComponent } from './components/features/dashboard/dashboards/admin-dashboard/admin/view-users/view-users.component';
+import {
+  EscortComponent,
+  ProfileComponent,
+  ImagesComponent,
+  ReviewEscortComponent,
+} from './components/features/dashboard/dashboards/escorts-dashboard/escort';
+import {
+  UserProfileComponent,
+  SettingsComponent,
+  GalleryComponent,
+} from './components/features/dashboard/dashboards/escorts-dashboard/escort/profile';
+import { UserDetailsComponent } from './components/features/dashboard/dashboards/admin-dashboard';
 
 @NgModule({
   declarations: [
@@ -110,6 +114,8 @@ import { IsActiveDirective } from './shared/directives/is-active.directive';
     GalleryComponent,
     ForgotPasswordComponent,
     IsActiveDirective,
+    ViewUsersComponent,
+    UserDetailsComponent,
   ],
   imports: [
     BrowserModule,

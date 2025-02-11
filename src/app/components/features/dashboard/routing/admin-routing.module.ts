@@ -1,6 +1,10 @@
 import { RouterModule, Routes } from '@angular/router';
-import { AdminComponent } from '../admin/admin.component';
 import { NgModule } from '@angular/core';
+import {
+  AdminComponent,
+  UserDetailsComponent,
+  ViewUsersComponent,
+} from '../dashboards/admin-dashboard';
 
 const adminRoutes: Routes = [
   {
@@ -14,6 +18,22 @@ const adminRoutes: Routes = [
       title: 'Overview | VelvetTouch.co.za',
     },
     component: AdminComponent,
+  },
+  {
+    path: 'users',
+    data: {
+      title: 'Users | VelvetTouch.co.za',
+    },
+    component: ViewUsersComponent,
+    children: [
+      {
+        path: ':id',
+        data: {
+          title: 'User Details | VelvetTouch.co.za',
+        },
+        component: UserDetailsComponent,
+      },
+    ],
   },
 ];
 

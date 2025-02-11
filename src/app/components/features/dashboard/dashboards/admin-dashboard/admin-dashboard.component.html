@@ -1,1 +1,130 @@
-<p>admin-dashboard works!</p>
+<div class="container-fluid mb-4">
+  <div class="row">
+    <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+      <div class="position-sticky sidebar-sticky">
+        <div class="logo-wrap text-center" style="color: white">
+          VelvetTouch
+        </div>
+        <ul class="nav flex-column mt-4">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              aria-current="page"
+              routerLink="./admin/overview"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-grid"></i>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="./admin/profile"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-person"></i>
+              User profile
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="./admin/users"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-people"></i>
+              Users
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-md-3 shadow-sm">
+      <div class="row">
+        <button
+          id="sidebar-toggle"
+          class="btn btn-link navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#sidebar"
+          aria-controls="sidebar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="35"
+            height="35"
+            fill="currentColor"
+            class="bi bi-list"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"
+            />
+          </svg>
+        </button>
+        <div class="col-md-4 ps-md-0 ps-4">
+          <form role="search">
+            <div class="search-group">
+              <input
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+                aria-label="Search"
+              />
+            </div>
+          </form>
+          <!-- ./form -->
+        </div>
+        <!-- ./col -->
+        <div class="col-md-8">
+          <div class="dropdown text-end dropdown-usrn">
+            <a
+              href="#"
+              class="text-decoration-none dropdown-toggle"
+              data-bs-toggle="dropdown"
+              style="color: white"
+              aria-expanded="false"
+            >
+              {{ user?.nickName }}
+            </a>
+            <ul class="dropdown-menu text-small">
+              <li>
+                <a class="dropdown-item" routerLink="./admin/profile"
+                  >Profile</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="./admin/profile"
+                  >Settings</a
+                >
+              </li>
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  style="cursor: pointer"
+                  (click)="logout()"
+                  >Sign out</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- ./dropdown -->
+        </div>
+        <!-- ./col -->
+      </div>
+      <!-- ./row -->
+    </nav>
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 mb-3">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  <!-- ./row -->
+</div>
+<!-- ./container-fluid -->
