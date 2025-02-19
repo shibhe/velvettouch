@@ -1,7 +1,12 @@
-<oln-escorts-dashboard
-  *ngIf="user.role === 'admin'"
-  [user]="user"
-  [isActive]="user?.isActive"
-></oln-escorts-dashboard>
-<oln-admin-dashboard *ngIf="user.role !== 'admin'" [user]="user"
-[isActive]="user?.isActive"></oln-admin-dashboard>
+<ng-container *ngIf="user.role == 'escort'">
+  <oln-escorts-dashboard
+    [user]="user"
+    [isActive]="user?.isActive"
+  ></oln-escorts-dashboard>
+</ng-container>
+<ng-container *ngIf="user.role == 'admin'">
+  <oln-admin-dashboard
+    [user]="user"
+    [isActive]="user?.isActive"
+  ></oln-admin-dashboard>
+</ng-container>

@@ -1,7 +1,6 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { UserResolver } from 'src/app/shared/resolver';
-import { EscortGuard } from 'src/app/shared/guard';
 import {
   EscortComponent,
   ReviewEscortComponent,
@@ -26,7 +25,6 @@ const routes: Routes = [
     path: 'review',
     component: ReviewEscortComponent,
     data: { title: 'Review | VelvetTouch.co.za' },
-    canActivate: [EscortGuard],
   },
   {
     path: 'profile',
@@ -42,7 +40,6 @@ const routes: Routes = [
       title: 'Users | VelvetTouch.co.za',
     },
     component: EscortsUsersComponent,
-    canActivate: [EscortGuard],
   },
   {
     path: 'reviews',
@@ -50,7 +47,6 @@ const routes: Routes = [
       title: 'Reviews | VelvetTouch.co.za',
     },
     component: ReviewEscortComponent,
-    canActivate: [EscortGuard],
   },
 ];
 

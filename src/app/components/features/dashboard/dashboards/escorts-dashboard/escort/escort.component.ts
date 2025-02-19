@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { escortMenu } from 'src/app/shared/model/data';
 
@@ -19,7 +20,11 @@ export class EscortComponent {
   escortMenu = escortMenu;
   isUpdate = false;
 
-  constructor(private fb: FormBuilder, private _store: Store) {
+  constructor(
+    private fb: FormBuilder,
+    private _store: Store,
+    private activatedRoute: ActivatedRoute
+  ) {
     this._store.subscribe((store: any) => {
       this.data = {
         nickName: store.state.nickName,

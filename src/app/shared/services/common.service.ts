@@ -53,6 +53,10 @@ export class CommonService {
     return this.http.get(`${this.baseUrl}User/userDetails/${id}`);
   }
 
+  getLoggedInUserDetails(id: any) {
+    return this.http.get(`${this.baseUrl}User/details/${id}`);
+  }
+
   login(payload: any) {
     return this.http.post(`${this.baseUrl}Auth/authenticate`, payload);
   }

@@ -87,7 +87,7 @@ export class LoginComponent implements OnDestroy, OnInit {
               nickName: user.nickname,
               phoneNumber: user.phoneNumber,
               userType: user.type,
-              role: user.role,
+              role: String(user.role).toLowerCase(),
               id: user.userId,
               isActive: String(user.isActive).toLowerCase(),
             };

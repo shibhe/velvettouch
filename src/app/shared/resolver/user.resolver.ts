@@ -26,10 +26,10 @@ export class UserResolver implements Resolve<boolean> {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<any> {
-    return this.service.getUserDetails(this.userId).pipe(
+    return this.service.getLoggedInUserDetails(this.userId).pipe(
       map((res: any) => {
         return {
-          ...res,
+          ...res?.response,
           ...this.state,
           loader: false,
         };

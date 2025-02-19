@@ -12,7 +12,7 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class EscortGuard implements CanActivate {
+export class RoleBaseGuard implements CanActivate {
   userRole = '';
   constructor(private _store: Store) {
     this._store.subscribe((value: any) => {
@@ -28,6 +28,7 @@ export class EscortGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    return this.userRole != 'admin';
+    const roles: any[] = route.data['roles'];
+    return roles.includes(this.userRole?.toUpperCase());
   }
 }

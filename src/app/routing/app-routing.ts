@@ -16,7 +16,7 @@ import {
 import { CardDetailComponent, CardsComponent } from '../shared/components';
 import { UserResolver } from '../shared/resolver';
 import { RoleType } from '../shared/model';
-import { AuthGuard, EscortGuard } from '../shared/guard';
+import { AuthGuard, RoleBaseGuard } from '../shared/guard';
 import { DashboardMainComponent } from '../components/features';
 
 export const routes: Routes = [
@@ -113,9 +113,10 @@ export const routes: Routes = [
         path: 'admin',
         data: {
           title: 'Admin | VelvetTouch.co.za',
-          role: [RoleType.ADMIN, RoleType.SUPER_USER],
+          roles: [RoleType.ADMIN, RoleType.SUPER_USER],
         },
-        // canActivate: [AuthGuard],
+        resolve: { info: UserResolver },
+        canActivate: [AuthGuard, RoleBaseGuard],
         loadChildren: () =>
           import(
             '../components/features/dashboard/routing/admin-routing.module'
@@ -125,10 +126,10 @@ export const routes: Routes = [
         path: 'escort',
         data: {
           title: 'Dashboard | VelvetTouch.co.za',
-          role: [RoleType.ESCORT, RoleType.SUPPORT, RoleType.VIEWER],
+          roles: [RoleType.ESCORT, RoleType.SUPPORT, RoleType.VIEWER],
         },
         resolve: { info: UserResolver },
-        canActivate: [AuthGuard, EscortGuard],
+        canActivate: [AuthGuard, RoleBaseGuard],
         loadChildren: () =>
           import(
             '../components/features/dashboard/routing/escort-routing.module'
