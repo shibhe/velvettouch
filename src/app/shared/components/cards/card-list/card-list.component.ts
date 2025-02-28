@@ -16,9 +16,7 @@ export class CardListComponent {
 
   constructor() {}
 
-  selectPageControl(event: any) {
-   // console.log(event);
-  }
+  selectPageControl(event: any) {}
 
   replaceString(value: string) {
     return replaceString(value);

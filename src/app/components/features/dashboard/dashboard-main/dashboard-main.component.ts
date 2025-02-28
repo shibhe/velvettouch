@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 
 @Component({
@@ -9,10 +10,14 @@ import { Store } from '@ngrx/store';
 export class DashboardMainComponent implements OnInit {
   user: any = null;
 
-  constructor(private store: Store) {
+  constructor(private store: Store, private activatedRoute: ActivatedRoute) {
     this.store.subscribe((user: any) => {
-      this.user = user?.state;
+      this.user = {
+        ...user?.state,
+        ...this.activatedRoute?.snapshot?.data['info'],
+      };
     });
   }
+
   ngOnInit(): void {}
 }

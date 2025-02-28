@@ -31,7 +31,5 @@ export class ForgotPasswordComponent {
     return this.form.controls;
   }
 
-  submit() {
-   // console.log('submit');
-  }
+  submit() {}
 }

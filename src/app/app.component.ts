@@ -20,8 +20,7 @@ export class AppComponent implements OnInit {
     private router: Router,
     private activeRouter: ActivatedRoute,
     private title: Title,
-    private _store: Store,
-    private authService: AuthService
+    private _store: Store
   ) {
     this.savedToken = JSON.parse(localStorage.getItem('appState') || '{}');
     if (this.savedToken)

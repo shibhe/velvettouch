@@ -107,6 +107,7 @@ export const routes: Routes = [
   {
     path: 'user',
     component: DashboardMainComponent,
+    resolve: { info: UserResolver },
     canActivate: [AuthGuard],
     children: [
       {
@@ -115,7 +116,6 @@ export const routes: Routes = [
           title: 'Admin | VelvetTouch.co.za',
           roles: [RoleType.ADMIN, RoleType.SUPER_USER],
         },
-        resolve: { info: UserResolver },
         canActivate: [AuthGuard, RoleBaseGuard],
         loadChildren: () =>
           import(
@@ -128,7 +128,6 @@ export const routes: Routes = [
           title: 'Dashboard | VelvetTouch.co.za',
           roles: [RoleType.ESCORT, RoleType.SUPPORT, RoleType.VIEWER],
         },
-        resolve: { info: UserResolver },
         canActivate: [AuthGuard, RoleBaseGuard],
         loadChildren: () =>
           import(
