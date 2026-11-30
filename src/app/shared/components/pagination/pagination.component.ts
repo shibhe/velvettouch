@@ -1,103 +1,99 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 
 @Component({
   selector: 'oln-pagination',
   templateUrl: './pagination.component.html',
   styleUrls: ['./pagination.component.scss'],
 })
-export class PaginationComponent {
-  @Input() pages: any;
-  @Input() currentPage: any;
-  @Output() selectPageControl = new EventEmitter<any>();
-  readonly initialCount: number = 10;
-  pageCount: any;
-  numberOfTotalPages = 1;
-  minPageCount: any;
-  maxPageCount = 0;
-  range: number[] = [];
+export class PaginationComponent implements OnInit, OnChanges {
+  @Input() pages = 1;
+  @Input() currentPage = 1;
+  @Input() totalCount: number | null = null;
+  @Input() pageSize = 12;
+  @Output() selectPageControl = new EventEmitter<number>();
 
-  constructor() {
+  visiblePages: (number | '...')[] = [];
+
+  get totalPages(): number {
+    return Math.max(1, Number(this.pages) || 1);
+  }
+
+  get activePage(): number {
+    return Math.min(this.totalPages, Math.max(1, Number(this.currentPage) || 1));
+  }
+
+  get startItem(): number {
+    if (!this.totalCount) return 0;
+    return (this.activePage - 1) * this.pageSize + 1;
+  }
+
+  get endItem(): number {
+    if (!this.totalCount) return 0;
+    return Math.min(this.totalCount, this.activePage * this.pageSize);
+  }
+
+  ngOnInit(): void {
+    this.buildVisiblePages();
+  }
+
+  ngOnChanges(_changes: SimpleChanges): void {
+    this.buildVisiblePages();
+  }
+
+  private buildVisiblePages(): void {
+    const total = this.totalPages;
+    const current = this.activePage;
+    const result: (number | '...')[] = [];
+
+    if (total <= 7) {
+      for (let i = 1; i <= total; i++) result.push(i);
+      this.visiblePages = result;
+      return;
+    }
+
+    result.push(1);
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+
+    if (start > 2) result.push('...');
+    for (let i = start; i <= end; i++) result.push(i);
+    if (end < total - 1) result.push('...');
+    result.push(total);
+
+    this.visiblePages = result;
+  }
+
+  select(page: number | '...'): void {
+    if (page === '...' || page === this.activePage || page < 1 || page > this.totalPages) {
+      return;
+    }
     this.scrollToTop();
+    this.selectPageControl.emit(page);
   }
 
-  ngOnInit() {
-    //set page count i.e number of pages to be displayed
-    if (this.pages < this.initialCount) {
-      this.pageCount = this.pages;
-    } else {
-      this.pageCount = this.initialCount;
-    }
-    //we create a list of range depending upon currentPage that
-    this.maxPageCount = this.pageCount;
-    this.numberOfTotalPages = this.pages;
-    if (this.currentPage > this.maxPageCount) {
-      this.minPageCount = this.currentPage;
-      this.minPageCount =
-        this.minPageCount - (this.minPageCount % this.pageCount);
-      this.setMaxCount();
-    }
-    this.setRange(this.minPageCount, this.maxPageCount);
-  }
-
-  scrollToTop() {
-    window.scroll({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }
-
-  select(pageIndex: any) {
-    this.selectPageControl.emit(pageIndex);
-  }
-
-  selectPrevious() {
-    this.selectPageControl.emit(this.currentPage - 1);
-  }
-
-  selectNext() {
-    this.selectPageControl.emit(this.currentPage + 1);
-  }
-
-  pushPageForward() {
-    //gets the next pagination list
-    if (this.numberOfTotalPages > this.maxPageCount) {
-      this.minPageCount = this.maxPageCount;
-      this.setMaxCount();
-      this.setRange(this.minPageCount, this.maxPageCount);
-      this.currentPage = this.minPageCount;
-      this.selectPageControl.emit(this.currentPage + 1);
+  selectPrevious(): void {
+    if (this.activePage > 1) {
+      this.select(this.activePage - 1);
     }
   }
 
-  pushPageBackward() {
-    //gets the previous pagination list
-    let minimumLimit = 0;
-    if (this.minPageCount >= this.pageCount) {
-      this.maxPageCount = this.minPageCount;
-      if (this.minPageCount - this.pageCount > minimumLimit) {
-        this.minPageCount -= this.pageCount;
-      } else {
-        this.minPageCount = minimumLimit;
-      }
-    }
-    this.setRange(this.minPageCount, this.maxPageCount);
-    this.currentPage = this.minPageCount;
-    this.selectPageControl.emit(this.currentPage + 1);
-  }
-
-  setMaxCount() {
-    //Sets the max count for pagination
-    this.maxPageCount = this.minPageCount + this.pageCount;
-    if (this.maxPageCount > this.numberOfTotalPages) {
-      this.maxPageCount = this.numberOfTotalPages;
+  selectNext(): void {
+    if (this.activePage < this.totalPages) {
+      this.select(this.activePage + 1);
     }
   }
 
-  setRange(start: number, end: number): void {
-    //Sets the range for pagination
-    this.range = [];
-    for (let index = start; index < end; index++) {
-      this.range.push(index);
+  scrollToTop(): void {
+    if (typeof window !== 'undefined' && typeof window.scroll === 'function') {
+      window.scroll({ top: 0, behavior: 'smooth' });
     }
   }
 }

@@ -1,0 +1,280 @@
+<div class="container-fluid py-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h4 class="mb-0"><i class="bi bi-chat-dots me-2"></i>Private Messages, Quick Replies &amp; Client Screening</h4>
+      <small class="text-muted">VIP inquiries are tagged with priority badges; block unwanted senders anytime</small>
+    </div>
+    <div class="d-flex gap-2">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-dark"
+        (click)="showSettingsPanel = !showSettingsPanel"
+      >
+        <i class="bi bi-sliders me-1"></i>Quick Replies &amp; Blocklist ({{ blocklist.length }})
+      </button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadThreads()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Replies & Personal Screening Blocklist Drawer -->
+  <div class="card shadow-sm border-0 mb-3" *ngIf="showSettingsPanel">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-7">
+          <h6 class="mb-2">Quick-Reply Templates &amp; Auto-Away</h6>
+          <div class="input-group input-group-sm mb-2">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Add reusable reply (e.g. rates, incall area, rules)..."
+              [(ngModel)]="newTemplate"
+            />
+            <button type="button" class="btn btn-primary" (click)="addQuickReplyTemplate()">Add</button>
+          </div>
+          <ul class="list-group list-group-flush small mb-2">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center px-0"
+              *ngFor="let tpl of quickReplies; let i = index"
+            >
+              <span>{{ tpl }}</span>
+              <button type="button" class="btn btn-link btn-sm text-danger p-0" (click)="removeQuickReplyTemplate(i)">
+                Remove
+              </button>
+            </li>
+          </ul>
+          <label class="form-label small mb-1">Auto-Away Message (optional)</label>
+          <div class="input-group input-group-sm">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="e.g. Currently offline; will respond at 09:00 SAST."
+              [(ngModel)]="autoAwayMessage"
+            />
+            <button type="button" class="btn btn-outline-dark" (click)="saveQuickReplies()">Save</button>
+          </div>
+        </div>
+
+        <div class="col-md-5 border-start">
+          <h6 class="mb-2">Personal Screening Blocklist ({{ blocklist.length }})</h6>
+          <div *ngIf="!blocklist.length" class="small text-muted">
+            No blocked clients. You can block a sender directly from any conversation.
+          </div>
+          <ul class="list-group list-group-flush small" *ngIf="blocklist.length">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-start px-0"
+              *ngFor="let b of blocklist"
+            >
+              <div>
+                <strong>{{ b.blockedNickName }}</strong>
+                <div class="text-muted" *ngIf="b.screeningNotes">{{ b.screeningNotes }}</div>
+              </div>
+              <button type="button" class="btn btn-outline-success btn-sm" (click)="unblockClient(b.blockedUserId)">
+                Unblock
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold">Conversations ({{ threads.length }})</div>
+        <div class="list-group list-group-flush">
+          <div *ngIf="loadingThreads" class="p-3 text-center small text-muted">Loading...</div>
+          <div *ngIf="!loadingThreads && !threads.length" class="p-3 text-center small text-muted">
+            No conversations yet. Booking inquiries from profile visitors will appear here.
+          </div>
+          <button
+            type="button"
+            class="list-group-item list-group-item-action d-flex justify-content-between align-items-start"
+            *ngFor="let t of threads"
+            [class.active]="selectedThread?.otherUserId === t.otherUserId"
+            (click)="selectThread(t)"
+          >
+            <div class="me-2 text-truncate">
+              <div class="fw-semibold">
+                {{ t.otherNickName }}
+                <span *ngIf="t.otherIsVip" class="badge bg-success ms-1">VIP</span>
+              </div>
+              <small class="text-truncate d-block" style="max-width: 190px">{{ t.lastMessage }}</small>
+            </div>
+            <div class="text-end">
+              <span *ngIf="t.unreadCount > 0" class="badge bg-danger rounded-pill">{{ t.unreadCount }}</span>
+              <div class="small opacity-75">{{ t.lastMessageAt | date:'shortTime' }}</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <strong>{{ selectedThread ? selectedThread.otherNickName : 'Select a conversation' }}</strong>
+            <span *ngIf="selectedThread?.otherIsVip" class="badge bg-success ms-2">VIP Priority</span>
+          </div>
+          <div class="d-flex gap-1 align-items-center" *ngIf="selectedThread">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              style="width: 170px"
+              placeholder="Screening note..."
+              [(ngModel)]="screeningNote"
+            />
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="blockSelectedClient()">
+              <i class="bi bi-slash-circle me-1"></i>Block
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body" style="min-height: 300px; max-height: 440px; overflow-y: auto">
+          <div *ngIf="loadingMessages" class="text-center py-4 small text-muted">Loading messages...</div>
+          <div *ngIf="!selectedThread && !loadingMessages" class="text-center py-5 text-muted">
+            Choose a thread on the left to read and reply.
+          </div>
+
+          <div *ngFor="let msg of messages" class="mb-3">
+            <div
+              class="p-3 rounded border"
+              [ngClass]="
+                msg.senderUserId === selectedThread?.otherUserId
+                  ? 'bg-light'
+                  : 'bg-dark text-white ms-auto'
+              "
+              style="max-width: 85%"
+            >
+              <div class="d-flex justify-content-between small opacity-75 mb-1">
+                <strong>
+                  {{ msg.senderNickName }}
+                  <span *ngIf="msg.isVipSender" class="badge bg-success ms-1">VIP</span>
+                </strong>
+                <span>{{ msg.createdAt | date:'short' }}</span>
+              </div>
+
+              <div
+                *ngIf="msg.bookingDate || msg.durationLabel || msg.locationType"
+                class="small mb-2 p-2 rounded bg-warning bg-opacity-25 text-dark"
+              >
+                <i class="bi bi-calendar-check me-1"></i>
+                <strong>Booking Inquiry:</strong>
+                <span *ngIf="msg.bookingDate"> {{ msg.bookingDate | date:'medium' }}</span>
+                <span *ngIf="msg.durationLabel"> &bull; {{ msg.durationLabel }}</span>
+                <span *ngIf="msg.locationType"> &bull; {{ msg.locationType }}</span>
+              </div>
+
+              <div>{{ msg.body }}</div>
+            </div>
+          </div>
+
+          <!-- View-Once & PPV Chat Attachments Bar -->
+          <div *ngFor="let em of enhancedMessages" class="mb-2">
+            <div *ngIf="em.attachmentType" class="p-2 rounded border border-warning bg-light small">
+              <div class="d-flex justify-content-between align-items-center">
+                <span>
+                  <i class="bi bi-paperclip me-1"></i>
+                  <strong>{{ em.senderNickName }}</strong> &bull;
+                  {{ em.isViewOnce ? 'View-Once' : '' }} {{ em.attachmentType }}
+                  <span *ngIf="em.ppvPriceCredits" class="badge bg-warning text-dark ms-1">PPV {{ em.ppvPriceCredits }} cr</span>
+                </span>
+                <div class="d-flex gap-1">
+                  <button
+                    *ngIf="em.ppvPriceCredits && !em.isPpvUnlocked && em.senderUserId === selectedThread?.otherUserId"
+                    type="button"
+                    class="btn btn-sm btn-warning py-0"
+                    (click)="unlockChatPpv(em)"
+                  >
+                    Unlock ({{ em.ppvPriceCredits }} cr)
+                  </button>
+                  <button
+                    *ngIf="em.isViewOnce && !em.isConsumed && em.isPpvUnlocked && em.senderUserId === selectedThread?.otherUserId"
+                    type="button"
+                    class="btn btn-sm btn-dark py-0"
+                    (click)="openViewOnce(em)"
+                  >
+                    Open Once
+                  </button>
+                  <span *ngIf="em.isConsumed" class="badge bg-secondary">Viewed &amp; Expired</span>
+                </div>
+              </div>
+              <img *ngIf="em.attachmentData && em.attachmentType === 'IMAGE' && !em.isViewOnce" [src]="em.attachmentData" class="img-fluid rounded mt-2" style="max-height: 180px" alt="Attachment" />
+              <audio *ngIf="em.attachmentData && em.attachmentType === 'AUDIO' && !em.isViewOnce" controls [src]="em.attachmentData" class="w-100 mt-2"></audio>
+            </div>
+          </div>
+
+          <div *ngIf="openedViewOnceData" class="alert alert-dark py-2 text-center">
+            <div class="d-flex justify-content-between align-items-center mb-1 small">
+              <strong><i class="bi bi-eye-slash me-1"></i>View-Once Media (disappears when closed)</strong>
+              <button type="button" class="btn btn-sm btn-outline-light py-0" (click)="openedViewOnceData = ''">Close</button>
+            </div>
+            <img [src]="openedViewOnceData" class="img-fluid rounded" style="max-height: 240px" alt="View once media" />
+          </div>
+        </div>
+
+        <div class="card-footer" *ngIf="selectedThread">
+          <div class="d-flex flex-wrap gap-1 mb-2" *ngIf="quickReplies.length || proQuickReplies.length">
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm py-0"
+              style="font-size: 0.75rem"
+              *ngFor="let qr of proQuickReplies"
+              (click)="useQuickReply(qr.body)"
+              [title]="qr.body"
+            >
+              <i class="bi bi-lightning-charge-fill me-1"></i>{{ qr.title }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm py-0"
+              style="font-size: 0.75rem"
+              *ngFor="let tpl of quickReplies"
+              (click)="useQuickReply(tpl)"
+            >
+              {{ tpl | slice:0:38 }}{{ tpl.length > 38 ? '...' : '' }}
+            </button>
+          </div>
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-2 small">
+            <label class="btn btn-outline-secondary btn-sm py-0 mb-0">
+              <i class="bi bi-paperclip me-1"></i>{{ attachmentData ? 'Media Ready' : 'Attach Photo/Audio' }}
+              <input type="file" accept="image/*,audio/*" class="d-none" (change)="onChatAttachmentSelected($event)" />
+            </label>
+            <div class="form-check form-check-inline mb-0">
+              <input type="checkbox" class="form-check-input" id="voChk" [(ngModel)]="sendAsViewOnce" />
+              <label class="form-check-label" for="voChk">View-Once</label>
+            </div>
+            <input
+              type="number"
+              class="form-control form-control-sm"
+              style="width: 115px"
+              placeholder="PPV cr (opt)"
+              [(ngModel)]="ppvAttachCredits"
+            />
+          </div>
+          <div class="small text-info mb-1" *ngIf="feedbackMessage">{{ feedbackMessage }}</div>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Write a discreet reply..."
+              [(ngModel)]="replyBody"
+              (keyup.enter)="sendReply()"
+            />
+            <button
+              type="button"
+              class="btn btn-primary"
+              [disabled]="sending || (!replyBody.trim() && !attachmentData)"
+              (click)="sendReply()"
+            >
+              <i class="bi bi-send me-1"></i>Send
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

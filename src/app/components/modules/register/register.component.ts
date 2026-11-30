@@ -21,9 +21,14 @@ import {
   eyesColor,
   genderList,
   hairColors,
+  RoleType,
   yesOrNo,
 } from 'src/app/shared/model';
-import { CommonService, ToastService } from 'src/app/shared/services';
+import {
+  CommonService,
+  ToastService,
+  TrustSafetyService,
+} from 'src/app/shared/services';
 
 @Component({
   selector: 'oln-register',
@@ -46,14 +51,31 @@ export class RegisterComponent implements OnInit, OnDestroy {
   place: any;
   loader = false;
 
+  // Role picker options (publicly self-registrable roles)
+  roleOptions = [
+    { label: 'Advertiser / Escort Profile', value: RoleType.ESCORT },
+    { label: 'Client / Viewer Account', value: RoleType.VIEWER },
+    { label: 'VIP Member Account', value: RoleType.VIP },
+  ];
+
+  // SA +27 OTP verification state
+  otpSending = false;
+  otpVerifying = false;
+  otpSent = false;
+  otpVerified = false;
+  otpHint = '';
+  otpError = '';
+
   constructor(
     private fb: FormBuilder,
     private service: CommonService,
+    private trustSafetyService: TrustSafetyService,
     private toastService: ToastService,
     private router: Router
   ) {
     this.form = this.fb.group({
       type: new FormControl('1'),
+      roleName: new FormControl(RoleType.ESCORT, [Validators.required]),
       nickName: new FormControl('', [Validators.required]),
       phoneNumber: new FormControl('', [
         Validators.required,
@@ -61,6 +83,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
         Validators.minLength(10),
         Validators.maxLength(15),
       ]),
+      otpCode: new FormControl(''),
       password: new FormControl('', [
         Validators.required,
         Validators.pattern(
@@ -73,6 +96,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
         Validators.maxLength(15),
       ]),
       confirm: new FormControl('', [Validators.required]),
+      popiaConsentAccepted: new FormControl(false, [Validators.requiredTrue]),
       address: new FormControl('', [Validators.required]),
       streetName: new FormControl(''),
       postalCode: new FormControl(''),
@@ -80,6 +104,8 @@ export class RegisterComponent implements OnInit, OnDestroy {
       town: new FormControl(''),
       province: new FormControl('', [Validators.required]),
       country: new FormControl('', [Validators.required]),
+      latitude: new FormControl<number | null>(null),
+      longitude: new FormControl<number | null>(null),
       age: new FormControl('', [Validators.required, Validators.min(18)]),
       canTravel: new FormControl('', [Validators.required]),
       eyeColour: new FormControl('', [Validators.required]),
@@ -96,14 +122,18 @@ export class RegisterComponent implements OnInit, OnDestroy {
   }
 
   onInputChange(value: string) {
-    //clearTimeout(this.debounceTimer);
     setTimeout(() => {
       this.initializeAutocomplete();
     }, 300);
   }
 
   initializeAutocomplete() {
-    const autocomplete = new google.maps.places.Autocomplete(
+    const g = (window as any)?.google;
+    if (!g?.maps?.places || !this.searchInput?.nativeElement) {
+      return;
+    }
+
+    const autocomplete = new g.maps.places.Autocomplete(
       this.searchInput?.nativeElement,
       {
         types: ['geocode'],
@@ -121,20 +151,94 @@ export class RegisterComponent implements OnInit, OnDestroy {
         ?.setValue(this.getPlaceName('administrative_area_level_1'));
       this.form.get('country')?.setValue(this.getPlaceName('country'));
       this.form.get('town')?.setValue(this.getPlaceName('sublocality'));
+
+      const location = this.place?.geometry?.location;
+      if (location) {
+        this.form.get('latitude')?.setValue(location.lat());
+        this.form.get('longitude')?.setValue(location.lng());
+      }
       this.selectedAddress = this.place.formatted_address || '';
     });
   }
 
   getPlaceName(type: any) {
     return (
-      this.place.address_components?.find((v: any) =>
-        v.types.find((v: any) => v.includes(type))
+      this.place?.address_components?.find((v: any) =>
+        v.types.find((t: any) => t.includes(type))
       )?.short_name || ''
     );
   }
 
   setCanTravel(event: any) {
-    this.form.get('canTravel')?.setValue(Boolean(event?.target?.value));
+    const val = event?.target?.value;
+    this.form.get('canTravel')?.setValue(val === 'true' || val === true);
+  }
+
+  sendOtp(): void {
+    const phone = this.form.get('phoneNumber')?.value;
+    if (!phone || this.form.get('phoneNumber')?.invalid) {
+      this.otpError = 'Enter a valid South African phone number (+27 or 0...) first.';
+      return;
+    }
+
+    this.otpSending = true;
+    this.otpError = '';
+    this.otpHint = '';
+
+    this.trustSafetyService
+      .requestOtp(phone, 'REGISTRATION')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (res) => {
+          this.otpSending = false;
+          if (res?.success) {
+            this.otpSent = true;
+            const preview = res.response?.devOtpPreview
+              ? ` (Dev OTP: ${res.response.devOtpPreview})`
+              : '';
+            this.otpHint = `OTP sent to ${phone}. Valid for ${Math.round(
+              (res.response?.expiresInSeconds || 300) / 60
+            )} mins.${preview}`;
+          } else {
+            this.otpError = res?.message || 'Failed to send OTP.';
+          }
+        },
+        error: (err) => {
+          this.otpSending = false;
+          this.otpError = err?.error?.message || 'Unable to send OTP.';
+        },
+      });
+  }
+
+  verifyOtpCode(): void {
+    const phone = this.form.get('phoneNumber')?.value;
+    const code = this.form.get('otpCode')?.value;
+    if (!phone || !code) {
+      this.otpError = 'Enter the 6-digit OTP code sent to your phone.';
+      return;
+    }
+
+    this.otpVerifying = true;
+    this.otpError = '';
+
+    this.trustSafetyService
+      .verifyOtp(phone, code, 'REGISTRATION')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (res) => {
+          this.otpVerifying = false;
+          if (res?.success) {
+            this.otpVerified = true;
+            this.otpHint = 'South African mobile number verified!';
+          } else {
+            this.otpError = res?.message || 'Invalid OTP code.';
+          }
+        },
+        error: (err) => {
+          this.otpVerifying = false;
+          this.otpError = err?.error?.message || 'OTP verification failed.';
+        },
+      });
   }
 
   confirmPasswordValidator: ValidatorFn = (
@@ -142,9 +246,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   ): ValidationErrors | null => {
     const password = this.form.get('password')?.value;
     const confirmPassword = control?.value;
-    return password.value !== confirmPassword.value
-      ? { PasswordNoMatch: true }
-      : null;
+    return password !== confirmPassword ? { PasswordNoMatch: true } : null;
   };
 
   get f() {
@@ -163,8 +265,12 @@ export class RegisterComponent implements OnInit, OnDestroy {
     this.form.get('confirm')?.setValue(event);
   }
 
-  // Register function
   register() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
     this.loader = true;
     this.service
       .register(this.form.value)
@@ -172,8 +278,11 @@ export class RegisterComponent implements OnInit, OnDestroy {
       .subscribe(
         (value: any) => {
           this.loader = false;
-          this.form.reset();
-          this.message = value?.message;
+          this.form.reset({ roleName: RoleType.ESCORT, type: '1', popiaConsentAccepted: false });
+          this.otpSent = false;
+          this.otpVerified = false;
+          this.otpHint = '';
+          this.message = value?.message || 'Registration successful!';
           this.toastService.show({
             template: this.standardTpl,
             classname: 'bg-success text-light',
@@ -186,7 +295,8 @@ export class RegisterComponent implements OnInit, OnDestroy {
             error?.error?.message ||
             error?.error?.Message ||
             error?.Message ||
-            error?.message;
+            error?.message ||
+            'Registration failed.';
           this.toastService.show({
             template: this.standardTpl,
             classname: 'bg-danger text-light',

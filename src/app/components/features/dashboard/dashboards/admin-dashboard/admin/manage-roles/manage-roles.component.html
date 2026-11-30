@@ -1,0 +1,329 @@
+<div class="row mt-4">
+  <div class="col-12 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <h3 class="h4 mb-1">Roles &amp; Permissions Management</h3>
+      <p class="text-muted mb-0">
+        Manage user roles based on <code>RoleType</code> and review role permissions.
+      </p>
+    </div>
+    <div class="d-flex gap-2" *olnPermission="[RolePermission.MANAGE_ROLES]">
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="saving"
+        (click)="seedRoles()"
+      >
+        <i class="bi bi-arrow-repeat me-1"></i>
+        Sync Default Roles
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="openCreateForm()"
+      >
+        <i class="bi bi-plus-circle me-1"></i>
+        New Role
+      </button>
+    </div>
+  </div>
+
+  <div class="col-12" *ngIf="feedbackMessage">
+    <div
+      class="alert alert-dismissible fade show"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+      role="alert"
+    >
+      {{ feedbackMessage }}
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="feedbackMessage = ''"
+      ></button>
+    </div>
+  </div>
+
+  <!-- Create / Edit Role Form (SUPER_USER only) -->
+  <div class="col-12 mb-4" *ngIf="showForm && canManageRoles">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          {{ editingRoleId !== null ? 'Edit Role' : 'Create Role' }}
+        </h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="roleForm" (ngSubmit)="saveRole()">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Role Type / Name</label>
+              <select class="form-select" formControlName="roleName">
+                <option value="" disabled>Select RoleType...</option>
+                <option *ngFor="let rt of allRoleTypes" [value]="rt">
+                  {{ rt }} ({{ roleConfigs[rt].label }})
+                </option>
+              </select>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Description</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="roleDescription"
+                placeholder="Describe what this role can do"
+              />
+            </div>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="saving || roleForm.invalid"
+            >
+              {{ saving ? 'Saving...' : 'Save Role' }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              (click)="cancelForm()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roles Table -->
+  <div class="col-12 mb-4">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Configured Roles</h5>
+        <span class="badge bg-secondary">{{ roles.length }} roles</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Role</th>
+              <th>Description</th>
+              <th>Users</th>
+              <th>Permissions</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="6" class="text-center py-4">Loading roles...</td>
+            </tr>
+            <tr *ngIf="!loading && roles.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">
+                No roles found in database.
+              </td>
+            </tr>
+            <tr *ngFor="let role of roles">
+              <td>{{ role.roleId }}</td>
+              <td>
+                <span class="badge" [ngClass]="getBadgeClass(role.roleName)">
+                  {{ role.roleName }}
+                </span>
+                <div class="small text-muted">{{ getLabel(role.roleName) }}</div>
+              </td>
+              <td>{{ role.roleDescription || '—' }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-link btn-sm p-0 text-decoration-none"
+                  (click)="viewUsersForRole(role)"
+                >
+                  {{ role.userCount }} user(s)
+                </button>
+              </td>
+              <td>
+                <div class="d-flex flex-wrap gap-1">
+                  <span
+                    class="badge bg-light text-dark border permission-pill"
+                    *ngFor="let perm of role.permissions"
+                  >
+                    {{ perm }}
+                  </span>
+                </div>
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm">
+                  <button
+                    type="button"
+                    class="btn btn-outline-info"
+                    title="View users in this role"
+                    (click)="viewUsersForRole(role)"
+                  >
+                    <i class="bi bi-people"></i>
+                  </button>
+                  <button
+                    *olnPermission="[RolePermission.MANAGE_ROLES]"
+                    type="button"
+                    class="btn btn-outline-primary"
+                    title="Edit role"
+                    (click)="openEditForm(role)"
+                  >
+                    <i class="bi bi-pencil-square"></i>
+                  </button>
+                  <button
+                    *olnPermission="[RolePermission.MANAGE_ROLES]"
+                    type="button"
+                    class="btn btn-outline-danger"
+                    title="Delete role"
+                    [disabled]="role.userCount > 0"
+                    (click)="deleteRole(role)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users in Selected Role -->
+  <div class="col-12 mb-4" *ngIf="selectedRole">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+          Users with Role:
+          <span class="badge ms-1" [ngClass]="getBadgeClass(selectedRole.roleName)">
+            {{ selectedRole.roleName }}
+          </span>
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="selectedRole = null"
+        ></button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Nickname</th>
+              <th>Phone Number</th>
+              <th>Assigned Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loadingUsers">
+              <td colspan="4" class="text-center py-3">Loading users...</td>
+            </tr>
+            <tr *ngIf="!loadingUsers && usersInSelectedRole.length === 0">
+              <td colspan="4" class="text-center py-3 text-muted">
+                No users assigned to this role.
+              </td>
+            </tr>
+            <tr *ngFor="let u of usersInSelectedRole">
+              <td>{{ u.userId }}</td>
+              <td>{{ u.nickName }}</td>
+              <td>{{ u.phoneNumber }}</td>
+              <td>
+                <ng-container *ngIf="canAssignRoles && canAssign(u.roleName); else readOnlyBadge">
+                  <select
+                    class="form-select form-select-sm role-select"
+                    [ngModel]="u.roleId"
+                    (ngModelChange)="reassignUserRole(u, $event)"
+                  >
+                    <option
+                      *ngFor="let r of roles"
+                      [value]="r.roleId"
+                      [disabled]="!canAssign(r.roleName)"
+                    >
+                      {{ r.roleName }}
+                    </option>
+                  </select>
+                </ng-container>
+                <ng-template #readOnlyBadge>
+                  <span class="badge" [ngClass]="getBadgeClass(u.roleName)">
+                    {{ u.roleName }}
+                  </span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive 6-Role x 16-Permission Comparison Matrix -->
+  <div class="col-12 mb-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">RoleType Permission Matrix (All 6 Roles Side-by-Side)</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>Permission</th>
+              <th class="text-center" *ngFor="let rt of allRoleTypes">
+                <span class="badge" [ngClass]="roleConfigs[rt].badgeClass">{{ rt }}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let perm of allPermissions">
+              <td><code>{{ perm }}</code></td>
+              <td class="text-center" *ngFor="let rt of allRoleTypes">
+                <i
+                  class="bi"
+                  [ngClass]="roleIncludesPermission(rt, perm) ? 'bi-check-circle-fill text-success' : 'bi-dash text-muted'"
+                ></i>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role Governance & Change Audit Log -->
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Role Change &amp; Governance Audit Trail</h5>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadRoleAuditLogs()">
+          Refresh
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0 small">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Actor Role</th>
+              <th>Action</th>
+              <th>Target</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!roleAuditLogs.length">
+              <td colspan="5" class="text-center py-3 text-muted">No role governance audit entries yet.</td>
+            </tr>
+            <tr *ngFor="let log of roleAuditLogs">
+              <td>{{ log.createdAt | date:'short' }}</td>
+              <td><span class="badge bg-secondary">{{ log.actorRole || 'SYSTEM' }}</span></td>
+              <td><code>{{ log.action }}</code></td>
+              <td>{{ log.targetEntity }} #{{ log.targetId }}</td>
+              <td>{{ log.details || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

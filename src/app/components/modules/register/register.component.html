@@ -6,359 +6,370 @@
         <div class="oln-form">
           <h3>Register</h3>
           <p>
-            Please provide the following details in order to add you profile.
+            Please provide the following details in order to create your VelvetTouch.co.za account.
           </p>
-          <form>
-            <div class="row gy-4">
-              <div class="col-md-12 col-sm-12">
-                <div class="address-search">
-                  <input
-                    type="text"
-                    placeholder="Enter an address"
-                    class="form-control"
-                    formControlName="address"
-                    required
-                    #searchInput
-                    (input)="onInputChange(searchInput.value)"
-                  />
-                  <div
-                    *ngIf="
-                      f['address'].invalid &&
-                      (f['address'].dirty || f['address'].touched)
-                    "
-                    class="text-danger"
-                  >
-                    <div *ngIf="f['address'].errors?.['required']">
-                      Address is required.
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-sm-12">
+          <div class="row gy-4">
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label small fw-semibold">Account Type</label>
+              <select
+                class="form-select form-control"
+                formControlName="roleName"
+                aria-label="Account Role"
+              >
+                <option *ngFor="let role of roleOptions" [value]="role.value">
+                  {{ role.label }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label small fw-semibold">South African Address (City / Suburb)</label>
+              <div class="address-search">
                 <input
                   type="text"
-                  name="name"
+                  placeholder="Enter an address (e.g. Sandton, Johannesburg)"
                   class="form-control"
-                  placeholder="Profile/Nick name"
-                  formControlName="nickName"
+                  formControlName="address"
                   required
+                  #searchInput
+                  (input)="onInputChange(searchInput.value)"
                 />
+                <small class="text-muted" *ngIf="f['latitude'].value && f['longitude'].value">
+                  GPS pinned: {{ f['latitude'].value | number:'1.4-4' }}, {{ f['longitude'].value | number:'1.4-4' }}
+                </small>
                 <div
-                  *ngIf="
-                    f['nickName'].invalid &&
-                    (f['nickName'].dirty || f['nickName'].touched)
-                  "
+                  *ngIf="f['address'].invalid && (f['address'].dirty || f['address'].touched)"
                   class="text-danger"
                 >
-                  <div *ngIf="f['nickName'].errors?.['required']">
-                    Profile/Nick name is required.
-                  </div>
+                  <div *ngIf="f['address'].errors?.['required']">Address is required.</div>
                 </div>
               </div>
+            </div>
 
-              <div class="col-md-6 col-sm-12">
+            <div class="col-md-6 col-sm-12">
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                placeholder="Profile / Nick name"
+                formControlName="nickName"
+                required
+              />
+              <div
+                *ngIf="f['nickName'].invalid && (f['nickName'].dirty || f['nickName'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['nickName'].errors?.['required']">
+                  Profile/Nick name is required.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <div class="input-group">
                 <input
                   type="text"
                   class="form-control"
                   name="phoneNumber"
-                  placeholder="Phone number"
+                  placeholder="SA Phone (+27 or 0...)"
                   formControlName="phoneNumber"
-                  maxlength="10"
+                  maxlength="15"
                   required
                 />
-                <div
-                  *ngIf="
-                    f['phoneNumber'].invalid &&
-                    (f['phoneNumber'].dirty || f['phoneNumber'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['phoneNumber'].errors?.['required']">
-                    Phone number is required.
-                  </div>
-                  <div *ngIf="f['phoneNumber'].errors?.['pattern']">
-                    The phone number is invalid
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="hours"
-                  placeholder="Available hours"
-                  formControlName="hoursAvailable"
-                  required
-                />
-                <div
-                  *ngIf="
-                    f['hoursAvailable'].invalid &&
-                    (f['hoursAvailable'].dirty || f['hoursAvailable'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['hoursAvailable'].errors?.['required']">
-                    Available hours is required.
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4 col-sm-12">
-                <input
-                  type="number"
-                  class="form-control"
-                  name="age"
-                  placeholder="Age"
-                  formControlName="age"
-                  required
-                />
-                <div
-                  *ngIf="
-                    f['age'].invalid && (f['age'].dirty || f['age'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['age'].errors?.['required']">
-                    Age is required.
-                  </div>
-                  <div *ngIf="f['age'].errors?.['min']">
-                    You must be 18 years old or older.
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4 col-sm-12">
-                <select
-                  class="form-select form-control"
-                  required
-                  aria-label="Default select example"
-                  formControlName="gender"
-                >
-                  <option value="" selected disabled>Select gender</option>
-                  <option [value]="item.value" *ngFor="let item of genderList">
-                    {{ item.name }}
-                  </option>
-                </select>
-                <div
-                  *ngIf="
-                    f['gender'].invalid &&
-                    (f['gender'].dirty || f['gender'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['gender'].errors?.['required']">
-                    Gender is required.
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4 col-sm-12">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="bust"
-                  placeholder="Bust (in cm)"
-                  formControlName="bust"
-                  required
-                />
-                <div
-                  *ngIf="
-                    f['bust'].invalid && (f['bust'].dirty || f['bust'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['bust'].errors?.['required']">
-                    Bust is required.
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4 col-sm-12">
-                <select
-                  class="form-select form-control"
-                  required
-                  aria-label="Default select example"
-                  formControlName="hairColour"
-                >
-                  <option value="" selected disabled>Select hair color</option>
-                  <option [value]="item.name" *ngFor="let item of hairColors">
-                    {{ item.name }}
-                  </option>
-                </select>
-                <div
-                  *ngIf="
-                    f['hairColour'].invalid &&
-                    (f['hairColour'].dirty || f['hairColour'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['hairColour'].errors?.['required']">
-                    Hair color is required.
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4 col-sm-12">
-                <select
-                  class="form-select form-control"
-                  required
-                  aria-label="Default select example"
-                  formControlName="eyeColour"
-                >
-                  <option value="" selected disabled>Select eye color</option>
-                  <option [value]="item.name" *ngFor="let item of eyesColor">
-                    {{ item.name }}
-                  </option>
-                </select>
-                <div
-                  *ngIf="
-                    f['eyeColour'].invalid &&
-                    (f['eyeColour'].dirty || f['eyeColour'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['eyeColour'].errors?.['required']">
-                    Eye color is required.
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-sm-12">
-                <select
-                  class="form-select form-control"
-                  required
-                  aria-label="Default select example"
-                  (change)="setCanTravel($event)"
-                >
-                  <option value="" selected disabled>Select can travel</option>
-                  <option [value]="item.value" *ngFor="let item of yesOrNo">
-                    {{ item?.name }}
-                  </option>
-                </select>
-                <div
-                  *ngIf="
-                    f['canTravel'].invalid &&
-                    (f['canTravel'].dirty || f['canTravel'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['canTravel'].errors?.['required']">
-                    Can travel is required.
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6 col-sm-12">
-                <input
-                  [type]="togglePassword ? 'text' : 'password'"
-                  class="form-control"
-                  name="password"
-                  placeholder="Password"
-                  formControlName="password"
-                  autocomplete="new-password"
-                  required
-                />
-                <span
-                  toggle="#password-field"
-                  class="bi field-icon toggle-password"
-                  *ngIf="f['password'].value"
-                  (click)="toggle()"
-                  [ngClass]="{
-                    'bi-eye-slash': togglePassword,
-                    'bi-eye': !togglePassword
-                  }"
-                ></span>
-                <div
-                  *ngIf="
-                    f['password'].invalid &&
-                    (f['password'].dirty || f['password'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['password'].errors?.['required']">
-                    Password is required.
-                  </div>
-                  <div *ngIf="f['password'].errors?.['pattern']">
-                    Password must be at least 8 characters long, contain an
-                    uppercase letter, a lowercase letter, a number, and a
-                    special character.
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-12 col-sm-12 text-start">
-                <input
-                  type="text"
-                  class="form-control"
-                  name="referralPhoneNumber"
-                  placeholder="Referral phone number"
-                  maxlength="10"
-                  formControlName="referralPhoneNumber"
-                  aria-label="referralPhoneNumber"
-                />
-                <small class="text-info"
-                  >To earn referral rewards, the referred person must remain
-                  active for 2 months.</small
-                >
-                <div
-                  *ngIf="
-                    f['referralPhoneNumber'].invalid &&
-                    (f['referralPhoneNumber'].dirty ||
-                      f['referralPhoneNumber'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['referralPhoneNumber'].errors?.['pattern']">
-                    The phone number is invalid
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-12 col-sm-12">
-                <textarea
-                  type="text"
-                  class="form-control"
-                  name="description"
-                  placeholder="Description"
-                  formControlName="aboutMe"
-                ></textarea>
-                <div
-                  *ngIf="
-                    f['aboutMe'].invalid &&
-                    (f['aboutMe'].dirty || f['aboutMe'].touched)
-                  "
-                  class="text-danger"
-                >
-                  <div *ngIf="f['aboutMe'].errors?.['required']">
-                    Description is required
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-12 col-sm-12 d-flex justify-content-start">
-                <oln-checkbox
-                  [label]="
-                    'Please confirm that you have read and agree to the terms and conditions'
-                  "
-                  [errorMessage]="
-                    'You must confirm that you have read and agree to the terms and conditions before proceed.'
-                  "
-                  (resultEvt)="resultEvt($event)"
-                ></oln-checkbox>
-              </div>
-              <div class="col-md-12 col-sm-12 text-center">
                 <button
                   type="button"
-                  class="btn"
-                  [disabled]="form.invalid"
-                  (click)="register()"
+                  class="btn btn-outline-secondary"
+                  [disabled]="otpSending || f['phoneNumber'].invalid"
+                  (click)="sendOtp()"
                 >
-                  <span *ngIf="!loader">Register</span>
-                  <div
-                    class="spinner-border"
-                    *ngIf="loader"
-                    role="status"
-                  ></div>
+                  <span *ngIf="otpSending" class="spinner-border spinner-border-sm me-1"></span>
+                  {{ otpSent ? 'Resend OTP' : 'Send OTP' }}
                 </button>
               </div>
+              <div
+                *ngIf="f['phoneNumber'].invalid && (f['phoneNumber'].dirty || f['phoneNumber'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['phoneNumber'].errors?.['required']">Phone number is required.</div>
+                <div *ngIf="f['phoneNumber'].errors?.['pattern']">
+                  Enter a valid SA phone number (+27 or 0 followed by 9 digits).
+                </div>
+              </div>
             </div>
-          </form>
+
+            <div class="col-md-12 col-sm-12" *ngIf="otpSent || otpHint || otpError">
+              <div class="p-3 border rounded bg-light">
+                <div class="row g-2 align-items-center" *ngIf="otpSent && !otpVerified">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="otpCode"
+                      maxlength="6"
+                      placeholder="Enter 6-digit SMS OTP code"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary"
+                      [disabled]="otpVerifying"
+                      (click)="verifyOtpCode()"
+                    >
+                      <span *ngIf="otpVerifying" class="spinner-border spinner-border-sm me-1"></span>
+                      Verify SA Mobile Number
+                    </button>
+                  </div>
+                </div>
+                <small class="text-success d-block mt-1" *ngIf="otpHint">
+                  <i class="bi bi-check-circle-fill me-1" *ngIf="otpVerified"></i>{{ otpHint }}
+                </small>
+                <small class="text-danger d-block mt-1" *ngIf="otpError">{{ otpError }}</small>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                name="hours"
+                placeholder="Available hours (e.g. 09:00 - 22:00)"
+                formControlName="hoursAvailable"
+                required
+              />
+              <div
+                *ngIf="f['hoursAvailable'].invalid && (f['hoursAvailable'].dirty || f['hoursAvailable'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['hoursAvailable'].errors?.['required']">
+                  Available hours is required.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <input
+                type="number"
+                class="form-control"
+                name="age"
+                placeholder="Age (18+)"
+                formControlName="age"
+                required
+              />
+              <div
+                *ngIf="f['age'].invalid && (f['age'].dirty || f['age'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['age'].errors?.['required']">Age is required.</div>
+                <div *ngIf="f['age'].errors?.['min']">
+                  You must be 18 years old or older.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <select
+                class="form-select form-control"
+                required
+                aria-label="Gender"
+                formControlName="gender"
+              >
+                <option value="" selected disabled>Select gender</option>
+                <option [value]="item.value" *ngFor="let item of genderList">
+                  {{ item.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="f['gender'].invalid && (f['gender'].dirty || f['gender'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['gender'].errors?.['required']">Gender is required.</div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <input
+                type="text"
+                class="form-control"
+                name="bust"
+                placeholder="Bust (in cm)"
+                formControlName="bust"
+                required
+              />
+              <div
+                *ngIf="f['bust'].invalid && (f['bust'].dirty || f['bust'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['bust'].errors?.['required']">Bust is required.</div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <select
+                class="form-select form-control"
+                required
+                aria-label="Hair color"
+                formControlName="hairColour"
+              >
+                <option value="" selected disabled>Select hair color</option>
+                <option [value]="item.name" *ngFor="let item of hairColors">
+                  {{ item.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="f['hairColour'].invalid && (f['hairColour'].dirty || f['hairColour'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['hairColour'].errors?.['required']">Hair color is required.</div>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-12">
+              <select
+                class="form-select form-control"
+                required
+                aria-label="Eye color"
+                formControlName="eyeColour"
+              >
+                <option value="" selected disabled>Select eye color</option>
+                <option [value]="item.name" *ngFor="let item of eyesColor">
+                  {{ item.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="f['eyeColour'].invalid && (f['eyeColour'].dirty || f['eyeColour'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['eyeColour'].errors?.['required']">Eye color is required.</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <select
+                class="form-select form-control"
+                required
+                aria-label="Can travel"
+                (change)="setCanTravel($event)"
+              >
+                <option value="" selected disabled>Select can travel</option>
+                <option [value]="item.value" *ngFor="let item of yesOrNo">
+                  {{ item?.name }}
+                </option>
+              </select>
+              <div
+                *ngIf="f['canTravel'].invalid && (f['canTravel'].dirty || f['canTravel'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['canTravel'].errors?.['required']">Can travel is required.</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <input
+                [type]="togglePassword ? 'text' : 'password'"
+                class="form-control"
+                name="password"
+                placeholder="Password"
+                formControlName="password"
+                autocomplete="new-password"
+                required
+              />
+              <span
+                toggle="#password-field"
+                class="bi field-icon toggle-password"
+                *ngIf="f['password'].value"
+                (click)="toggle()"
+                [ngClass]="{
+                  'bi-eye-slash': togglePassword,
+                  'bi-eye': !togglePassword
+                }"
+              ></span>
+              <div
+                *ngIf="f['password'].invalid && (f['password'].dirty || f['password'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['password'].errors?.['required']">Password is required.</div>
+                <div *ngIf="f['password'].errors?.['pattern']">
+                  Password must be at least 8 characters long, contain an uppercase letter, a lowercase letter, a number, and a special character.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 text-start">
+              <input
+                type="text"
+                class="form-control"
+                name="referralPhoneNumber"
+                placeholder="Referral phone number (optional)"
+                maxlength="15"
+                formControlName="referralPhoneNumber"
+                aria-label="referralPhoneNumber"
+              />
+              <small class="text-info">
+                To earn referral rewards, the referred person must remain active for 2 months.
+              </small>
+              <div
+                *ngIf="
+                  f['referralPhoneNumber'].invalid &&
+                  (f['referralPhoneNumber'].dirty || f['referralPhoneNumber'].touched)
+                "
+                class="text-danger"
+              >
+                <div *ngIf="f['referralPhoneNumber'].errors?.['pattern']">
+                  The phone number is invalid
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12">
+              <textarea
+                class="form-control"
+                name="description"
+                placeholder="Description / About Me"
+                formControlName="aboutMe"
+              ></textarea>
+              <div
+                *ngIf="f['aboutMe'].invalid && (f['aboutMe'].dirty || f['aboutMe'].touched)"
+                class="text-danger"
+              >
+                <div *ngIf="f['aboutMe'].errors?.['required']">Description is required</div>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 d-flex justify-content-start">
+              <oln-checkbox
+                [label]="'Please confirm that you have read and agree to the terms and conditions'"
+                [errorMessage]="'You must confirm that you have read and agree to the terms and conditions before proceeding.'"
+                (resultEvt)="resultEvt($event)"
+              ></oln-checkbox>
+            </div>
+
+            <div class="col-md-12 col-sm-12 text-start">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="popiaConsent"
+                  formControlName="popiaConsentAccepted"
+                />
+                <label class="form-check-label small" for="popiaConsent">
+                  <strong>POPIA Consent:</strong> I confirm I am 18+ years old and consent to VelvetTouch.co.za processing my account data in accordance with the South African Protection of Personal Information Act (POPIA).
+                </label>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-sm-12 text-center">
+              <button
+                type="button"
+                class="btn"
+                [disabled]="form.invalid || loader"
+                (click)="register()"
+              >
+                <span *ngIf="!loader">Register</span>
+                <div class="spinner-border" *ngIf="loader" role="status"></div>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

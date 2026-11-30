@@ -7,18 +7,35 @@
             <div class="e-profile">
               <div class="row">
                 <div class="col-12 col-sm-auto mb-3">
-                  <div class="mx-auto" style="width: 140px">
-                    <div
-                      class="d-flex justify-content-center align-items-center rounded"
-                      style="
-                        height: 140px;
-                        background-color: rgb(233, 236, 239);
-                      "
-                    >
-                      <span
-                        style="color: rgb(166, 168, 170); font: bold 8pt Arial"
-                        >140x140</span
+                  <div class="mx-auto text-center" style="width: 140px">
+                    <img
+                      *ngIf="avatarSrc; else avatarFallback"
+                      [src]="avatarSrc"
+                      alt="Profile Avatar"
+                      class="rounded object-fit-cover border"
+                      style="width: 140px; height: 140px; object-fit: cover"
+                    />
+                    <ng-template #avatarFallback>
+                      <div
+                        class="d-flex justify-content-center align-items-center rounded border"
+                        style="height: 140px; background-color: rgb(233, 236, 239)"
                       >
+                        <i class="bi bi-person-circle fs-1 text-secondary"></i>
+                      </div>
+                    </ng-template>
+                    <label class="btn btn-outline-primary btn-sm w-100 mt-2">
+                      <i class="bi bi-camera me-1"></i>
+                      {{ uploadingPhoto ? 'Uploading...' : 'Change Photo' }}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        class="d-none"
+                        [disabled]="uploadingPhoto"
+                        (change)="onAvatarSelected($event)"
+                      />
+                    </label>
+                    <div *ngIf="photoFeedback" class="small text-success mt-1">
+                      {{ photoFeedback }}
                     </div>
                   </div>
                 </div>
@@ -27,26 +44,48 @@
                 >
                   <div class="text-sm-left mb-2 mb-sm-0">
                     <h4 class="pt-sm-2 pb-1 mb-0 text-nowrap">
-                      {{ user?.nickName }}
+                      {{ fullProfile?.nickName || user?.nickName || 'My Profile' }}
+                      <i
+                        *ngIf="fullProfile?.isVerified"
+                        class="bi bi-patch-check-fill text-info ms-1"
+                        title="Verified Profile"
+                      ></i>
                     </h4>
-                    <p class="mb-0"><i class="bi bi-phone"></i> 072 392 3176</p>
                     <p class="mb-0">
-                      <i class="bi bi-person"></i> {{ user?.userType }}
+                      <i class="bi bi-phone me-1"></i>
+                      {{ fullProfile?.phoneNumber || user?.phoneNumber || 'Not set' }}
                     </p>
-                    <div class="text-muted">
-                      <small>Last seen 2 hours ago</small>
+                    <p class="mb-0" *ngIf="fullProfile?.city || fullProfile?.province">
+                      <i class="bi bi-geo-alt me-1"></i>
+                      {{ fullProfile?.city }}<span *ngIf="fullProfile?.province">, {{ fullProfile?.province }}</span>
+                    </p>
+                    <div class="text-muted small mt-1" *ngIf="fullProfile?.updatedOn">
+                      Last updated {{ fullProfile?.updatedOn | date: 'mediumDate' }}
                     </div>
-                    <!-- <div class="mt-2">
-                      <button class="btn btn-primary" type="button">
-                        <i class="fa fa-fw fa-camera"></i>
-                        <span>Change Photo</span>
-                      </button>
-                    </div> -->
+                    <div class="mt-2 d-flex flex-wrap gap-1">
+                      <span
+                        *ngIf="fullProfile?.isAccountPaused"
+                        class="badge bg-warning text-dark"
+                      >
+                        <i class="bi bi-pause-circle me-1"></i>Profile Paused (Hidden)
+                      </span>
+                      <span
+                        *ngIf="subscription"
+                        class="badge"
+                        [ngClass]="
+                          subscription.tierCode === 'FREE'
+                            ? 'bg-secondary'
+                            : 'bg-success'
+                        "
+                      >
+                        <i class="bi bi-gem me-1"></i>{{ subscription.planName }}
+                      </span>
+                    </div>
                   </div>
-                  <div class="text-center text-sm-right">
-                    <span class="badge badge-secondary">{{ user?.role }}</span>
-                    <div class="text-muted">
-                      <small>Joined 09 Dec 2017</small>
+                  <div class="text-center text-sm-end">
+                    <span class="badge bg-dark">{{ user?.role || 'MEMBER' }}</span>
+                    <div class="text-muted small mt-1" *ngIf="fullProfile?.dateCreated">
+                      Joined {{ fullProfile?.dateCreated | date: 'mediumDate' }}
                     </div>
                   </div>
                 </div>
@@ -83,6 +122,18 @@
                   </button>
                   <button
                     class="nav-link tabs__tab"
+                    id="nav-subscription-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#nav-subscription"
+                    type="button"
+                    role="tab"
+                    aria-controls="nav-subscription"
+                    aria-selected="false"
+                  >
+                    <i class="bi bi-gem text-warning me-1"></i>Subscription &amp; Plan
+                  </button>
+                  <button
+                    class="nav-link tabs__tab"
                     id="nav-contact-tab"
                     data-bs-toggle="tab"
                     data-bs-target="#nav-contact"
@@ -91,7 +142,7 @@
                     aria-controls="nav-contact"
                     aria-selected="false"
                   >
-                    Settings
+                    Security &amp; Account
                   </button>
                 </div>
               </nav>
@@ -114,6 +165,14 @@
                 </div>
                 <div
                   class="tab-pane fade"
+                  id="nav-subscription"
+                  role="tabpanel"
+                  aria-labelledby="nav-subscription-tab"
+                >
+                  <oln-subscription-manager></oln-subscription-manager>
+                </div>
+                <div
+                  class="tab-pane fade"
                   id="nav-contact"
                   role="tabpanel"
                   aria-labelledby="nav-contact-tab"
@@ -130,10 +189,12 @@
         <div class="card">
           <div class="card-body">
             <h6 class="card-title font-weight-bold"><b>Support</b></h6>
-            <p class="card-text">
-              Get fast, free help from our friendly assistants.
+            <p class="card-text small">
+              Need help with your profile, verification, or subscription?
             </p>
-            <button type="button" class="btn btn-primary">Contact Us</button>
+            <a routerLink="/oln/contact-us" class="btn btn-primary btn-sm w-100">
+              Contact Us
+            </a>
           </div>
         </div>
       </div>

@@ -1,8 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { BehaviorSubject } from 'rxjs';
-import { action } from '../configs/store';
 import { Router } from '@angular/router';
+import {
+  clearUserSession,
+  readPersistedAppState,
+} from '../configs/store';
 
 @Injectable({
   providedIn: 'root',
@@ -12,36 +15,27 @@ export class AuthService {
   token = '';
 
   constructor(private _store: Store, private router: Router) {
-    const savedToken = localStorage.getItem('appState');
-    if (savedToken) {
-      this.token = savedToken;
-      this.loggedIn$.next(this.token ? true : false);
+    const persisted = readPersistedAppState();
+    if (persisted?.token) {
+      this.token = persisted.token;
+      this.loggedIn$.next(true);
     }
   }
 
   set isLoggedIn(value: any) {
-    this.loggedIn$.next(value ? true : false);
+    this.loggedIn$.next(Boolean(value));
   }
 
   get isLoggedIn() {
     return this.loggedIn$.asObservable();
   }
 
-  logout() {
-    localStorage.clear();
+  logout(): void {
+    localStorage.removeItem('appState');
     sessionStorage.clear();
+    this.token = '';
     this.loggedIn$.next(false);
-    this._store.dispatch(
-      action({
-        token: '',
-        nickName: '',
-        phoneNumber: '',
-        role: '',
-        id: '',
-        isActive: false,
-        userType: '',
-      })
-    );
-    this.router.navigate(['./oln/home']);
+    this._store.dispatch(clearUserSession());
+    this.router.navigate(['/oln/home']);
   }
 }

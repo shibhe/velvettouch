@@ -1,0 +1,82 @@
+<div
+  class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+  style="background: rgba(8, 8, 12, 0.92); z-index: 1095"
+  *ngIf="session"
+>
+  <div class="card bg-dark text-white border-secondary shadow-lg" style="width: 95%; max-width: 820px">
+    <div class="card-header d-flex justify-content-between align-items-center border-secondary">
+      <div>
+        <span class="badge bg-danger me-2">LIVE {{ session.callType.replace('_', ' ') }}</span>
+        <strong>{{ isCaller ? session.escortNickName : session.callerNickName }}</strong>
+        <span class="small text-muted ms-2">{{ session.creditsPerMinute }} cr/min &bull; {{ formattedElapsed }}</span>
+      </div>
+      <span class="badge bg-secondary">{{ session.status }}</span>
+    </div>
+
+    <div class="card-body position-relative p-0 bg-black" style="min-height: 360px">
+      <!-- Remote Stream -->
+      <video
+        #remoteVideo
+        autoplay
+        playsinline
+        class="w-100"
+        style="height: 380px; object-fit: cover; background: #111"
+      ></video>
+
+      <!-- Dynamic Anti-Screen-Record Watermark Overlay -->
+      <div
+        class="position-absolute top-50 start-50 translate-middle text-white-50 fw-bold user-select-none pe-none"
+        style="opacity: 0.22; font-size: 1.4rem; letter-spacing: 2px; transform: translate(-50%, -50%) rotate(-18deg)"
+      >
+        {{ session.watermarkTag }}
+      </div>
+
+      <!-- Local PiP Preview -->
+      <video
+        #localVideo
+        autoplay
+        muted
+        playsinline
+        class="position-absolute bottom-0 end-0 m-3 rounded border border-light"
+        style="width: 150px; height: 110px; object-fit: cover; background: #222"
+      ></video>
+
+      <div class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75">
+        {{ connectionStatus }}
+      </div>
+      <div *ngIf="tipFeedback" class="position-absolute bottom-0 start-0 m-3 badge bg-success">
+        {{ tipFeedback }}
+      </div>
+    </div>
+
+    <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2 border-secondary">
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm" [ngClass]="mutedAudio ? 'btn-warning' : 'btn-outline-light'" (click)="toggleAudio()">
+          <i class="bi" [ngClass]="mutedAudio ? 'bi-mic-mute-fill' : 'bi-mic-fill'"></i>
+          {{ mutedAudio ? 'Unmute' : 'Mute' }}
+        </button>
+        <button
+          *ngIf="session.callType !== 'VOICE'"
+          type="button"
+          class="btn btn-sm"
+          [ngClass]="cameraOff ? 'btn-warning' : 'btn-outline-light'"
+          (click)="toggleVideo()"
+        >
+          <i class="bi" [ngClass]="cameraOff ? 'bi-camera-video-off-fill' : 'bi-camera-video-fill'"></i>
+          {{ cameraOff ? 'Cam Off' : 'Cam On' }}
+        </button>
+      </div>
+
+      <!-- In-Call Quick Gifts (Caller) -->
+      <div class="d-flex gap-1" *ngIf="isCaller">
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="sendQuickGift('ROSE')">Rose (10)</button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="sendQuickGift('CHAMPAGNE')">Champagne (25)</button>
+        <button type="button" class="btn btn-sm btn-outline-warning" (click)="sendQuickGift('DIAMOND')">Diamond (100)</button>
+      </div>
+
+      <button type="button" class="btn btn-danger btn-sm px-3" (click)="hangUp()">
+        <i class="bi bi-telephone-x-fill me-1"></i>End Call
+      </button>
+    </div>
+  </div>
+</div>

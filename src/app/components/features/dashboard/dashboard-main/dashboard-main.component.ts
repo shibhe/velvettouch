@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { isAdminShellRole, isEscortShellRole } from 'src/app/shared/model';
 
 @Component({
   selector: 'oln-dashboard-main',
@@ -17,6 +18,14 @@ export class DashboardMainComponent implements OnInit {
         ...this.activatedRoute?.snapshot?.data['info'],
       };
     });
+  }
+
+  get showAdminDashboard(): boolean {
+    return isAdminShellRole(this.user?.role);
+  }
+
+  get showEscortDashboard(): boolean {
+    return isEscortShellRole(this.user?.role);
   }
 
   ngOnInit(): void {}

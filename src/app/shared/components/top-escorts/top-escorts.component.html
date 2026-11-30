@@ -1,1 +1,199 @@
-<p>top-escorts works!</p>
+<section class="top-rated-shell rounded p-3 mb-3">
+  <!-- Header & CTA -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h5 mb-0 text-white d-flex align-items-center gap-2">
+        <i class="bi bi-trophy-fill text-warning"></i>
+        <span>Top Rated Escorts in South Africa</span>
+        <span class="badge bg-warning text-dark small" *ngIf="!loading">{{ escorts.length }}</span>
+      </h2>
+      <div class="small text-secondary mt-1">
+        Ranked fairly by verified client reviews, Bayesian star score &amp; member favorites
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <a
+        *ngIf="compact"
+        routerLink="/oln/top-rated"
+        class="btn btn-outline-warning btn-sm fw-semibold"
+      >
+        Full Leaderboard <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Interactive SA City & Quality Filter Pills -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap gap-1">
+      <button
+        *ngFor="let c of quickCities"
+        type="button"
+        class="btn btn-sm py-1 px-2 city-pill"
+        [ngClass]="selectedCity === c.value ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary text-light'"
+        (click)="selectCity(c.value)"
+      >
+        {{ c.label }}
+      </button>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="btn btn-sm py-1 px-2"
+        [ngClass]="verifiedOnly ? 'btn-info text-dark fw-semibold' : 'btn-outline-info'"
+        (click)="toggleVerified()"
+      >
+        <i class="bi bi-patch-check-fill me-1"></i>Verified Only
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm py-1 px-2"
+        [ngClass]="availableNowOnly ? 'btn-success fw-semibold' : 'btn-outline-success'"
+        (click)="toggleAvailableNow()"
+      >
+        <i class="bi bi-broadcast me-1"></i>Available Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div class="row g-3" *ngIf="loading">
+    <div class="col-6 col-md-4 col-lg-3" *ngFor="let sk of [1, 2, 3, 4]">
+      <div class="top-card skeleton-card rounded overflow-hidden">
+        <div class="skeleton-img"></div>
+        <div class="p-2">
+          <div class="skeleton-line w-75 mb-2"></div>
+          <div class="skeleton-line w-50"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && escorts.length === 0" class="text-center py-4 text-secondary">
+    <i class="bi bi-stars fs-2 text-warning d-block mb-2"></i>
+    <div class="mb-2">No top rated profiles matched these filters yet.</div>
+    <button
+      *ngIf="selectedCity || verifiedOnly || availableNowOnly"
+      type="button"
+      class="btn btn-outline-warning btn-sm"
+      (click)="resetFilters()"
+    >
+      Reset Filters
+    </button>
+  </div>
+
+  <!-- Ranked Leaderboard Grid -->
+  <div class="row g-3" *ngIf="!loading && escorts.length > 0">
+    <div
+      class="col-6 col-md-4 col-lg-3"
+      *ngFor="let item of escorts; let idx = index"
+    >
+      <a
+        [routerLink]="getProfileLink(item)"
+        class="top-card card h-100 text-decoration-none text-white"
+        [ngClass]="{
+          'top-card-gold': idx === 0 || item.vipTier === 'BLACK_CARD',
+          'top-card-elite': idx > 0 && item.vipTier === 'ELITE'
+        }"
+      >
+        <div class="position-relative top-card-media" *ngIf="!lowDataMode">
+          <img
+            [src]="getImageSrc(item)"
+            class="card-img-top top-card-img"
+            [alt]="item.nickName"
+            loading="lazy"
+          />
+
+          <!-- #1 / #2 / #3 Rank Medal -->
+          <span
+            class="rank-medal position-absolute top-0 start-0 m-2"
+            [ngClass]="getRankBadgeClass(idx)"
+          >
+            <i *ngIf="idx === 0" class="bi bi-crown-fill me-1"></i>#{{ idx + 1 }}
+          </span>
+
+          <!-- Live Availability Pulse -->
+          <span
+            *ngIf="item.isAvailable"
+            class="badge bg-success position-absolute bottom-0 start-0 m-2 live-pill"
+          >
+            <span class="live-dot me-1"></span>LIVE NOW
+          </span>
+
+          <!-- Video Calls Badge -->
+          <span
+            *ngIf="item.videoCallsEnabled"
+            class="badge bg-dark bg-opacity-75 border border-warning text-warning position-absolute top-0 end-0 m-2"
+            style="font-size: 0.68rem"
+            title="Paid Video &amp; Voice Calls Available"
+          >
+            <i class="bi bi-camera-video-fill me-1"></i>Video
+          </span>
+        </div>
+
+        <div class="card-body p-2 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
+              <div class="fw-semibold text-truncate">
+                <span *ngIf="lowDataMode" class="badge bg-warning text-dark me-1">#{{ idx + 1 }}</span>
+                {{ item.nickName }}
+                <i
+                  *ngIf="item.isVerified"
+                  class="bi bi-patch-check-fill text-info ms-1"
+                  title="Verified Profile"
+                ></i>
+              </div>
+              <span class="small text-secondary flex-shrink-0" *ngIf="item.age > 0">{{ item.age }}</span>
+            </div>
+
+            <div class="small text-secondary text-truncate mb-1">
+              <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+              {{ item.city || item.province || 'South Africa' }}
+              <span *ngIf="item.town"> &bull; {{ item.town }}</span>
+            </div>
+
+            <!-- Star Rating & Reviews -->
+            <div class="d-flex align-items-center justify-content-between small mb-1">
+              <div class="d-flex align-items-center gap-1">
+                <span class="stars-row" [attr.aria-label]="'Rated ' + (item.averageRating || 0) + ' out of 5'">
+                  <i *ngFor="let s of stars" class="bi" [ngClass]="getStarClass(item.averageRating, s)"></i>
+                </span>
+                <strong class="text-warning" *ngIf="(item.reviewCount || 0) > 0">
+                  {{ item.averageRating | number:'1.1-1' }}
+                </strong>
+                <span class="text-secondary" *ngIf="(item.reviewCount || 0) > 0">
+                  ({{ item.reviewCount }})
+                </span>
+                <span class="text-secondary" *ngIf="!(item.reviewCount || 0)">New</span>
+              </div>
+
+              <span class="text-danger small" *ngIf="(item.favoriteCount || 0) > 0" title="Member Favorites">
+                <i class="bi bi-heart-fill me-1"></i>{{ item.favoriteCount }}
+              </span>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            <span
+              *ngIf="item.vipTier && item.vipTier !== 'FREE'"
+              class="badge"
+              [ngClass]="item.vipTier === 'BLACK_CARD' ? 'bg-warning text-dark' : 'bg-secondary'"
+              style="font-size: 0.65rem"
+            >
+              {{ item.vipTier.replace('_', ' ') }}
+            </span>
+            <span
+              *ngIf="item.activeTour"
+              class="badge bg-info text-dark"
+              style="font-size: 0.65rem"
+            >
+              <i class="bi bi-airplane me-1"></i>Touring {{ item.activeTour.city }}
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

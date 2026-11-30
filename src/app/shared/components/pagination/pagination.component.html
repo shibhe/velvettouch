@@ -1,54 +1,52 @@
-<div class="d-flex justify-content-center mt-4">
-  <nav aria-label="Page navigation example">
-    <ul class="pagination">
-      <li
-        *ngIf="minPageCount >= pageCount"
-        (click)="selectPrevious()"
-        class="page-item"
-      >
-        <a class="page-link" aria-label="Previous">
-          <span aria-hidden="true">&laquo;</span>
-          <span class="sr-only">Previous</span>
-        </a>
-      </li>
-      <li
-        *ngIf="minPageCount >= pageCount"
-        (click)="pushPageBackward()"
-        class="page-item"
-      >
-        <a class="page-link" aria-label="Next">
-          <span aria-hidden="true">...</span>
-          <span class="sr-only">...</span>
-        </a>
-      </li>
-      <li
-        *ngFor="let number of range"
-        [ngClass]="{ active: currentPage === number + 1 }"
-        class="page-item"
-      >
-        <a (click)="select(number + 1)" class="page-link">{{ number + 1 }}</a>
+<div
+  class="d-flex flex-column align-items-center mt-4 gap-2"
+  *ngIf="totalPages > 1"
+>
+  <div class="small text-secondary" *ngIf="totalCount !== null && totalCount > 0">
+    Showing <strong>{{ startItem }}–{{ endItem }}</strong> of
+    <strong>{{ totalCount }}</strong> &bull; Page {{ activePage }} of {{ totalPages }}
+  </div>
+
+  <nav aria-label="Directory pagination">
+    <ul class="pagination pagination-sm mb-0 flex-wrap justify-content-center">
+      <li class="page-item" [class.disabled]="activePage <= 1">
+        <button
+          type="button"
+          class="page-link"
+          aria-label="Previous"
+          [disabled]="activePage <= 1"
+          (click)="selectPrevious()"
+        >
+          <span aria-hidden="true">&laquo;</span> Prev
+        </button>
       </li>
 
       <li
-        *ngIf="numberOfTotalPages > maxPageCount"
-        (click)="pushPageForward()"
+        *ngFor="let p of visiblePages"
         class="page-item"
+        [class.active]="p === activePage"
+        [class.disabled]="p === '...'"
       >
-        <a class="page-link" aria-label="Next">
-          <span aria-hidden="true">...</span>
-          <span class="sr-only">...</span>
-        </a>
+        <button
+          type="button"
+          class="page-link"
+          [disabled]="p === '...'"
+          (click)="select(p)"
+        >
+          {{ p }}
+        </button>
       </li>
 
-      <li
-        *ngIf="numberOfTotalPages > maxPageCount"
-        (click)="selectNext()"
-        class="page-item"
-      >
-        <a class="page-link" aria-label="Next">
-          <span aria-hidden="true">&raquo;</span>
-          <span class="sr-only">Next</span>
-        </a>
+      <li class="page-item" [class.disabled]="activePage >= totalPages">
+        <button
+          type="button"
+          class="page-link"
+          aria-label="Next"
+          [disabled]="activePage >= totalPages"
+          (click)="selectNext()"
+        >
+          Next <span aria-hidden="true">&raquo;</span>
+        </button>
       </li>
     </ul>
   </nav>

@@ -1,5 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ContactUsComponent } from './contactUs.component';
+import {
+  SHARED_TEST_IMPORTS,
+  SHARED_TEST_PROVIDERS,
+  SHARED_TEST_SCHEMAS,
+} from '../../../shared/testing/test-bed-defaults';
 
 describe('ContactUsComponent', () => {
   let component: ContactUsComponent;
@@ -7,12 +12,14 @@ describe('ContactUsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContactUsComponent]
+      declarations: [ContactUsComponent],
+      imports: [...SHARED_TEST_IMPORTS],
+      providers: [...SHARED_TEST_PROVIDERS],
+      schemas: [...SHARED_TEST_SCHEMAS],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ContactUsComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

@@ -1,1 +1,211 @@
-<p>escorts-users works!</p>
+<div class="row mt-4 g-4">
+  <div class="col-12">
+    <h3 class="h4 mb-1">Agency &amp; Managed Profiles Portal</h3>
+    <p class="text-muted mb-0">
+      Manage your agency listing and toggle live availability across your
+      represented profiles. Every member must be 18+ and individually verified.
+    </p>
+  </div>
+
+  <div class="col-12" *ngIf="feedbackMessage">
+    <div
+      class="alert alert-dismissible fade show py-2 small"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+    >
+      {{ feedbackMessage }}
+      <button type="button" class="btn-close" (click)="feedbackMessage = ''"></button>
+    </div>
+  </div>
+
+  <!-- Agency Profile Setup -->
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Agency Profile</h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="agencyForm" (ngSubmit)="saveAgency()">
+          <div class="mb-2">
+            <label class="form-label small">Agency Name</label>
+            <input type="text" class="form-control form-control-sm" formControlName="agencyName" />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small">Province</label>
+              <select
+                class="form-select form-select-sm"
+                formControlName="province"
+                (change)="syncCities()"
+              >
+                <option value="">Select</option>
+                <option *ngFor="let p of provinces" [value]="p.province">{{ p.province }}</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small">City</label>
+              <select class="form-select form-select-sm" formControlName="city">
+                <option value="">Select</option>
+                <option *ngFor="let c of cities" [value]="c.city">{{ c.city }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small">Booking Desk Phone</label>
+              <input type="text" class="form-control form-control-sm" formControlName="contactPhone" />
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Operating Hours</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="operatingHours"
+                placeholder="24/7"
+              />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Description</label>
+            <textarea rows="3" class="form-control form-control-sm" formControlName="description"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary btn-sm"
+            [disabled]="savingAgency || agencyForm.invalid"
+          >
+            {{ savingAgency ? 'Saving...' : 'Save Agency Details' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Managed Profiles Roster -->
+  <div class="col-lg-7">
+    <div class="card mb-3" *ngIf="agency?.agencyId">
+      <div class="card-header">
+        <h5 class="mb-0">Add Managed Profile (18+)</h5>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="memberForm" (ngSubmit)="addMember()">
+          <div class="row g-2">
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Display Name"
+                formControlName="displayName"
+              />
+            </div>
+            <div class="col-md-2">
+              <input
+                type="number"
+                min="18"
+                class="form-control form-control-sm"
+                placeholder="Age"
+                formControlName="age"
+              />
+            </div>
+            <div class="col-md-3">
+              <select class="form-select form-select-sm" formControlName="genderId">
+                <option value="">Gender</option>
+                <option *ngFor="let g of genderList" [value]="g.value">{{ g.name }}</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <button
+                type="submit"
+                class="btn btn-success btn-sm w-100"
+                [disabled]="addingMember || memberForm.invalid"
+              >
+                {{ addingMember ? 'Adding...' : 'Add Member' }}
+              </button>
+            </div>
+            <div class="col-12">
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Short bio / specialties (optional)"
+                formControlName="aboutMe"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h5 class="mb-0">Agency Roster &amp; Shared Credit Pool</h5>
+          <small class="text-muted" *ngIf="agencyPool">
+            Shared Pool Balance: <strong class="text-primary">{{ agencyPool.sharedCreditBalance || 0 }} Credits</strong>
+            ({{ agencyPool.boostCostCredits || 10 }} cr per 1-click member boost)
+          </small>
+        </div>
+        <span class="badge bg-secondary">{{ agency?.members?.length || 0 }} profiles</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!agency?.members?.length">
+              <td colspan="4" class="text-center py-4 text-muted">
+                No managed profiles added yet.
+              </td>
+            </tr>
+            <tr *ngFor="let m of agency?.members">
+              <td>
+                <strong>{{ m.displayName }}</strong>
+                <div class="small text-muted">{{ m.aboutMe || '—' }}</div>
+              </td>
+              <td>{{ m.age }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="m.isAvailable ? 'bg-success' : 'bg-secondary'"
+                >
+                  {{ m.isAvailable ? 'Available Now' : 'Offline' }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm">
+                  <button
+                    type="button"
+                    class="btn btn-warning text-dark"
+                    [disabled]="boostingMemberId === m.agencyMemberId"
+                    (click)="boostMember(m)"
+                    title="Boost this companion using Agency Shared Credits"
+                  >
+                    <i class="bi bi-rocket-takeoff me-1"></i>Boost ({{ agencyPool?.boostCostCredits || 10 }}cr)
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-success"
+                    (click)="toggleMemberAvailable(m)"
+                  >
+                    {{ m.isAvailable ? 'Set Offline' : 'Set Available' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger"
+                    (click)="deleteMember(m)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

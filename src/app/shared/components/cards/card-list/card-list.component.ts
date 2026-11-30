@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { replaceString } from 'src/app/shared/functions/global.functions';
 import { images } from 'src/app/shared/model';
 
@@ -9,14 +9,19 @@ import { images } from 'src/app/shared/model';
 })
 export class CardListComponent {
   @Input() items: any[] = [];
-  @Input() pages: any;
-  @Input() currentPage: any;
+  @Input() pages = 1;
+  @Input() currentPage = 1;
+  @Input() totalCount: number | null = null;
+  @Input() pageSize = 25;
   @Input() loader = false;
+  @Output() pageChange = new EventEmitter<number>();
   image = images;
 
   constructor() {}
 
-  selectPageControl(event: any) {}
+  selectPageControl(page: number): void {
+    this.pageChange.emit(page);
+  }
 
   replaceString(value: string) {
     return replaceString(value);

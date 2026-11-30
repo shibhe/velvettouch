@@ -1,0 +1,22 @@
+{
+  "name": "VelvetTouch South Africa",
+  "short_name": "VelvetTouch",
+  "description": "South African Adult Companion, Escort & Agency Directory",
+  "start_url": "/oln/home",
+  "display": "standalone",
+  "background_color": "#191c24",
+  "theme_color": "#191c24",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/logo/2.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

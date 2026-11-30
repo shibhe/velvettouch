@@ -1,0 +1,390 @@
+<div class="mt-4">
+  <!-- LIVE ESCORT COMMAND CENTER STRIP -->
+  <div class="card shadow-sm border-0 mb-3" *ngIf="commandCenter">
+    <div class="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <strong><i class="bi bi-speedometer2 text-warning me-2"></i>Escort Business Command Center</strong>
+        <span *ngIf="commandCenter.hasActiveSafetyTimer" class="badge bg-danger ms-2">Safe-Date Timer Active</span>
+        <span *ngIf="commandCenter.videoCallsEnabled" class="badge bg-success ms-2">Video Calls ON</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-warning btn-sm text-dark fw-semibold" [disabled]="bumping" (click)="quickBump()">
+          <i class="bi bi-rocket-takeoff me-1"></i>{{ bumping ? 'Bumping...' : '1-Click Quick Bump' }}
+        </button>
+        <a routerLink="/user/escort/premium" class="btn btn-outline-light btn-sm">Open Premium Hub</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row g-2 text-center">
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">30d Net Profit</div>
+            <div class="fw-bold text-success">R {{ commandCenter.monthNetProfitZar | number:'1.0-0' }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">Wallet Credits</div>
+            <div class="fw-bold text-primary">{{ commandCenter.walletCreditBalance }} cr</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">Pending Bookings</div>
+            <div class="fw-bold text-warning">{{ commandCenter.pendingBookings }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">Clip Orders</div>
+            <div class="fw-bold">{{ commandCenter.pendingClipOrders }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">Held Escrow</div>
+            <div class="fw-bold text-info">{{ commandCenter.heldEscrowCount }} ({{ commandCenter.heldEscrowCredits }} cr)</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="border rounded p-2 h-100">
+            <div class="small text-muted">Client CRM</div>
+            <div class="fw-bold">{{ commandCenter.regularClientsCount }} Regulars</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE STRENGTH & CONVERSION CHECKLIST (Phase 14) -->
+      <div class="mt-3 pt-3 border-top" *ngIf="commandCenter.profileChecklist?.length">
+        <div class="d-flex justify-content-between align-items-center small mb-1">
+          <strong><i class="bi bi-stars text-warning me-1"></i>Profile Conversion Score</strong>
+          <span class="fw-bold" [ngClass]="commandCenter.profileStrengthPercent >= 75 ? 'text-success' : 'text-warning'">
+            {{ commandCenter.profileStrengthPercent }}% Complete
+          </span>
+        </div>
+        <div class="progress mb-2" style="height: 8px">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            [ngClass]="commandCenter.profileStrengthPercent >= 75 ? 'bg-success' : 'bg-warning'"
+            [style.width.%]="commandCenter.profileStrengthPercent"
+          ></div>
+        </div>
+        <div class="d-flex flex-wrap gap-1">
+          <span
+            *ngFor="let item of commandCenter.profileChecklist"
+            class="badge rounded-pill"
+            [ngClass]="item.completed ? 'bg-success bg-opacity-75' : 'bg-light text-dark border'"
+            [title]="item.actionHint"
+          >
+            <i class="bi me-1" [ngClass]="item.completed ? 'bi-check-circle-fill' : 'bi-circle'"></i>{{ item.label }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert py-2 small" [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'">
+    {{ feedbackMessage }}
+  </div>
+
+  <!-- ESCORT PRO TOOLS TABS -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <strong><i class="bi bi-briefcase-fill text-primary me-1"></i>Escort Business Tools</strong>
+      <ul class="nav nav-pills small">
+        <li class="nav-item">
+          <button type="button" class="nav-link py-1" [class.active]="activeTab === 'schedule'" (click)="activeTab = 'schedule'">
+            Hours &amp; Blackouts <span class="badge bg-success ms-1">FREE</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link py-1" [class.active]="activeTab === 'specials'" (click)="activeTab = 'specials'">
+            House Rules &amp; Specials <span *ngIf="!hasEntitlement('PROMO_SPECIALS')" class="badge bg-warning text-dark ms-1">PRO</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link py-1" [class.active]="activeTab === 'crm'" (click)="activeTab = 'crm'">
+            Client Book ({{ clientBook.length }}) <span *ngIf="!hasEntitlement('CLIENT_CRM')" class="badge bg-warning text-dark ms-1"><i class="bi bi-lock-fill"></i> PRO</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link py-1" [class.active]="activeTab === 'replies'" (click)="activeTab = 'replies'">
+            Quick Replies ({{ quickReplies.length }}) <span *ngIf="!hasEntitlement('QUICK_REPLIES')" class="badge bg-warning text-dark ms-1"><i class="bi bi-lock-fill"></i> PRO</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link py-1" [class.active]="activeTab === 'finance'" (click)="activeTab = 'finance'">
+            Income &amp; SARS CSV <span *ngIf="!hasEntitlement('INCOME_LEDGER')" class="badge bg-dark ms-1"><i class="bi bi-lock-fill"></i> ELITE</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-body">
+      <!-- TAB 1: PRIVATE CLIENT CRM (PRO SUBSCRIPTION) -->
+      <div *ngIf="activeTab === 'crm' && !hasEntitlement('CLIENT_CRM')" class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center mb-0">
+        <div>
+          <strong><i class="bi bi-lock-fill me-1"></i>Pro Escort Subscription Required</strong>
+          <div class="small">Keep a strictly private Client Book with trust tags, visit counters &amp; notes with a <strong>Pro (R149/mo)</strong> or higher subscription.</div>
+        </div>
+        <a routerLink="/user/escort/billing" class="btn btn-dark btn-sm mt-2 mt-md-0">Upgrade to Pro</a>
+      </div>
+      <div class="row g-3" *ngIf="activeTab === 'crm' && hasEntitlement('CLIENT_CRM')">
+        <div class="col-lg-5">
+          <h6 class="mb-2">Add Regular Client (Strictly Private)</h6>
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm" placeholder="Client Alias / Name" [(ngModel)]="clientAlias" />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6"><input type="text" class="form-control form-control-sm" placeholder="Phone Hint (e.g. 082***44)" [(ngModel)]="clientPhoneHint" /></div>
+            <div class="col-6">
+              <select class="form-select form-select-sm" [(ngModel)]="clientTrustTag">
+                <option value="VIP_REGULAR">VIP Regular</option>
+                <option value="GENEROUS">Generous</option>
+                <option value="POLITE">Polite</option>
+                <option value="DEPOSIT_REQUIRED">Deposit Required</option>
+                <option value="CAUTION">Caution</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2">
+            <textarea rows="2" class="form-control form-control-sm" placeholder="Private preferences, favourite drink, screening notes..." [(ngModel)]="clientNotes"></textarea>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="!clientAlias.trim()" (click)="saveClient()">Save to Private Client Book</button>
+        </div>
+
+        <div class="col-lg-7">
+          <div *ngIf="!clientBook.length" class="small text-muted text-center py-4">No clients logged yet. Track your favourite regular clients privately here.</div>
+          <div class="list-group list-group-flush small" *ngIf="clientBook.length">
+            <div class="list-group-item px-0" *ngFor="let c of clientBook">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <strong>{{ c.clientAlias }}</strong>
+                  <span *ngIf="c.phoneHint" class="text-muted ms-1">({{ c.phoneHint }})</span>
+                  <span class="badge ms-2" [ngClass]="c.trustTag === 'CAUTION' ? 'bg-danger' : c.trustTag === 'VIP_REGULAR' ? 'bg-success' : 'bg-info text-dark'">
+                    {{ c.trustTag.replace('_', ' ') }}
+                  </span>
+                  <span class="badge bg-light text-dark border ms-1">{{ c.visitCount }} visit(s)</span>
+                </div>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-outline-success btn-sm py-0" (click)="incrementClientVisit(c)">+1 Visit</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm py-0" (click)="removeClient(c.clientNoteId)">&times;</button>
+                </div>
+              </div>
+              <div class="text-muted mt-1" *ngIf="c.privateNotes">{{ c.privateNotes }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEEKLY SCHEDULE & BLACKOUT DATES -->
+      <div class="row g-3" *ngIf="activeTab === 'schedule' && schedule">
+        <div class="col-lg-7">
+          <h6 class="mb-2">Weekly SAST Operating Hours</h6>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle small mb-2">
+              <thead><tr><th>Day</th><th>Working</th><th>Start</th><th>End</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let d of schedule.weeklyHours">
+                  <td class="fw-semibold">{{ d.dayName }}</td>
+                  <td><input type="checkbox" class="form-check-input" [(ngModel)]="d.isWorking" /></td>
+                  <td><input type="time" class="form-control form-control-sm" [disabled]="!d.isWorking" [(ngModel)]="d.startTimeSast" /></td>
+                  <td><input type="time" class="form-control form-control-sm" [disabled]="!d.isWorking" [(ngModel)]="d.endTimeSast" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" (click)="saveSchedule()">Save Weekly Hours</button>
+        </div>
+
+        <div class="col-lg-5">
+          <h6 class="mb-2">Blackout / Off-Duty Dates</h6>
+          <div class="row g-2 mb-2">
+            <div class="col-6"><input type="date" class="form-control form-control-sm" [(ngModel)]="blackoutStart" /></div>
+            <div class="col-6"><input type="date" class="form-control form-control-sm" [(ngModel)]="blackoutEnd" /></div>
+          </div>
+          <div class="input-group input-group-sm mb-2">
+            <input type="text" class="form-control" placeholder="Reason (e.g. Holiday / Travel)" [(ngModel)]="blackoutReason" />
+            <button type="button" class="btn btn-dark" (click)="addBlackout()">Add</button>
+          </div>
+          <div class="list-group list-group-flush small">
+            <div class="list-group-item px-0 d-flex justify-content-between align-items-center" *ngFor="let b of schedule.blackoutDates">
+              <span>{{ b.startDate | date:'mediumDate' }} – {{ b.endDate | date:'mediumDate' }} <span class="text-muted">({{ b.reason }})</span></span>
+              <button type="button" class="btn btn-link btn-sm text-danger p-0" (click)="removeBlackout(b.blackoutId)">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INCOME LEDGER, BUSINESS EXPENSES & SARS CSV (ELITE SUBSCRIPTION) -->
+      <div *ngIf="activeTab === 'finance' && !hasEntitlement('INCOME_LEDGER')" class="alert alert-dark d-flex flex-wrap justify-content-between align-items-center mb-0">
+        <div>
+          <strong><i class="bi bi-lock-fill text-warning me-1"></i>Elite Escort Subscription Required</strong>
+          <div class="small">Unlock channel-by-channel ZAR income tracking, deductible business expenses &amp; 1-click SARS-ready CSV exports with <strong>Elite (R299/mo)</strong>.</div>
+        </div>
+        <a routerLink="/user/escort/billing" class="btn btn-warning text-dark fw-semibold btn-sm mt-2 mt-md-0">Upgrade to Elite</a>
+      </div>
+      <div *ngIf="activeTab === 'finance' && hasEntitlement('INCOME_LEDGER') && income">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn" [ngClass]="incomeDays === 30 ? 'btn-dark' : 'btn-outline-secondary'" (click)="loadIncome(30)">30 Days</button>
+            <button type="button" class="btn" [ngClass]="incomeDays === 90 ? 'btn-dark' : 'btn-outline-secondary'" (click)="loadIncome(90)">90 Days</button>
+            <button type="button" class="btn" [ngClass]="incomeDays === 365 ? 'btn-dark' : 'btn-outline-secondary'" (click)="loadIncome(365)">12 Months</button>
+          </div>
+          <button type="button" class="btn btn-success btn-sm" (click)="exportCsv()">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i>Download SARS-Ready CSV
+          </button>
+        </div>
+
+        <div class="row g-3 mb-3 text-center">
+          <div class="col-md-4"><div class="border rounded p-2"><div class="small text-muted">Gross Income</div><div class="fs-5 fw-bold text-primary">R {{ income.grossIncomeZar | number:'1.2-2' }}</div></div></div>
+          <div class="col-md-4"><div class="border rounded p-2"><div class="small text-muted">Deductible Expenses</div><div class="fs-5 fw-bold text-danger">- R {{ income.totalExpensesZar | number:'1.2-2' }}</div></div></div>
+          <div class="col-md-4"><div class="border rounded p-2"><div class="small text-muted">Net Profit</div><div class="fs-5 fw-bold text-success">R {{ income.netProfitZar | number:'1.2-2' }}</div></div></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <h6 class="small fw-semibold">Earnings by Channel</h6>
+            <div *ngIf="!income.incomeBySource.length" class="small text-muted">No platform earnings recorded in this period.</div>
+            <div class="d-flex justify-content-between small border-bottom py-1" *ngFor="let s of income.incomeBySource">
+              <span>{{ s.source }}</span>
+              <strong>R {{ s.amountZar | number:'1.2-2' }} ({{ s.credits }} cr)</strong>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h6 class="small fw-semibold">Log Business Expense (ZAR)</h6>
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <select class="form-select form-select-sm" [(ngModel)]="expCategory">
+                  <option value="TRAVEL">Travel</option>
+                  <option value="HOTEL">Hotel</option>
+                  <option value="WARDROBE">Wardrobe</option>
+                  <option value="MARKETING">Marketing</option>
+                  <option value="SAFETY">Safety</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+              <div class="col-5"><input type="text" class="form-control form-control-sm" placeholder="Description" [(ngModel)]="expDescription" /></div>
+              <div class="col-3"><input type="number" class="form-control form-control-sm" [(ngModel)]="expAmountZar" /></div>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm mb-2" (click)="addExpense()">Add Expense</button>
+            <div class="d-flex justify-content-between small border-bottom py-1" *ngFor="let e of income.expenses">
+              <span><span class="badge bg-secondary me-1">{{ e.category }}</span>{{ e.description }}</span>
+              <span>R {{ e.amountZar | number:'1.2-2' }} <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1" (click)="removeExpense(e.expenseId)">&times;</button></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PROMO SPECIALS (PRO) & HOUSE RULES / SCREENING GATE (FREE) -->
+      <div class="row g-3" *ngIf="activeTab === 'specials'">
+        <div class="col-lg-6">
+          <h6 class="mb-2">Limited-Time Promotional Specials <span class="badge bg-warning text-dark ms-1">PRO</span></h6>
+          <div *ngIf="!hasEntitlement('PROMO_SPECIALS')" class="alert alert-warning small">
+            <strong><i class="bi bi-lock-fill me-1"></i>Pro Subscription Feature:</strong> Publish time-limited discount banners on your public profile with a <strong>Pro (R149/mo)</strong> plan.
+            <div class="mt-2"><a routerLink="/user/escort/billing" class="btn btn-dark btn-sm">Upgrade to Pro</a></div>
+          </div>
+          <ng-container *ngIf="hasEntitlement('PROMO_SPECIALS')">
+          <div class="mb-2"><input type="text" class="form-control form-control-sm" placeholder="Title (e.g. Midday Sandton Special)" [(ngModel)]="specTitle" /></div>
+          <div class="mb-2"><textarea rows="2" class="form-control form-control-sm" placeholder="Offer details & hours..." [(ngModel)]="specDescription"></textarea></div>
+          <div class="row g-2 mb-2">
+            <div class="col-4"><label class="form-label small mb-0">Deal ZAR</label><input type="number" class="form-control form-control-sm" [(ngModel)]="specPriceZar" /></div>
+            <div class="col-4"><label class="form-label small mb-0">% Off</label><input type="number" class="form-control form-control-sm" [(ngModel)]="specDiscountPct" /></div>
+            <div class="col-4"><label class="form-label small mb-0">Days Live</label><input type="number" min="1" max="30" class="form-control form-control-sm" [(ngModel)]="specDurationDays" /></div>
+          </div>
+          <button type="button" class="btn btn-warning text-dark fw-semibold btn-sm mb-3" [disabled]="!specTitle.trim() || !specDescription.trim()" (click)="createSpecial()">Publish Special Banner</button>
+
+          <div class="border rounded p-2 mb-2 small d-flex justify-content-between align-items-center" *ngFor="let sp of specials">
+            <div>
+              <strong>{{ sp.title }}</strong>
+              <span *ngIf="sp.discountPercent" class="badge bg-danger ms-1">{{ sp.discountPercent }}% OFF</span>
+              <span *ngIf="sp.specialPriceZar" class="badge bg-success ms-1">R {{ sp.specialPriceZar }}</span>
+              <div class="text-muted">Expires {{ sp.expiresAt | date:'mediumDate' }}</div>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-sm py-0" (click)="removeSpecial(sp.specialId)">Remove</button>
+          </div>
+          </ng-container>
+        </div>
+
+        <div class="col-lg-6">
+          <h6 class="mb-2">House Rules &amp; Pre-Booking Screening Gate <span class="badge bg-success ms-1">FREE</span></h6>
+          <div class="mb-2">
+            <label class="form-label small">House Rules / Booking Etiquette</label>
+            <textarea rows="3" class="form-control form-control-sm" [(ngModel)]="screening.houseRulesText" placeholder="e.g. Hygiene mandatory, respect boundaries, no explicit messages..."></textarea>
+          </div>
+          <div class="mb-2"><input type="text" class="form-control form-control-sm" placeholder="Screening Question 1 (optional)" [(ngModel)]="screening.question1" /></div>
+          <div class="mb-2"><input type="text" class="form-control form-control-sm" placeholder="Screening Question 2 (optional)" [(ngModel)]="screening.question2" /></div>
+          <div class="mb-2"><input type="text" class="form-control form-control-sm" placeholder="Screening Question 3 (optional)" [(ngModel)]="screening.question3" /></div>
+          <div class="form-check mb-1">
+            <input type="checkbox" class="form-check-input" id="depOut" [(ngModel)]="screening.requireDepositForOutcall" />
+            <label class="form-check-label small" for="depOut">Require Escrow Deposit for Outcall Bookings</label>
+          </div>
+          <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="ackRules" [(ngModel)]="screening.requireAcknowledgement" />
+            <label class="form-check-label small" for="ackRules">Clients must accept House Rules before requesting a booking</label>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" (click)="saveScreening()">Save House Rules &amp; Screening</button>
+        </div>
+      </div>
+
+      <!-- TAB 5: CATEGORIZED QUICK-REPLY TEMPLATES (PRO SUBSCRIPTION) -->
+      <div *ngIf="activeTab === 'replies' && !hasEntitlement('QUICK_REPLIES')" class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center mb-0">
+        <div>
+          <strong><i class="bi bi-lock-fill me-1"></i>Pro Escort Subscription Required</strong>
+          <div class="small">Save reusable categorized reply templates for your Inbox &amp; WhatsApp with <strong>Pro (R149/mo)</strong> or higher.</div>
+        </div>
+        <a routerLink="/user/escort/billing" class="btn btn-dark btn-sm mt-2 mt-md-0">Upgrade to Pro</a>
+      </div>
+      <div class="row g-3" *ngIf="activeTab === 'replies' && hasEntitlement('QUICK_REPLIES')">
+        <div class="col-lg-5">
+          <h6 class="mb-2">Create Quick-Reply Template</h6>
+          <div class="d-flex flex-wrap gap-1 mb-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0" (click)="applyStarterTemplate('rates')">Rates Preset</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0" (click)="applyStarterTemplate('screening')">Screening Preset</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0" (click)="applyStarterTemplate('deposit')">Outcall Deposit</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm py-0" (click)="applyStarterTemplate('busy')">Busy / Away</button>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-7"><input type="text" class="form-control form-control-sm" placeholder="Template Title" [(ngModel)]="qrTitle" /></div>
+            <div class="col-5">
+              <select class="form-select form-select-sm" [(ngModel)]="qrCategory">
+                <option value="RATES">Rates</option>
+                <option value="SCREENING">Screening</option>
+                <option value="DEPOSIT">Deposit</option>
+                <option value="DIRECTIONS">Directions</option>
+                <option value="AVAILABILITY">Availability</option>
+                <option value="GENERAL">General</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2">
+            <textarea rows="3" class="form-control form-control-sm" placeholder="Message body to reuse in Inbox or WhatsApp..." [(ngModel)]="qrBody"></textarea>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="!qrTitle.trim() || !qrBody.trim()" (click)="saveQuickReply()">Save Quick Reply</button>
+        </div>
+
+        <div class="col-lg-7">
+          <div *ngIf="!quickReplies.length" class="small text-muted text-center py-4">
+            No quick-reply templates saved yet. Use a preset on the left to speed up client replies in your Inbox.
+          </div>
+          <div class="list-group list-group-flush small" *ngIf="quickReplies.length">
+            <div class="list-group-item px-0" *ngFor="let qr of quickReplies">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <div>
+                  <strong>{{ qr.title }}</strong>
+                  <span class="badge bg-info text-dark ms-2">{{ qr.category }}</span>
+                </div>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-outline-primary btn-sm py-0" (click)="copyQuickReply(qr.body)">Copy</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm py-0" (click)="removeQuickReply(qr.quickReplyId)">&times;</button>
+                </div>
+              </div>
+              <div class="text-muted">{{ qr.body }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

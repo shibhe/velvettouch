@@ -1,1 +1,134 @@
-<p>user-details works!</p>
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0">User Details #{{ userId }}</h4>
+      <small class="text-muted">Full account overview, moderation timeline &amp; security controls</small>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-sm btn-outline-secondary" routerLink="/user/admin/users">
+        <i class="bi bi-arrow-left me-1"></i>Back to Users
+      </a>
+      <a class="btn btn-sm btn-primary" [routerLink]="['/user/admin/users/update', userId]">
+        <i class="bi bi-pencil-square me-1"></i>Edit User
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert" [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'">
+    {{ feedbackMessage }}
+  </div>
+
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div class="row g-3" *ngIf="!loading && user">
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">{{ user.nickName || user.nickname || 'Unnamed User' }}</h5>
+            <div class="d-flex gap-2">
+              <span class="badge bg-info text-dark" *ngIf="roleInfo?.roleName">{{ roleInfo.roleName }}</span>
+              <span class="badge" [ngClass]="user.isAvailable ? 'bg-success' : 'bg-secondary'">
+                {{ user.isAvailable ? 'Available' : 'Offline' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="row g-2 small">
+            <div class="col-md-6"><strong>Phone:</strong> {{ user.phoneNumber || user.contactNo || '—' }}</div>
+            <div class="col-md-6"><strong>Age:</strong> {{ user.age || '—' }}</div>
+            <div class="col-md-6"><strong>Province:</strong> {{ user.province || '—' }}</div>
+            <div class="col-md-6"><strong>City / Town:</strong> {{ user.city || '—' }} {{ user.town ? '(' + user.town + ')' : '' }}</div>
+            <div class="col-md-6"><strong>Can Travel:</strong> {{ user.canTravel ? 'Yes' : 'No' }}</div>
+            <div class="col-md-6"><strong>Hours:</strong> {{ user.hoursAvailable || '—' }}</div>
+            <div class="col-12 mt-2">
+              <strong>About:</strong>
+              <p class="text-muted mb-0">{{ user.aboutMe || 'No description provided.' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity & Moderation Timeline -->
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">
+          <i class="bi bi-clock-history me-1"></i>Activity, Billing &amp; Moderation Timeline
+        </div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!timeline?.events?.length" class="p-3 text-muted text-center">
+            No timeline activity recorded for this user yet.
+          </div>
+          <div class="list-group-item" *ngFor="let ev of timeline?.events">
+            <div class="d-flex justify-content-between">
+              <div>
+                <span
+                  class="badge me-2"
+                  [ngClass]="
+                    ev.category === 'MODERATION'
+                      ? 'bg-danger'
+                      : ev.category === 'BILLING'
+                      ? 'bg-success'
+                      : ev.category === 'VERIFICATION'
+                      ? 'bg-info text-dark'
+                      : 'bg-secondary'
+                  "
+                >
+                  {{ ev.category }}
+                </span>
+                <strong>{{ ev.title }}</strong>
+              </div>
+              <span class="text-muted">{{ ev.timestamp | date:'short' }}</span>
+            </div>
+            <div class="text-muted mt-1">{{ ev.details }} ({{ ev.status }})</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <h6 class="mb-3">Subscription &amp; Listing Status</h6>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-success" [disabled]="actionBusy" (click)="toggleSubscription(1)">
+              <i class="bi bi-check-circle me-1"></i>Activate Listing
+            </button>
+            <button type="button" class="btn btn-sm btn-warning" [disabled]="actionBusy" (click)="toggleSubscription(0)">
+              <i class="bi bi-pause-circle me-1"></i>Deactivate Listing
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <h6 class="mb-2">Admin Reset Password</h6>
+          <p class="small text-muted mb-2">Set a temporary strong password for this user.</p>
+          <div class="input-group input-group-sm">
+            <input type="password" class="form-control" placeholder="New password (min 8 chars)" [(ngModel)]="newPassword" />
+            <button type="button" class="btn btn-dark" [disabled]="actionBusy || !newPassword" (click)="resetPassword()">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPER_USER Security Kill-Switch -->
+      <div class="card shadow-sm border-danger" *olnPermission="[RoleType.SUPER_USER]">
+        <div class="card-body">
+          <h6 class="text-danger mb-2">
+            <i class="bi bi-shield-x me-1"></i>Super User Security Kill-Switch
+          </h6>
+          <p class="small text-muted mb-2">
+            Rotates this user's <code>SecurityStamp</code> so all existing JWT tokens are rejected immediately.
+          </p>
+          <button type="button" class="btn btn-sm btn-danger w-100" [disabled]="actionBusy" (click)="revokeSessions()">
+            Force Logout / Revoke All Active Sessions
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

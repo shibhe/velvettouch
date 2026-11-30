@@ -1,281 +1,241 @@
-<div class="row mt-3" *ngIf="data.isActive == 'false'">
-  <div class="col-md-12 col-sm-12">
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
-      <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
-        <path
-          d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"
-        />
-      </symbol>
-      <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
-        <path
-          d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-        />
-      </symbol>
-      <symbol
-        id="exclamation-triangle-fill"
-        fill="currentColor"
-        viewBox="0 0 16 16"
+<div class="row mt-4 g-3">
+  <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <h1 class="h3 mb-1">Executive Operations Dashboard</h1>
+      <p class="text-muted mb-0">
+        Real-time directory health, Trust &amp; Safety SLA queues, support inbox,
+        and South African revenue KPIs.
+      </p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a routerLink="../users" class="btn btn-outline-primary btn-sm">Users</a>
+      <a routerLink="../roles" class="btn btn-outline-secondary btn-sm">Roles</a>
+      <a routerLink="../trust-safety" class="btn btn-outline-danger btn-sm">
+        Trust &amp; Safety
+      </a>
+      <a
+        *olnPermission="[RoleType.SUPER_USER, RoleType.ADMIN]"
+        routerLink="../billing"
+        class="btn btn-outline-success btn-sm"
       >
-        <path
-          d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
-        />
-      </symbol>
-    </svg>
+        Revenue &amp; EFTs
+      </a>
+    </div>
   </div>
-</div>
-<h1 class="h2 my-4">Admin Dashboard</h1>
-<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3 row-stats">
-  <!-- <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-person"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Welcome {{ data.nickName }}</h3>
-              <p class="m-0 text-muted">
-                {{
-                  data.isActive == "false"
-                    ? "Your profile is inactive. Please click the button below to activate your profile."
-                    : "Your profile is active"
-                }}
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                routerLink="./admin/users"
-              >
-                Activate users
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-  </div> -->
-  <!-- ./col -->
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-people"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Total Users</h3>
-              <p class="m-0 text-muted">
-                Total number of users. Click the button below to manage your
-                users.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage users
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <!-- ./col -->
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-images"
-                viewBox="0 0 16 16"
-              >
-                <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
-                <path
-                  d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Images</h3>
-              <p class="m-0 text-muted">
-                List of all your images. Click the button below to manage your
-                images.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage images
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-    <!-- link -->
-  </div>
-  <!-- ./col -->
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-eye"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"
-                />
-                <path
-                  d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Reviews</h3>
-              <p class="m-0 text-muted">
-                List of reviews. Click the button below to manage your reviews.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage reviews
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-    <!-- link -->
-  </div>
-  <!-- ./col -->
-</div>
-<!-- ./row -->
 
-<div class="row mt-4">
-  <div class="col-md-12 col-sm-12 mb-4">
-    <div class="card">
-      <div class="card-header">
-        <h3 class="h5">Users</h3>
-        <p class="text-sm mb-0">
-          <span class="font-weight-bold ms-1">30</span> users registered with
-          you.
-        </p>
+  <div class="col-12" *ngIf="feedbackMessage">
+    <div
+      class="alert alert-dismissible fade show py-2 small"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+    >
+      {{ feedbackMessage }}
+      <button type="button" class="btn-close" (click)="feedbackMessage = ''"></button>
+    </div>
+  </div>
+
+  <!-- Executive KPI Cards (BR-36) -->
+  <div class="col-md-3 col-6">
+    <div class="card p-3 h-100">
+      <div class="small text-muted">Active Listings</div>
+      <div class="fs-3 fw-bold text-primary">{{ kpis?.activeListings || 0 }}</div>
+      <div class="small text-muted">
+        {{ kpis?.totalUsers || 0 }} total users &bull; {{ kpis?.availableNowCount || 0 }} live now
       </div>
-      <table class="table table-striped">
-        <thead>
-          <tr>
-            <th>User Info</th>
-            <th>Town</th>
-            <th>County</th>
-            <th>Age</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-3.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Avebury</td>
-            <td>Wiltshire</td>
-            <td>57</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-4.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Malvern</td>
-            <td>Worchestershire</td>
-            <td>48</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-          </tr>
-        </tbody>
-      </table>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card p-3 h-100">
+      <div class="small text-muted">Verified Profiles</div>
+      <div class="fs-3 fw-bold text-success">{{ kpis?.verifiedUsers || 0 }}</div>
+      <div class="small text-warning">
+        {{ kpis?.pendingVerifications || 0 }} pending verification(s)
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card p-3 h-100">
+      <div class="small text-muted">Open Safety Reports</div>
+      <div class="fs-3 fw-bold text-danger">{{ kpis?.openAbuseReports || 0 }}</div>
+      <div class="small text-danger" *ngIf="kpis?.criticalAbuseReports">
+        {{ kpis?.criticalAbuseReports }} CRITICAL priority
+      </div>
+      <div class="small text-muted" *ngIf="!kpis?.criticalAbuseReports">
+        {{ kpis?.pendingReviews || 0 }} pending review(s)
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="card p-3 h-100">
+      <div class="small text-muted">This Month Revenue</div>
+      <div class="fs-3 fw-bold text-success">
+        R {{ kpis?.currentMonthRevenueZar || 0 | number: '1.0-0' }}
+      </div>
+      <div class="small text-muted">
+        {{ kpis?.pendingManualPayments || 0 }} pending EFT/voucher(s)
+      </div>
+    </div>
+  </div>
+
+  <!-- Listings by SA Province -->
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="mb-0">Listings by SA Province</h5>
+      </div>
+      <div class="card-body">
+        <div *ngIf="!kpis?.listingsByProvince?.length" class="small text-muted">
+          No provincial distribution data yet.
+        </div>
+        <ul class="list-group list-group-flush small" *ngIf="kpis?.listingsByProvince?.length">
+          <li
+            class="list-group-item px-0 d-flex justify-content-between"
+            *ngFor="let p of kpis?.listingsByProvince"
+          >
+            <span>{{ p.province }}</span>
+            <span class="badge bg-primary">{{ p.listingCount }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending & Disputed Reviews Moderation Queue -->
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Reviews Moderation Queue</h5>
+        <span class="badge bg-warning text-dark">
+          {{ pendingReviews.length }} pending
+        </span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Profile</th>
+              <th>Reviewer</th>
+              <th>Rating</th>
+              <th>Comment</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="pendingReviews.length === 0">
+              <td colspan="6" class="text-center py-3 text-muted">
+                No pending or disputed reviews.
+              </td>
+            </tr>
+            <tr *ngFor="let rev of pendingReviews">
+              <td>{{ rev.targetNickName }}</td>
+              <td class="small">{{ rev.reviewerNickName }}</td>
+              <td>{{ rev.rating }} &#9733;</td>
+              <td class="small">{{ rev.comment }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="
+                    rev.status === 'DISPUTED' ? 'bg-danger' : 'bg-warning text-dark'
+                  "
+                >
+                  {{ rev.status }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm">
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    (click)="moderateReview(rev, 'APPROVED')"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger"
+                    (click)="moderateReview(rev, 'REJECTED')"
+                  >
+                    Reject
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Ticketing Inbox -->
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Support Ticketing Inbox</h5>
+        <span class="badge bg-info text-dark">
+          {{ kpis?.openSupportTickets || 0 }} open
+        </span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Sender</th>
+              <th>Contact</th>
+              <th>Subject</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="supportTickets.length === 0">
+              <td colspan="7" class="text-center py-3 text-muted">
+                No support tickets yet.
+              </td>
+            </tr>
+            <tr *ngFor="let t of supportTickets">
+              <td>#{{ t.ticketId }}</td>
+              <td>{{ t.senderName }}</td>
+              <td class="small">{{ t.contactInfo }}</td>
+              <td><strong>{{ t.subject }}</strong></td>
+              <td class="small">{{ t.message }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="
+                    t.status === 'RESOLVED'
+                      ? 'bg-success'
+                      : t.status === 'IN_PROGRESS'
+                      ? 'bg-warning text-dark'
+                      : 'bg-primary'
+                  "
+                >
+                  {{ t.status }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm" *ngIf="t.status !== 'RESOLVED'">
+                  <button
+                    type="button"
+                    class="btn btn-outline-warning"
+                    (click)="resolveTicket(t, 'IN_PROGRESS')"
+                  >
+                    In Progress
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    (click)="resolveTicket(t, 'RESOLVED')"
+                  >
+                    Resolve
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>

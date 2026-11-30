@@ -19,7 +19,7 @@
         "polyfills": ["zone.js"],
         "tsConfig": "tsconfig.app.json",
         "inlineStyleLanguage": "scss",
-        "assets": ["src/favicon.ico", "src/assets"],
+        "assets": ["src/favicon.ico", "src/assets", "src/manifest.webmanifest"],
         "styles": [
           "node_modules/bootstrap/scss/bootstrap.scss",
           "node_modules/bootstrap-icons/font/bootstrap-icons.css",
@@ -29,6 +29,12 @@
       },
       "configurations": {
         "production": {
+          "fileReplacements": [
+            {
+              "replace": "src/environment/environment.ts",
+              "with": "src/environment/environment.prod.ts"
+            }
+          ],
           "budgets": [
             {
               "type": "initial",
@@ -62,8 +68,8 @@
           "browserTarget": "escorts:build:production",
           "fileReplacements": [
             {
-              "replace": "src/environments/environment.ts",
-              "with": "src/environments/environment.prod.ts"
+              "replace": "src/environment/environment.ts",
+              "with": "src/environment/environment.prod.ts"
             }
           ],
           "optimization": true,
@@ -87,7 +93,7 @@
         "polyfills": ["zone.js", "zone.js/testing"],
         "tsConfig": "tsconfig.spec.json",
         "inlineStyleLanguage": "scss",
-        "assets": ["src/favicon.ico", "src/assets"],
+        "assets": ["src/favicon.ico", "src/assets", "src/manifest.webmanifest"],
         "styles": ["src/styles.scss"],
         "scripts": []
       }

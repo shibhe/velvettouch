@@ -1,0 +1,360 @@
+<div class="row mt-4 g-4">
+  <div class="col-12">
+    <h3 class="h4 mb-1">Subscriptions, Boost Credits &amp; SA Billing (ZAR)</h3>
+    <p class="text-muted mb-0">
+      All transactions use discreet bank statement descriptors
+      (<code>VT DIGITAL MEDIA ZA</code>) and include 15% SA VAT.
+    </p>
+  </div>
+
+  <div class="col-12" *ngIf="feedbackMessage">
+    <div
+      class="alert alert-dismissible fade show py-2 small"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+    >
+      {{ feedbackMessage }}
+      <button type="button" class="btn-close" (click)="feedbackMessage = ''"></button>
+    </div>
+  </div>
+
+  <!-- Premium Membership Subscriptions (4 SA ZAR Tiers & Feature Entitlements) -->
+  <div class="col-12">
+    <oln-subscription-manager></oln-subscription-manager>
+  </div>
+
+  <!-- Wallet KPI Summary -->
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="small text-muted">Active Plan</div>
+        <h4 class="mb-1">{{ wallet?.activePlanName || 'Free / Trial' }}</h4>
+        <span
+          class="badge"
+          [ngClass]="
+            wallet?.inGracePeriod
+              ? 'bg-warning text-dark'
+              : wallet?.subscriptionActive
+              ? 'bg-success'
+              : 'bg-secondary'
+          "
+        >
+          {{
+            wallet?.inGracePeriod
+              ? '48h Grace Period'
+              : wallet?.subscriptionActive
+              ? 'Active'
+              : 'Inactive'
+          }}
+        </span>
+        <div class="small text-muted mt-1" *ngIf="wallet?.subscriptionEndDate">
+          Renews / Expires: {{ wallet?.subscriptionEndDate | date: 'mediumDate' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="small text-muted">Boost Credit Balance</div>
+        <h4 class="mb-1 text-primary">{{ wallet?.creditBalance || 0 }} Credits</h4>
+        <div class="small text-muted">
+          Active Boosts: {{ wallet?.activeBoosts?.length || 0 }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="small text-muted">Referral Rewards</div>
+        <h4 class="mb-1 text-success">
+          +{{ wallet?.totalReferralCredits || 0 }} Credits
+        </h4>
+        <div class="small text-muted">
+          {{ wallet?.referralCount || 0 }} referred advertiser(s) rewarded (+50
+          credits each on first paid plan)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instant Ad Boosts -->
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-rocket-takeoff me-1"></i> Instant Profile Boosts</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="mb-1">Bump to Top (10 Credits)</h6>
+                <p class="small text-muted mb-2">
+                  Push your profile to the top of your city listing. 3-hour
+                  anti-monopoly cooldown applies.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                [disabled]="processing"
+                (click)="triggerBoost('BUMP_TO_TOP')"
+              >
+                Bump Now (10 cr)
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="mb-1">Available Now Spotlight (15 Credits)</h6>
+                <p class="small text-muted mb-2">
+                  Highlight your card at the top of the live Available Now feed
+                  for 6 hours.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                [disabled]="processing"
+                (click)="triggerBoost('AVAILABLE_SPOTLIGHT')"
+              >
+                Activate Spotlight (15 cr)
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h6 class="mb-1">Touring City Spotlight (20 Credits)</h6>
+                <p class="small text-muted mb-2">
+                  Feature your touring schedule prominently in your destination
+                  city for 24 hours.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-warning btn-sm"
+                [disabled]="processing"
+                (click)="triggerBoost('TOURING_SPOTLIGHT')"
+              >
+                Boost Tour (20 cr)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiered ZAR Plans -->
+  <div class="col-12">
+    <h5 class="mb-3">Select a Monthly Listing Plan (Incl. 15% VAT)</h5>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3" *ngFor="let plan of plans">
+        <div
+          class="card h-100"
+          [ngClass]="selectedPlanId === plan.planId ? 'border-primary border-2' : ''"
+        >
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-dark align-self-start mb-2">{{ plan.badgeLabel }}</span>
+            <h5 class="card-title mb-1">{{ plan.planName }}</h5>
+            <div class="fs-4 fw-bold text-primary mb-1">
+              R {{ plan.totalInclVatZar | number: '1.0-0' }}
+              <span class="small text-muted fw-normal">/ 30d</span>
+            </div>
+            <div class="small text-muted mb-2">
+              Excl. VAT R {{ plan.priceExclVatZar }} + VAT R {{ plan.vatZar }}
+            </div>
+            <ul class="small ps-3 mb-3 flex-grow-1">
+              <li *ngFor="let f of plan.features">{{ f }}</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-sm"
+              [ngClass]="
+                selectedPlanId === plan.planId ? 'btn-primary' : 'btn-outline-primary'
+              "
+              (click)="selectPlan(plan)"
+            >
+              {{ selectedPlanId === plan.planId ? 'Selected' : 'Select Plan' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credit Packs + SA Payment Method Checkout -->
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="mb-0">Or Buy Boost Credit Packs</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex gap-2 flex-wrap">
+          <button
+            type="button"
+            class="btn btn-sm"
+            *ngFor="let pack of creditPacks"
+            [ngClass]="
+              selectedCreditPack === pack.credits ? 'btn-primary' : 'btn-outline-secondary'
+            "
+            (click)="selectCreditPack(pack.credits)"
+          >
+            {{ pack.credits }} Credits — R {{ pack.priceZar }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="mb-0">South African Payment Method</h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-2">
+          <label class="form-label small">Choose Gateway / Voucher</label>
+          <select class="form-select form-select-sm" [(ngModel)]="selectedProvider">
+            <option *ngFor="let p of paymentProviders" [value]="p.id">
+              {{ p.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-2" *ngIf="isVoucherProvider">
+          <label class="form-label small">Voucher PIN (12–16 digits)</label>
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="Enter 1Voucher / OTT / BluVoucher PIN"
+            [(ngModel)]="voucherPin"
+          />
+        </div>
+
+        <div class="mb-2" *ngIf="selectedProvider === 'MANUAL_EFT'">
+          <label class="form-label small">Proof of Payment (Optional image/PDF)</label>
+          <input
+            type="file"
+            class="form-control form-control-sm"
+            (change)="onProofFileSelected($event)"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small">Promo Code (Optional)</label>
+          <div class="input-group input-group-sm">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="WELCOME60"
+              [(ngModel)]="promoCode"
+            />
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              [disabled]="!promoCode.trim()"
+              (click)="validatePromo()"
+            >
+              Validate
+            </button>
+          </div>
+          <small
+            *ngIf="promoFeedback"
+            [ngClass]="promoResult?.valid ? 'text-success' : 'text-danger'"
+          >
+            {{ promoFeedback }}
+          </small>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-success btn-sm w-100"
+          [disabled]="processing || (!selectedPlanId && !selectedCreditPack)"
+          (click)="checkout()"
+        >
+          {{ processing ? 'Processing...' : 'Proceed to Discreet Checkout' }}
+        </button>
+
+        <div *ngIf="checkoutResult" class="alert alert-info mt-3 small mb-0">
+          <div><strong>Reference:</strong> <code>{{ checkoutResult.paymentReference }}</code></div>
+          <div>
+            <strong>Total (Incl. 15% VAT):</strong> R {{ checkoutResult.totalInclVatZar | number: '1.2-2' }}
+          </div>
+          <div *ngIf="checkoutResult.bankInstructions" class="mt-1">
+            {{ checkoutResult.bankInstructions }}
+          </div>
+          <a
+            *ngIf="checkoutResult.checkoutUrl"
+            [href]="checkoutResult.checkoutUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm mt-2"
+          >
+            Continue to {{ checkoutResult.paymentProvider }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transactions / Invoices -->
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Transaction &amp; Invoice History</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Reference</th>
+              <th>Type</th>
+              <th>Provider</th>
+              <th>Amount (ZAR)</th>
+              <th>Credits</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!wallet?.recentTransactions?.length">
+              <td colspan="7" class="text-center py-3 text-muted">
+                No billing transactions yet.
+              </td>
+            </tr>
+            <tr *ngFor="let tx of wallet?.recentTransactions">
+              <td class="small">{{ tx.createdAt | date: 'short' }}</td>
+              <td><code>{{ tx.paymentReference }}</code></td>
+              <td class="small">{{ tx.transactionType }}</td>
+              <td class="small">{{ tx.paymentProvider }}</td>
+              <td>R {{ tx.amountZar | number: '1.2-2' }}</td>
+              <td [ngClass]="tx.creditsDelta >= 0 ? 'text-success' : 'text-danger'">
+                {{ tx.creditsDelta > 0 ? '+' : '' }}{{ tx.creditsDelta }}
+              </td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="
+                    tx.status === 'COMPLETED'
+                      ? 'bg-success'
+                      : tx.status === 'PENDING'
+                      ? 'bg-warning text-dark'
+                      : 'bg-danger'
+                  "
+                >
+                  {{ tx.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

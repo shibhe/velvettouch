@@ -1,1 +1,303 @@
-<p>settings works!</p>
+<div class="row g-4 mt-2">
+  <!-- 1. Photo & 18+ ID Verification (Verified Badge) -->
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+          <i class="bi bi-patch-check me-1"></i> Photo &amp; 18+ Verification
+        </h5>
+        <span
+          class="badge"
+          [ngClass]="
+            verificationStatus?.isVerified
+              ? 'bg-success'
+              : verificationStatus?.latestStatus === 'PENDING'
+              ? 'bg-warning text-dark'
+              : 'bg-secondary'
+          "
+        >
+          {{
+            verificationStatus?.isVerified
+              ? 'VERIFIED'
+              : verificationStatus?.latestStatus || 'UNVERIFIED'
+          }}
+        </span>
+      </div>
+      <div class="card-body">
+        <p class="small text-muted">
+          Earn the <strong>Verified</strong> badge for higher ranking and
+          client trust. Write the code below on paper, take a clear selfie
+          holding it, and submit. Per <strong>POPIA</strong>, verification
+          documents are automatically purged immediately after review.
+        </p>
+
+        <div
+          *ngIf="verificationMessage"
+          class="alert py-2 small"
+          [ngClass]="verificationSuccess ? 'alert-success' : 'alert-danger'"
+        >
+          {{ verificationMessage }}
+        </div>
+
+        <div
+          class="alert alert-light border d-flex justify-content-between align-items-center"
+        >
+          <span>Your verification code:</span>
+          <strong class="fs-5">{{ verificationCode }}</strong>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small">Verification Type</label>
+          <select class="form-select form-select-sm" [(ngModel)]="verificationType">
+            <option value="PHOTO">Photo Verification (Selfie + Code)</option>
+            <option value="ID_AGE">18+ Age &amp; Photo Verification (Selfie + ID)</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small">Selfie Holding Code (Required)</label>
+          <input
+            type="file"
+            accept="image/*"
+            class="form-control form-control-sm"
+            (change)="onFileSelected($event, 'selfie')"
+          />
+        </div>
+
+        <div class="mb-3" *ngIf="verificationType === 'ID_AGE'">
+          <label class="form-label small"
+            >SA ID / Passport (Optional — purged immediately after 18+ check)</label
+          >
+          <input
+            type="file"
+            accept="image/*"
+            class="form-control form-control-sm"
+            (change)="onFileSelected($event, 'idDoc')"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          [disabled]="
+            submittingVerification ||
+            verificationStatus?.latestStatus === 'PENDING'
+          "
+          (click)="submitVerification()"
+        >
+          {{
+            submittingVerification
+              ? 'Submitting...'
+              : verificationStatus?.latestStatus === 'PENDING'
+              ? 'Pending Review'
+              : 'Submit for Verification'
+          }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Caller Safety Check (BR-24) & POPIA Privacy Controls (BR-17) -->
+  <div class="col-lg-5 d-flex flex-column gap-4">
+    <div
+      class="card"
+      *olnPermission="[
+        RoleType.ESCORT,
+        RoleType.ADMIN,
+        RoleType.SUPER_USER,
+        RoleType.SUPPORT
+      ]"
+    >
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bi bi-telephone-x me-1"></i> Caller Safety Check
+        </h5>
+      </div>
+      <div class="card-body">
+        <p class="small text-muted">
+          Check if an incoming South African phone number has been flagged on
+          the safety blacklist (POPIA-safe hashed lookup).
+        </p>
+        <div class="input-group input-group-sm mb-2">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="0821234567"
+            [(ngModel)]="callerPhone"
+          />
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="checkingCaller || !callerPhone.trim()"
+            (click)="checkCallerSafety()"
+          >
+            {{ checkingCaller ? 'Checking...' : 'Check' }}
+          </button>
+        </div>
+        <div
+          *ngIf="callerResult"
+          class="alert py-2 small mb-0"
+          [ngClass]="
+            callerResult.isBlacklisted ? 'alert-danger' : 'alert-success'
+          "
+        >
+          <ng-container *ngIf="callerResult.isBlacklisted; else callerSafe">
+            <strong>Warning:</strong> This number is flagged on the safety
+            blacklist. {{ callerResult.reason }}
+          </ng-container>
+          <ng-template #callerSafe>
+            No safety alerts found for this number.
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Card -->
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bi bi-key me-1"></i> Change Password
+        </h5>
+      </div>
+      <div class="card-body">
+        <div
+          *ngIf="passwordMessage"
+          class="alert py-2 small"
+          [ngClass]="passwordSuccess ? 'alert-success' : 'alert-danger'"
+        >
+          {{ passwordMessage }}
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">Current Password</label>
+          <input type="password" class="form-control form-control-sm" [(ngModel)]="currentPassword" />
+        </div>
+        <div class="mb-2">
+          <label class="form-label small">New Password (min 8 chars)</label>
+          <input type="password" class="form-control form-control-sm" [(ngModel)]="newPassword" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label small">Confirm New Password</label>
+          <input type="password" class="form-control form-control-sm" [(ngModel)]="confirmPassword" />
+        </div>
+        <button
+          type="button"
+          class="btn btn-dark btn-sm w-100"
+          [disabled]="changingPassword"
+          (click)="changePassword()"
+        >
+          {{ changingPassword ? 'Updating...' : 'Update Password' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="card border-danger">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bi bi-shield-lock me-1"></i> POPIA Privacy, Visibility &amp; Account Deletion
+        </h5>
+      </div>
+      <div class="card-body">
+        <div
+          *ngIf="privacyMessage"
+          class="alert py-2 small"
+          [ngClass]="privacySuccess ? 'alert-success' : 'alert-danger'"
+        >
+          {{ privacyMessage }}
+        </div>
+
+        <!-- Pause / Reactivate Profile -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong class="small">Profile Visibility</strong>
+            <span class="badge" [ngClass]="isAccountPaused ? 'bg-warning text-dark' : 'bg-success'">
+              {{ isAccountPaused ? 'Paused (Hidden)' : 'Public & Visible' }}
+            </span>
+          </div>
+          <p class="small text-muted mb-2">
+            Take a break without deleting your photos, credits, or ratings.
+          </p>
+          <input
+            *ngIf="!isAccountPaused"
+            type="text"
+            class="form-control form-control-sm mb-2"
+            placeholder="Optional reason (e.g. On holiday)"
+            [(ngModel)]="pauseReason"
+          />
+          <button
+            type="button"
+            class="btn btn-sm w-100"
+            [ngClass]="isAccountPaused ? 'btn-success' : 'btn-outline-warning text-dark'"
+            [disabled]="togglingVisibility"
+            (click)="toggleAccountVisibility()"
+          >
+            {{
+              togglingVisibility
+                ? 'Updating...'
+                : isAccountPaused
+                ? 'Reactivate My Profile'
+                : 'Pause & Hide My Profile'
+            }}
+          </button>
+        </div>
+
+        <hr />
+
+        <div class="mb-3">
+          <p class="small text-muted mb-2">
+            Download a JSON copy of your personal data stored on VelvetTouch.
+          </p>
+          <button
+            type="button"
+            class="btn btn-outline-primary btn-sm"
+            [disabled]="exportingData"
+            (click)="exportMyData()"
+          >
+            <i class="bi bi-download me-1"></i>
+            {{ exportingData ? 'Exporting...' : 'Export My Data (POPIA)' }}
+          </button>
+        </div>
+
+        <hr />
+
+        <div>
+          <p class="small text-danger mb-2">
+            <strong>Right to Erasure:</strong> Permanently delete your account,
+            profile, photos, bookings, safety records, and personal data. This cannot be undone.
+          </p>
+          <div class="mb-2">
+            <input
+              type="password"
+              class="form-control form-control-sm"
+              placeholder="Current password (for verification)"
+              [(ngModel)]="deletePassword"
+            />
+          </div>
+          <div class="mb-2">
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              placeholder="Optional feedback / reason for leaving"
+              [(ngModel)]="deleteReason"
+            />
+          </div>
+          <div class="input-group input-group-sm">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Type DELETE to confirm"
+              [(ngModel)]="deleteConfirmText"
+            />
+            <button
+              type="button"
+              class="btn btn-danger"
+              [disabled]="deletingAccount"
+              (click)="deleteMyAccount()"
+            >
+              {{ deletingAccount ? 'Deleting...' : 'Delete Account' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

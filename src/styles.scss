@@ -654,3 +654,14 @@ small {
   position: relative;
   overflow: hidden;
 }
+
+body.low-data-mode img.card-img-top,
+body.low-data-mode .oln .card img {
+  filter: blur(0px);
+  max-height: 180px !important;
+  image-rendering: optimizeSpeed;
+}
+
+body.low-data-mode video {
+  display: none !important;
+}

@@ -49,11 +49,13 @@
         </div>
       </div>
     </div>
-    <!-- <oln-pagination
+    <oln-pagination
       [pages]="pages"
       [currentPage]="currentPage"
+      [totalCount]="totalCount"
+      [pageSize]="pageSize"
       (selectPageControl)="selectPageControl($event)"
-    ></oln-pagination> -->
+    ></oln-pagination>
   </ng-container>
 </div>
 <ng-template #noResults>

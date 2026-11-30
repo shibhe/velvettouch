@@ -1,16 +1,25 @@
 <div class="footer-bottom">
-  <div class="row">
+  <div class="row align-items-center">
     <div class="col-xs-12 col-sm-5 col-md-5 col-lg-5">
       <div class="copyright">
-        Escorts in South Africa - VelvetTouch.co.za {{ currentYear }} ©
+        Escorts in South Africa - VelvetTouch.co.za {{ currentYear }} &copy;
       </div>
     </div>
     <div class="col-xs-12 col-sm-7 col-md-7 col-lg-7">
       <div class="design">
-        <a href="">Escorts in Pretoria</a> |
-        <a href="#">Escorts in Johannesburg </a> |
-        <a href="">Escorts in Durban</a>
+        <a [routerLink]="['/oln/escorts', 'escorts_pretoria']">Escorts in Pretoria</a> |
+        <a [routerLink]="['/oln/escorts', 'escorts_johannesburg']">Escorts in Johannesburg</a> |
+        <a [routerLink]="['/oln/escorts', 'escorts_durban']">Escorts in Durban</a> |
+        <a routerLink="/oln/safety">Scam Alert</a> |
+        <a routerLink="/oln/privacy">POPIA Privacy Policy</a>
       </div>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <div class="col-12 text-center small opacity-75">
+      18+ Adults Only &bull; Zero tolerance for underage content or human trafficking &bull;
+      SA National Human Trafficking Hotline: <strong>0800 222 777</strong> &bull;
+      GBV Command Centre: <strong>0800 428 428</strong>
     </div>
   </div>
 </div>

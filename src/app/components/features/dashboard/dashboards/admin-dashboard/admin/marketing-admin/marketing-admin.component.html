@@ -1,0 +1,208 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0">Marketing: Promo Codes &amp; City Banner Ads</h4>
+      <small class="text-muted">Manage ZAR discount vouchers and geo-targeted SA banner placements</small>
+    </div>
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'promos'"
+          (click)="activeTab = 'promos'"
+        >
+          Promo Codes ({{ promos.length }})
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'banners'"
+          (click)="activeTab = 'banners'"
+        >
+          City Banner Ads ({{ banners.length }})
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div
+    *ngIf="feedbackMessage"
+    class="alert py-2 small"
+    [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+  >
+    {{ feedbackMessage }}
+  </div>
+
+  <!-- PROMO CODES TAB -->
+  <div *ngIf="activeTab === 'promos'">
+    <div class="card shadow-sm border-0 mb-3">
+      <div class="card-header fw-semibold">Create Promo Code</div>
+      <div class="card-body">
+        <form [formGroup]="promoForm" (ngSubmit)="createPromo()" class="row g-2 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label small">Code</label>
+            <input type="text" class="form-control form-control-sm" formControlName="code" placeholder="SUMMER25" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Discount Type</label>
+            <select class="form-select form-select-sm" formControlName="discountType">
+              <option value="PERCENT">% Off</option>
+              <option value="FIXED_ZAR">Fixed ZAR Off</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Value</label>
+            <input type="number" class="form-control form-control-sm" formControlName="discountValue" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Max Uses</label>
+            <input type="number" class="form-control form-control-sm" formControlName="maxRedemptions" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Expires (optional)</label>
+            <input type="date" class="form-control form-control-sm" formControlName="expiresAt" />
+          </div>
+          <div class="col-md-1">
+            <button type="submit" class="btn btn-primary btn-sm w-100" [disabled]="saving || promoForm.invalid">
+              Add
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Discount</th>
+              <th>Redemptions</th>
+              <th>Expires</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of promos">
+              <td><code>{{ p.code }}</code></td>
+              <td>{{ p.discountType === 'PERCENT' ? p.discountValue + '%' : 'R ' + p.discountValue }}</td>
+              <td>{{ p.redemptionCount }} / {{ p.maxRedemptions }}</td>
+              <td class="small">{{ p.expiresAt ? (p.expiresAt | date:'mediumDate') : 'Never' }}</td>
+              <td>
+                <span class="badge" [ngClass]="p.isActive ? 'bg-success' : 'bg-secondary'">
+                  {{ p.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button
+                  *ngIf="p.isActive"
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="deactivatePromo(p.promoCodeId)"
+                >
+                  Deactivate
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CITY BANNER ADS TAB -->
+  <div *ngIf="activeTab === 'banners'">
+    <div class="card shadow-sm border-0 mb-3">
+      <div class="card-header fw-semibold">Create City / Province Banner Ad</div>
+      <div class="card-body">
+        <form [formGroup]="bannerForm" (ngSubmit)="createBanner()" class="row g-2">
+          <div class="col-md-4">
+            <label class="form-label small">Title</label>
+            <input type="text" class="form-control form-control-sm" formControlName="title" placeholder="Sandton Luxury Lounge" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Image URL</label>
+            <input type="url" class="form-control form-control-sm" formControlName="imageUrl" placeholder="https://..." />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Target URL</label>
+            <input type="url" class="form-control form-control-sm" formControlName="targetUrl" placeholder="https://..." />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small">Province (optional)</label>
+            <input type="text" class="form-control form-control-sm" formControlName="province" placeholder="Gauteng" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small">City (optional)</label>
+            <input type="text" class="form-control form-control-sm" formControlName="city" placeholder="Johannesburg" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Placement</label>
+            <select class="form-select form-select-sm" formControlName="placement">
+              <option value="SIDEBAR">Sidebar</option>
+              <option value="TOP_BANNER">Top Banner</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small">Ends At</label>
+            <input type="date" class="form-control form-control-sm" formControlName="endsAt" />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary btn-sm w-100" [disabled]="saving || bannerForm.invalid">
+              Publish Banner
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Geo Target</th>
+              <th>Placement</th>
+              <th>Impressions</th>
+              <th>Clicks</th>
+              <th>CTR</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of banners">
+              <td>{{ b.title }}</td>
+              <td class="small">{{ b.city || b.province || 'All SA' }}</td>
+              <td class="small">{{ b.placement }}</td>
+              <td>{{ b.impressions }}</td>
+              <td>{{ b.clicks }}</td>
+              <td>{{ ctr(b) }}</td>
+              <td>
+                <span class="badge" [ngClass]="b.isActive ? 'bg-success' : 'bg-secondary'">
+                  {{ b.isActive ? 'Active' : 'Paused' }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button
+                  *ngIf="b.isActive"
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="deactivateBanner(b.bannerId)"
+                >
+                  Pause
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

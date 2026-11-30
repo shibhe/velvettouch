@@ -1,0 +1,354 @@
+<div class="row mt-4">
+  <div class="col-12 mb-3">
+    <h3 class="h4 mb-1">Trust, Safety &amp; Compliance Center</h3>
+    <p class="text-muted mb-0">
+      Review 18+ photo/ID verifications (POPIA auto-purge), triage scam/abuse
+      reports, manage the safety blacklist, and inspect audit logs.
+    </p>
+  </div>
+
+  <div class="col-12" *ngIf="feedbackMessage">
+    <div
+      class="alert alert-dismissible fade show"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+      role="alert"
+    >
+      {{ feedbackMessage }}
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="feedbackMessage = ''"
+      ></button>
+    </div>
+  </div>
+
+  <div class="col-12 mb-3">
+    <ul class="nav nav-tabs">
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'verifications'"
+          (click)="activeTab = 'verifications'"
+        >
+          Verifications ({{ verifications.length }})
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'reports'"
+          (click)="activeTab = 'reports'"
+        >
+          Abuse &amp; Scam Reports ({{ reports.length }})
+        </button>
+      </li>
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'blacklist'"
+          (click)="activeTab = 'blacklist'"
+        >
+          Safety Blacklist ({{ blacklist.length }})
+        </button>
+      </li>
+      <li class="nav-item" *ngIf="canViewAuditLogs">
+        <button
+          type="button"
+          class="nav-link"
+          [class.active]="activeTab === 'audit'"
+          (click)="activeTab = 'audit'"
+        >
+          Audit Logs ({{ auditLogs.length }})
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Tab 1: Verifications Queue -->
+  <div class="col-12" *ngIf="activeTab === 'verifications'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Type</th>
+              <th>Code</th>
+              <th>Selfie</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="verifications.length === 0">
+              <td colspan="7" class="text-center py-4 text-muted">
+                No verification requests found.
+              </td>
+            </tr>
+            <tr *ngFor="let item of verifications">
+              <td>{{ item.verificationRequestId }}</td>
+              <td>{{ item.nickName }} (#{{ item.userId }})</td>
+              <td>{{ item.verificationType }}</td>
+              <td><code>{{ item.verificationCode }}</code></td>
+              <td>
+                <img
+                  *ngIf="item.selfieData"
+                  [src]="item.selfieData"
+                  alt="Verification selfie"
+                  class="verification-thumb rounded"
+                />
+                <span *ngIf="!item.selfieData" class="small text-muted">
+                  {{ item.purgedAt ? 'Purged (POPIA)' : '—' }}
+                </span>
+              </td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="
+                    item.status === 'APPROVED'
+                      ? 'bg-success'
+                      : item.status === 'REJECTED'
+                      ? 'bg-danger'
+                      : 'bg-warning text-dark'
+                  "
+                >
+                  {{ item.status }}
+                </span>
+              </td>
+              <td class="text-end">
+                <div
+                  class="btn-group btn-group-sm"
+                  *ngIf="canApproveOrBan && item.status === 'PENDING'"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-success"
+                    (click)="reviewVerification(item, true)"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger"
+                    (click)="reviewVerification(item, false)"
+                  >
+                    Reject
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Abuse & Scam Reports -->
+  <div class="col-12" *ngIf="activeTab === 'reports'">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Priority</th>
+              <th>Reported Profile</th>
+              <th>Category</th>
+              <th>Details</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="reports.length === 0">
+              <td colspan="7" class="text-center py-4 text-muted">
+                No moderation reports found.
+              </td>
+            </tr>
+            <tr *ngFor="let r of reports">
+              <td>#{{ r.reportId }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="
+                    r.priority === 'CRITICAL'
+                      ? 'bg-danger'
+                      : r.priority === 'HIGH'
+                      ? 'bg-warning text-dark'
+                      : 'bg-secondary'
+                  "
+                >
+                  {{ r.priority }}
+                </span>
+              </td>
+              <td>{{ r.reportedNickName }} (#{{ r.reportedUserId }})</td>
+              <td><code>{{ r.category }}</code></td>
+              <td class="small">{{ r.description || '—' }}</td>
+              <td>
+                <span class="badge bg-info text-dark">{{ r.status }}</span>
+              </td>
+              <td class="text-end">
+                <div
+                  class="btn-group btn-group-sm"
+                  *ngIf="r.status === 'OPEN' || r.status === 'IN_REVIEW'"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="resolveReport(r, 'DISMISSED')"
+                  >
+                    Dismiss
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary"
+                    (click)="resolveReport(r, 'RESOLVED')"
+                  >
+                    Resolve
+                  </button>
+                  <button
+                    *ngIf="canApproveOrBan"
+                    type="button"
+                    class="btn btn-danger"
+                    title="Suspend user and blacklist phone number"
+                    (click)="resolveReport(r, 'RESOLVED', true, true)"
+                  >
+                    Suspend &amp; Ban
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Safety Blacklist -->
+  <div class="col-12" *ngIf="activeTab === 'blacklist'">
+    <div class="card mb-3" *ngIf="canApproveOrBan">
+      <div class="card-body">
+        <div class="row g-2 align-items-end">
+          <div class="col-md-2">
+            <label class="form-label small">Type</label>
+            <select class="form-select form-select-sm" [(ngModel)]="newBlacklistType">
+              <option value="PHONE">PHONE</option>
+              <option value="IP">IP</option>
+              <option value="IMAGE_HASH">IMAGE_HASH</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Value (stored hashed per POPIA)</label>
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              placeholder="e.g. 0821234567"
+              [(ngModel)]="newBlacklistValue"
+            />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Reason</label>
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              placeholder="Deposit scam / stolen photos"
+              [(ngModel)]="newBlacklistReason"
+            />
+          </div>
+          <div class="col-md-2">
+            <button
+              type="button"
+              class="btn btn-danger btn-sm w-100"
+              (click)="addBlacklistEntry()"
+            >
+              Add to Blacklist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Masked Identifier</th>
+              <th>Reason</th>
+              <th>Added</th>
+              <th class="text-end" *ngIf="canApproveOrBan">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="blacklist.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">
+                No active blacklist entries.
+              </td>
+            </tr>
+            <tr *ngFor="let b of blacklist">
+              <td>{{ b.blacklistId }}</td>
+              <td><span class="badge bg-dark">{{ b.identifierType }}</span></td>
+              <td><code>{{ b.maskedValue }}</code></td>
+              <td>{{ b.reason || '—' }}</td>
+              <td class="small">{{ b.createdAt | date: 'short' }}</td>
+              <td class="text-end" *ngIf="canApproveOrBan">
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  (click)="removeBlacklistEntry(b)"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 4: Audit Logs -->
+  <div class="col-12" *ngIf="activeTab === 'audit' && canViewAuditLogs">
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Actor</th>
+              <th>Action</th>
+              <th>Target</th>
+              <th>Details</th>
+              <th>IP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="auditLogs.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">
+                No audit logs recorded yet.
+              </td>
+            </tr>
+            <tr *ngFor="let log of auditLogs">
+              <td class="small">{{ log.createdAt | date: 'short' }}</td>
+              <td class="small">
+                {{ log.actorRole || 'SYSTEM' }}
+                <span *ngIf="log.actorUserId">(#{{ log.actorUserId }})</span>
+              </td>
+              <td><code>{{ log.action }}</code></td>
+              <td class="small">{{ log.targetEntity }} #{{ log.targetId }}</td>
+              <td class="small">{{ log.details || '—' }}</td>
+              <td class="small">{{ log.ipAddress || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

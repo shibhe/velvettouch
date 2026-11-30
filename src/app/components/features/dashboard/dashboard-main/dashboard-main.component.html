@@ -1,10 +1,10 @@
-<ng-container *ngIf="user.role == 'escort'">
+<ng-container *ngIf="showEscortDashboard">
   <oln-escorts-dashboard
     [user]="user"
     [isActive]="user?.isActive"
   ></oln-escorts-dashboard>
 </ng-container>
-<ng-container *ngIf="user.role == 'admin'">
+<ng-container *ngIf="showAdminDashboard">
   <oln-admin-dashboard
     [user]="user"
     [isActive]="user?.isActive"

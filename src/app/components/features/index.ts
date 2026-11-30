@@ -12,5 +12,3 @@ export * from './dashboard/dashboards/escorts-dashboard/escort/profile/settings/
 export * from './dashboard/dashboards/escorts-dashboard/escort/profile/user-profile/user-profile.component';
 export * from './dashboard/dashboards/escorts-dashboard/escort/review-escort/review-escort.component';
 export * from './dashboard/dashboards/escorts-dashboard/escorts-dashboard.component';
-export * from './dashboard/routing/admin-routing.module';
-export * from './dashboard/routing/escort-routing.module';

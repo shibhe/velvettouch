@@ -64,4 +64,28 @@ export class CommonService {
   register(payload: any) {
     return this.http.post(`${this.baseUrl}User/register`, payload);
   }
+
+  getAdminUsers(keyword?: string) {
+    let params = new HttpParams();
+    if (keyword) {
+      params = params.set('keyword', keyword);
+    }
+    return this.http.get(`${this.baseUrl}User/admin/users`, { params });
+  }
+
+  deleteAdminUser(id: number) {
+    return this.http.delete(`${this.baseUrl}User/admin/delete/${id}`);
+  }
+
+  activateOrDeactivateUser(payload: { userId: number; actionType: number }) {
+    return this.http.put(`${this.baseUrl}User/admin/user-subscription`, payload);
+  }
+
+  resetUserPassword(payload: { phoneNumber: string; newPassword: string }) {
+    return this.http.put(`${this.baseUrl}User/admin/resetpassword`, payload);
+  }
+
+  updateUserByAdmin(payload: any) {
+    return this.http.put(`${this.baseUrl}User/admin/update-user-details`, payload);
+  }
 }

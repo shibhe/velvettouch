@@ -1,310 +1,436 @@
-<div class="row mt-3" *ngIf="data.isActive == 'false'">
-  <div class="col-md-12 col-sm-12">
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
-      <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
-        <path
-          d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"
-        />
-      </symbol>
-      <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
-        <path
-          d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-        />
-      </symbol>
-      <symbol
-        id="exclamation-triangle-fill"
-        fill="currentColor"
-        viewBox="0 0 16 16"
-      >
-        <path
-          d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
-        />
-      </symbol>
-    </svg>
-    <div
-      class="alert alert-info alert-dismissible d-flex align-items-center fade show"
-      role="alert"
-    >
-      <svg
-        class="bi flex-shrink-0 me-2"
-        width="24"
-        height="24"
-        role="img"
-        aria-label="Info:"
-      >
-        <use xlink:href="#info-fill" />
-      </svg>
-      <strong
-        >Your profile is inactive, and you'll have limited access to its
-        features. To gain full access, please activate your profile.</strong
-      >
+<!-- VIEWER & VIP DEDICATED CLIENT HOME -->
+<ng-container *ngIf="isClientRole; else advertiserWorkspace">
+  <div class="d-flex flex-wrap justify-content-between align-items-center my-4 gap-2">
+    <div>
+      <h1 class="h2 mb-1">Welcome, {{ data.nickName }}</h1>
+      <p class="text-muted mb-0">
+        {{ isVipRole ? 'VelvetTouch VIP Member Hub — Priority Inquiries & Exclusive Galleries' : 'Client Member Hub — Track Favorites, Saved Searches & Reviews' }}
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a routerLink="/oln/home" class="btn btn-sm btn-dark">
+        <i class="bi bi-search me-1"></i>Explore Directory
+      </a>
+      <a *ngIf="isVipRole" routerLink="../vip-lounge" class="btn btn-sm btn-success">
+        <i class="bi bi-gem me-1"></i>Open VIP Lounge
+      </a>
       <button
+        *ngIf="!isVipRole"
         type="button"
-        class="btn-close"
-        data-bs-dismiss="alert"
-        aria-label="Close"
-      ></button>
+        class="btn btn-sm btn-warning text-dark fw-semibold"
+        [disabled]="upgradingVip"
+        (click)="upgradeToVip()"
+      >
+        <i class="bi bi-gem me-1"></i>{{ upgradingVip ? 'Upgrading...' : 'Upgrade to VIP' }}
+      </button>
     </div>
   </div>
-</div>
-<h1 class="h2 my-4">Dashboard</h1>
-<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3 row-stats">
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-person"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Welcome {{ data.nickName }}</h3>
-              <p class="m-0 text-muted">
-                {{
-                  data.isActive == "false"
-                    ? "Your profile is inactive. Please click the button below to activate your profile."
-                    : "Your profile is active"
-                }}
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                *ngIf="data.isActive == 'false'"
-                (click)="sendRequest()"
-              >
-                Activate profile
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-    <!-- link -->
-  </div>
-  <!-- ./col -->
-  <!-- <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-people"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Total Users</h3>
-              <p class="m-0 text-muted">
-                Total number of users. Click the button below to manage your
-                users.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage users
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-  </div> -->
-  <!-- ./col -->
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-images"
-                viewBox="0 0 16 16"
-              >
-                <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3" />
-                <path
-                  d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Images</h3>
-              <p class="m-0 text-muted">
-                List of all your images. Click the button below to manage your
-                images.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage images
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-    <!-- link -->
-  </div>
-  <!-- ./col -->
-  <div class="col">
-    <a class="h-primary-outline">
-      <div class="card">
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="30"
-                height="30"
-                fill="currentColor"
-                class="bi bi-eye"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"
-                />
-                <path
-                  d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"
-                />
-              </svg>
-            </div>
-            <div class="col-md-10 col-sm-12">
-              <h3 class="h5">Reviews</h3>
-              <p class="m-0 text-muted">
-                List of reviews. Click the button below to manage your reviews.
-              </p>
-              <button
-                class="btn btn-primary mt-1"
-                [disabled]="data.isActive == 'false'"
-              >
-                Manage reviews
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </a>
-    <!-- link -->
-  </div>
-  <!-- ./col -->
-</div>
-<!-- ./row -->
 
-<div class="row mt-4" *ngIf="data.isActive == 'true'">
-  <div class="col-md-9 col-sm-12 mb-4">
-    <div class="card">
-      <div class="card-header">
-        <h3 class="h5">Users</h3>
-        <p class="text-sm mb-0">
-          <span class="font-weight-bold ms-1">30</span> users registered with
-          you.
-        </p>
+  <div *ngIf="vipUpgradeMessage" class="alert alert-info py-2 small">
+    {{ vipUpgradeMessage }}
+  </div>
+
+  <!-- Paid VIP Tiers Upgrade Panel for VIEWER accounts (Phase 9) -->
+  <div class="card shadow-sm border-0 mb-4" *ngIf="!isVipRole && vipPlans.length">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <strong><i class="bi bi-gem text-warning me-1"></i>Upgrade to VelvetTouch VIP (ZAR Incl. 15% VAT)</strong>
+      <select class="form-select form-select-sm" style="width: 210px" [(ngModel)]="selectedVipProvider">
+        <option value="PAYFAST">PayFast (Card / Instant EFT)</option>
+        <option value="OZOW">Ozow (Instant EFT)</option>
+        <option value="1VOUCHER">1Voucher (Prepaid)</option>
+        <option value="OTT_VOUCHER">OTT Voucher</option>
+        <option value="BLUVOUCHER">BluVoucher</option>
+      </select>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4" *ngFor="let plan of vipPlans">
+          <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong>{{ plan.name }}</strong>
+                <span class="badge bg-dark">R {{ plan.priceInclVatZar }}/mo</span>
+              </div>
+              <div class="small text-success fw-semibold mb-2">+{{ plan.monthlyBonusCredits }} Monthly Credits</div>
+              <ul class="small ps-3 mb-3">
+                <li *ngFor="let perk of plan.perks">{{ perk }}</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-sm btn-warning text-dark fw-semibold w-100"
+              [disabled]="upgradingVip"
+              (click)="subscribeVipTier(plan.tierCode)"
+            >
+              Subscribe {{ plan.name }}
+            </button>
+          </div>
+        </div>
       </div>
-      <table class="table table-striped">
-        <thead>
-          <tr>
-            <th>User Info</th>
-            <th>Town</th>
-            <th>County</th>
-            <th>Age</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-3.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Avebury</td>
-            <td>Wiltshire</td>
-            <td>57</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-4.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Malvern</td>
-            <td>Worchestershire</td>
-            <td>48</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </div>
-  <div class="col-md-3 col-sm-12">
-    <oln-review-escort></oln-review-escort>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <div class="small text-muted">Saved Favorites</div>
+          <div class="fs-3 fw-bold">{{ favorites.length }}</div>
+          <a routerLink="../favorites" class="small">Manage Favorites &amp; Alerts &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <div class="small text-muted">Saved SA Search Alerts</div>
+          <div class="fs-3 fw-bold text-primary">{{ savedSearches.length }}</div>
+          <a routerLink="../favorites" class="small">Manage Saved Searches &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body">
+          <div class="small text-muted">Private Inquiries</div>
+          <div class="fs-5 fw-bold text-success">
+            {{ isVipRole ? 'VIP Priority Badge Active' : 'Standard Member Inbox' }}
+          </div>
+          <a routerLink="../messages" class="small">Open Messages &rarr;</a>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+
+  <div class="card shadow-sm border-0" *ngIf="favorites.length">
+    <div class="card-header fw-semibold">Followed Profiles Currently Live</div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4" *ngFor="let fav of favorites | slice:0:6">
+          <div class="border rounded p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ fav.nickName }}</div>
+              <div class="small text-muted">{{ fav.city }}</div>
+            </div>
+            <div class="text-end">
+              <span class="badge d-block mb-1" [ngClass]="fav.isAvailable ? 'bg-success' : 'bg-secondary'">
+                {{ fav.isAvailable ? 'Live' : 'Offline' }}
+              </span>
+              <a class="small" [routerLink]="['/oln/escorts/escorts-details', fav.targetUserId]">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<!-- ESCORT / ADVERTISER WORKSPACE -->
+<ng-template #advertiserWorkspace>
+  <div class="row mt-3" *ngIf="data.isActive == 'false'">
+    <div class="col-md-12 col-sm-12">
+      <div class="alert alert-info alert-dismissible d-flex align-items-center fade show" role="alert">
+        <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+        <strong>Your profile is inactive, and you'll have limited access to its features. To gain full access, please activate your profile.</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="h2 my-4">Advertiser Dashboard</h1>
+
+  <!-- Escort Business Command Center & Pro Tools Suite (Phase 13) -->
+  <oln-escort-pro-suite></oln-escort-pro-suite>
+
+  <!-- Profile Completeness Meter (ESCORT) -->
+  <div class="card shadow-sm border-0 mb-3" *ngIf="completeness">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h5 class="mb-0">
+            <i class="bi bi-award me-1 text-warning"></i>Profile Completeness Score
+          </h5>
+          <small class="text-muted">Complete all 6 items to rank higher across South African city searches</small>
+        </div>
+        <span
+          class="badge fs-6"
+          [ngClass]="completeness.scorePercent >= 80 ? 'bg-success' : completeness.scorePercent >= 50 ? 'bg-warning text-dark' : 'bg-danger'"
+        >
+          {{ completeness.scorePercent }}%
+        </span>
+      </div>
+      <div class="progress mb-3" style="height: 10px">
+        <div
+          class="progress-bar"
+          [ngClass]="completeness.scorePercent >= 80 ? 'bg-success' : 'bg-warning'"
+          [style.width.%]="completeness.scorePercent"
+        ></div>
+      </div>
+      <div class="row g-2 small">
+        <div class="col-md-4" *ngFor="let item of completeness.items">
+          <a
+            [routerLink]="item.actionRoute"
+            class="d-flex align-items-center gap-2 text-decoration-none p-2 rounded border"
+            [ngClass]="item.completed ? 'bg-success bg-opacity-10 text-success' : 'text-dark'"
+          >
+            <i class="bi" [ngClass]="item.completed ? 'bi-check-circle-fill text-success' : 'bi-circle text-muted'"></i>
+            <span>{{ item.label }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3 row-stats">
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5">Welcome {{ data.nickName }}</h3>
+          <p class="m-0 text-muted">
+            {{
+              data.isActive == "false"
+                ? "Your profile is inactive. Click below to activate your listing."
+                : "Your listing is active on VelvetTouch.co.za"
+            }}
+          </p>
+          <button
+            class="btn btn-primary btn-sm mt-2"
+            *ngIf="data.isActive == 'false'"
+            (click)="sendRequest()"
+          >
+            Activate profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5"><i class="bi bi-images me-1"></i>Gallery &amp; Rates</h3>
+          <p class="m-0 text-muted">Manage EXIF-stripped photos, VIP private gallery &amp; ZAR rates.</p>
+          <a class="btn btn-primary btn-sm mt-2" routerLink="../profile">Manage Profile &amp; Media</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5"><i class="bi bi-chat-dots me-1"></i>Messages &amp; Screening</h3>
+          <p class="m-0 text-muted">Reply to VIP inquiries, set quick replies, or block unwanted clients.</p>
+          <a class="btn btn-primary btn-sm mt-2" routerLink="../messages">Open Inbox</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advertiser Performance Analytics -->
+  <div class="row g-3 mt-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="bi bi-graph-up-arrow me-1"></i> Profile Performance Analytics
+          </h5>
+          <div class="btn-group btn-group-sm">
+            <button
+              type="button"
+              class="btn"
+              [ngClass]="analyticsDays === 7 ? 'btn-primary' : 'btn-outline-secondary'"
+              (click)="loadAnalytics(7)"
+            >
+              7 Days
+            </button>
+            <button
+              type="button"
+              class="btn"
+              [ngClass]="analyticsDays === 30 ? 'btn-primary' : 'btn-outline-secondary'"
+              (click)="loadAnalytics(30)"
+            >
+              30 Days
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+              <div class="border rounded p-2">
+                <div class="fs-4 fw-bold">{{ analytics?.profileViews || 0 }}</div>
+                <div class="small text-muted">Profile Views</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="border rounded p-2">
+                <div class="fs-4 fw-bold text-primary">{{ analytics?.phoneReveals || 0 }}</div>
+                <div class="small text-muted">Phone Reveals</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="border rounded p-2">
+                <div class="fs-4 fw-bold text-success">{{ analytics?.whatsAppClicks || 0 }}</div>
+                <div class="small text-muted">WhatsApp Clicks</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="border rounded p-2">
+                <div class="fs-4 fw-bold text-info">{{ analytics?.leadConversionRatePercent || 0 }}%</div>
+                <div class="small text-muted">Lead Conversion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Available Now & Touring Controls -->
+  <div class="row g-3 mt-3">
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><i class="bi bi-broadcast me-1"></i> Available Now Status</h5>
+          <span class="badge" [ngClass]="availability?.isAvailable ? 'bg-success' : 'bg-secondary'">
+            {{ availability?.isAvailable ? 'LIVE NOW' : 'OFFLINE' }}
+          </span>
+        </div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">
+            Go live on the <strong>Available Now</strong> feed. Status auto-expires after your chosen window.
+          </p>
+          <div *ngIf="availability?.isAvailable && availability?.availableUntil" class="small text-success mb-2">
+            Live until: <strong>{{ availability?.availableUntil | date: 'short' }}</strong>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-5">
+              <label class="form-label small mb-1">Duration</label>
+              <select class="form-select form-select-sm" [(ngModel)]="selectedDurationHours">
+                <option [value]="2">2 Hours</option>
+                <option [value]="4">4 Hours</option>
+                <option [value]="6">6 Hours</option>
+                <option [value]="8">8 Hours</option>
+              </select>
+            </div>
+            <div class="col-7">
+              <label class="form-label small mb-1">Status Note (optional)</label>
+              <input type="text" class="form-control form-control-sm" placeholder="e.g. Incall in Sandton" [(ngModel)]="availabilityNote" />
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-success btn-sm flex-grow-1" [disabled]="updatingAvailability" (click)="setAvailability(true)">
+              {{ availability?.isAvailable ? 'Refresh Available Now' : 'Go Available Now' }}
+            </button>
+            <button *ngIf="availability?.isAvailable" type="button" class="btn btn-outline-secondary btn-sm" [disabled]="updatingAvailability" (click)="setAvailability(false)">
+              Go Offline
+            </button>
+          </div>
+          <div class="small text-muted mt-2" *ngIf="availabilityFeedback">{{ availabilityFeedback }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-airplane me-1"></i> Touring / Visiting Cities Schedule</h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="tourForm" (ngSubmit)="addTouringSchedule()">
+            <div class="row g-2 mb-2">
+              <div class="col-md-4">
+                <select class="form-select form-select-sm" formControlName="province" (change)="onTourProvinceChange()">
+                  <option value="">Select Province</option>
+                  <option *ngFor="let p of provinces" [value]="p.province">{{ p.province }}</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <select class="form-select form-select-sm" formControlName="city">
+                  <option value="">Select City</option>
+                  <option *ngFor="let c of tourCities" [value]="c.city">{{ c.city }}</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <input type="text" class="form-control form-control-sm" placeholder="Suburb (optional)" formControlName="town" />
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control form-control-sm" formControlName="startDate" />
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control form-control-sm" formControlName="endDate" />
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-primary btn-sm w-100" [disabled]="savingTour || tourForm.invalid">
+                  {{ savingTour ? 'Saving...' : 'Add Tour Dates' }}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="small text-muted mb-2" *ngIf="tourFeedback">{{ tourFeedback }}</div>
+
+          <ul class="list-group list-group-flush small" *ngIf="touringSchedules.length > 0">
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0" *ngFor="let t of touringSchedules">
+              <div>
+                <strong>{{ t.city }}</strong> ({{ t.province }})
+                <span *ngIf="t.town"> &bull; {{ t.town }}</span>
+                <div class="text-muted">{{ t.startDate | date: 'mediumDate' }} – {{ t.endDate | date: 'mediumDate' }}</div>
+              </div>
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeTouringSchedule(t.touringScheduleId)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24-Hour Story / Video Intro Publisher -->
+  <div class="row g-3 mt-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><i class="bi bi-camera-reels me-1"></i> Publish 24-Hour Story or Short Video Intro</h5>
+          <span class="badge bg-warning text-dark">Auto-expires in 24h</span>
+        </div>
+        <div class="card-body">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-2">
+              <label class="form-label small mb-1">Type</label>
+              <select class="form-select form-select-sm" [(ngModel)]="storyMediaType">
+                <option value="IMAGE">Photo Story</option>
+                <option value="VIDEO">Video Intro</option>
+              </select>
+            </div>
+            <div class="col-md-3" *ngIf="storyMediaType === 'IMAGE'">
+              <label class="form-label small mb-1">Upload Photo</label>
+              <input type="file" accept="image/*" class="form-control form-control-sm" (change)="onStoryFileSelected($event)" />
+            </div>
+            <div class="col-md-3" *ngIf="storyMediaType === 'VIDEO'">
+              <label class="form-label small mb-1">Video URL (MP4/WebM)</label>
+              <input type="url" class="form-control form-control-sm" placeholder="https://..." [(ngModel)]="storyMediaUrl" />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1">Caption (optional)</label>
+              <input type="text" class="form-control form-control-sm" maxlength="200" placeholder="e.g. Available in Sandton tonight!" [(ngModel)]="storyCaption" />
+            </div>
+            <div class="col-md-2">
+              <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="publishingStory" (click)="publishStory()">
+                {{ publishingStory ? 'Publishing...' : 'Publish 24h Story' }}
+              </button>
+            </div>
+          </div>
+          <div class="small text-muted mt-2" *ngIf="storyFeedback">{{ storyFeedback }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Widget -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <oln-review-escort></oln-review-escort>
+    </div>
+  </div>
+</ng-template>

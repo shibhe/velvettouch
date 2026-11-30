@@ -1,0 +1,170 @@
+<div class="container-fluid py-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h4 class="mb-0"><i class="bi bi-headset me-2"></i>Support Agent Workbench</h4>
+      <small class="text-muted">Claim tickets, apply SA canned responses, and verify phone numbers against accounts &amp; blacklist</small>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadTickets()">
+      <i class="bi bi-arrow-clockwise me-1"></i>Refresh Queue
+    </button>
+  </div>
+
+  <!-- Quick SA Phone & Blacklist Lookup -->
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-header fw-semibold">
+      <i class="bi bi-search me-1"></i>Quick SA Phone &amp; Blacklist Lookup
+    </div>
+    <div class="card-body">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-5">
+          <div class="input-group input-group-sm">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Enter SA number (e.g. +27 82 123 4567 or 0821234567)"
+              [(ngModel)]="lookupPhoneInput"
+              (keyup.enter)="runPhoneLookup()"
+            />
+            <button type="button" class="btn btn-dark" [disabled]="lookupLoading" (click)="runPhoneLookup()">
+              {{ lookupLoading ? 'Checking...' : 'Lookup' }}
+            </button>
+          </div>
+        </div>
+        <div class="col-md-7" *ngIf="lookupError">
+          <span class="small text-danger">{{ lookupError }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="lookupResult" class="mt-3 p-3 rounded border bg-light small">
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <div><strong>Normalized:</strong> <code>{{ lookupResult.normalizedPhone }}</code></div>
+          <span class="badge" [ngClass]="lookupResult.isBlacklisted ? 'bg-danger' : 'bg-success'">
+            {{ lookupResult.isBlacklisted ? 'BLACKLISTED: ' + (lookupResult.blacklistReason || 'Flagged') : 'Not Blacklisted' }}
+          </span>
+          <span class="badge" [ngClass]="lookupResult.accountFound ? 'bg-primary' : 'bg-secondary'">
+            {{ lookupResult.accountFound ? 'Account #' + lookupResult.userId + ' (' + lookupResult.nickName + ')' : 'No Account Found' }}
+          </span>
+          <span *ngIf="lookupResult.roleName" class="badge bg-info text-dark">{{ lookupResult.roleName }}</span>
+          <span *ngIf="lookupResult.accountFound" class="badge" [ngClass]="lookupResult.isVerified ? 'bg-success' : 'bg-secondary'">
+            {{ lookupResult.isVerified ? 'Verified' : 'Unverified' }}
+          </span>
+          <span *ngIf="lookupResult.accountFound" class="badge" [ngClass]="lookupResult.subscriptionActive ? 'bg-success' : 'bg-warning text-dark'">
+            {{ lookupResult.subscriptionActive ? 'Active Listing' : 'Inactive' }}
+          </span>
+          <span *ngIf="lookupResult.openReportCount > 0" class="badge bg-danger">
+            {{ lookupResult.openReportCount }} Open Report(s)
+          </span>
+          <a
+            *ngIf="lookupResult.userId"
+            class="btn btn-link btn-sm p-0"
+            [routerLink]="['/user/admin/users', lookupResult.userId]"
+          >
+            Open User Details &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert py-2 small" [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'">
+    {{ feedbackMessage }}
+  </div>
+
+  <!-- Tickets Queue + Canned Resolution Panel -->
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <strong>Support Tickets ({{ filteredTickets.length }})</strong>
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn" [ngClass]="filterMode === 'ALL_OPEN' ? 'btn-dark' : 'btn-outline-secondary'" (click)="filterMode = 'ALL_OPEN'">Open</button>
+            <button type="button" class="btn" [ngClass]="filterMode === 'UNASSIGNED' ? 'btn-dark' : 'btn-outline-secondary'" (click)="filterMode = 'UNASSIGNED'">Unassigned</button>
+            <button type="button" class="btn" [ngClass]="filterMode === 'MINE' ? 'btn-dark' : 'btn-outline-secondary'" (click)="filterMode = 'MINE'">My Tickets</button>
+            <button type="button" class="btn" [ngClass]="filterMode === 'RESOLVED' ? 'btn-dark' : 'btn-outline-secondary'" (click)="filterMode = 'RESOLVED'">Resolved</button>
+          </div>
+        </div>
+        <div class="list-group list-group-flush">
+          <div *ngIf="loadingTickets" class="p-3 text-center small text-muted">Loading tickets...</div>
+          <div *ngIf="!loadingTickets && !filteredTickets.length" class="p-3 text-center small text-muted">
+            No tickets in this queue.
+          </div>
+          <div
+            *ngFor="let t of filteredTickets"
+            class="list-group-item list-group-item-action"
+            [class.bg-light]="selectedTicket?.ticketId === t.ticketId"
+            style="cursor: pointer"
+            (click)="selectTicket(t)"
+          >
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">#{{ t.ticketId }} &bull; {{ t.subject }}</div>
+                <div class="small text-muted">{{ t.senderName }} ({{ t.contactInfo }})</div>
+              </div>
+              <div class="d-flex gap-1 align-items-center">
+                <span class="badge" [ngClass]="t.status === 'RESOLVED' ? 'bg-success' : t.status === 'IN_PROGRESS' ? 'bg-info text-dark' : 'bg-warning text-dark'">
+                  {{ t.status }}
+                </span>
+                <button
+                  *ngIf="t.assignedToUserId !== currentUserId && t.status !== 'RESOLVED'"
+                  type="button"
+                  class="btn btn-outline-primary btn-sm py-0"
+                  (click)="$event.stopPropagation(); claimTicket(t)"
+                >
+                  Claim
+                </button>
+              </div>
+            </div>
+            <p class="small mb-0 mt-1 text-truncate">{{ t.message }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Ticket Action &amp; SA Canned Responses</div>
+        <div class="card-body" *ngIf="selectedTicket; else selectPrompt">
+          <h6>#{{ selectedTicket.ticketId }} — {{ selectedTicket.subject }}</h6>
+          <div class="small text-muted mb-2">
+            From: <strong>{{ selectedTicket.senderName }}</strong> ({{ selectedTicket.contactInfo }}) &bull; {{ selectedTicket.createdAt | date:'short' }}
+          </div>
+          <div class="p-2 rounded bg-light border small mb-3">{{ selectedTicket.message }}</div>
+
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Apply SA Canned Response:</label>
+            <div class="d-flex flex-wrap gap-1">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm py-0"
+                style="font-size: 0.75rem"
+                *ngFor="let c of saCannedResponses"
+                (click)="applyCanned(c.text)"
+              >
+                {{ c.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small">Resolution Notes</label>
+            <textarea rows="4" class="form-control form-control-sm" [(ngModel)]="resolutionNotes"></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-info btn-sm flex-grow-1" (click)="updateTicketStatus('IN_PROGRESS')">
+              Mark In Progress
+            </button>
+            <button type="button" class="btn btn-success btn-sm flex-grow-1" (click)="updateTicketStatus('RESOLVED')">
+              Resolve Ticket
+            </button>
+          </div>
+        </div>
+        <ng-template #selectPrompt>
+          <div class="card-body text-center text-muted small py-5">
+            Select a support ticket on the left to view details, claim it, or apply a canned resolution.
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

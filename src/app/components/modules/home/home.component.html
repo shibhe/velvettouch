@@ -1,16 +1,262 @@
+<div class="row mb-3">
+  <div class="col-12">
+    <oln-basic-search
+      (searchTermEmitter)="search($event)"
+      (resetFiltersEmitter)="resetSearch()"
+    ></oln-basic-search>
+  </div>
+</div>
+
+<!-- Gold-Framed City Hero Pinned Carousel (Phase 9) -->
+<div class="row mb-3" *ngIf="heroSlots.length > 0">
+  <div class="col-12">
+    <div class="p-3 rounded border border-warning bg-dark text-white">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <strong class="text-warning">
+          <i class="bi bi-gem me-1"></i>VIP Platinum &amp; Diamond City Spotlight
+        </strong>
+        <span class="badge bg-warning text-dark">Pinned Featured</span>
+      </div>
+      <div class="row g-2">
+        <div class="col-6 col-md-4 col-lg-2" *ngFor="let hero of heroSlots">
+          <div
+            class="card bg-black text-white h-100 border"
+            [ngClass]="hero.badgeTier === 'PLATINUM' ? 'border-info border-2' : 'border-warning border-2'"
+            style="cursor: pointer"
+            [routerLink]="hero.vanitySlug ? ['../p', hero.vanitySlug] : ['../escorts/escorts-details', hero.userId]"
+          >
+            <div class="position-relative">
+              <img
+                [src]="'data:image/png;base64,' + (hero.pictureBase64 || image.picture)"
+                class="card-img-top"
+                style="height: 145px; object-fit: cover"
+                [alt]="hero.nickName"
+                loading="lazy"
+              />
+              <span
+                class="badge position-absolute top-0 start-0 m-1"
+                [ngClass]="hero.badgeTier === 'PLATINUM' ? 'bg-info text-dark' : 'bg-warning text-dark'"
+                style="font-size: 0.65rem"
+              >
+                {{ hero.badgeTier }}
+              </span>
+              <span
+                *ngIf="hero.isAvailable"
+                class="badge bg-success position-absolute bottom-0 start-0 m-1"
+                style="font-size: 0.65rem"
+              >
+                LIVE
+              </span>
+            </div>
+            <div class="p-2 small">
+              <div class="fw-semibold text-truncate">
+                {{ hero.nickName }}
+                <i *ngIf="hero.isVerified" class="bi bi-patch-check-fill text-info"></i>
+              </div>
+              <div class="opacity-75 text-truncate" style="font-size: 0.72rem">
+                {{ hero.city }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 24-Hour Disappearing Stories Strip -->
+<div class="row mb-3" *ngIf="stories.length > 0">
+  <div class="col-12">
+    <div class="d-flex align-items-center gap-3 overflow-auto py-2 px-2 bg-dark rounded border border-secondary">
+      <div class="small text-warning fw-semibold text-nowrap">
+        <i class="bi bi-fire me-1"></i>24h Live Stories
+      </div>
+      <div
+        *ngFor="let s of stories"
+        class="text-center flex-shrink-0"
+        style="cursor: pointer; width: 78px"
+        (click)="openStory(s)"
+      >
+        <div
+          class="rounded-circle p-1 mx-auto d-flex align-items-center justify-content-center"
+          style="width: 58px; height: 58px; border: 2px solid #ffbd00; overflow: hidden; background: #222"
+        >
+          <img
+            *ngIf="s.mediaType === 'IMAGE' && (s.mediaData || s.mediaUrl)"
+            [src]="s.mediaData || s.mediaUrl"
+            [alt]="s.nickName"
+            style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%"
+          />
+          <i *ngIf="s.mediaType === 'VIDEO'" class="bi bi-play-circle-fill fs-3 text-warning"></i>
+        </div>
+        <div class="small text-white text-truncate mt-1">{{ s.nickName }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Top Rated Escorts Leaderboard Showcase -->
+<div class="row mb-3">
+  <div class="col-12">
+    <oln-top-escorts [compact]="true" [limit]="8"></oln-top-escorts>
+  </div>
+</div>
+
+<!-- Story Viewer Modal Overlay -->
+<div
+  *ngIf="activeStory"
+  class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+  style="background: rgba(0, 0, 0, 0.85); z-index: 1090"
+  (click)="closeStory()"
+>
+  <div
+    class="card bg-dark text-white border-secondary shadow-lg"
+    style="max-width: 420px; width: 92%"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ activeStory.nickName }}</strong>
+        <small class="text-muted ms-2">{{ activeStory.city }}</small>
+      </div>
+      <button type="button" class="btn-close btn-close-white" (click)="closeStory()"></button>
+    </div>
+    <div class="card-body text-center p-2">
+      <img
+        *ngIf="activeStory.mediaType === 'IMAGE'"
+        [src]="activeStory.mediaData || activeStory.mediaUrl"
+        class="img-fluid rounded"
+        style="max-height: 420px; object-fit: contain"
+        [alt]="activeStory.nickName"
+      />
+      <video
+        *ngIf="activeStory.mediaType === 'VIDEO'"
+        [src]="activeStory.mediaUrl || activeStory.mediaData"
+        controls
+        autoplay
+        class="w-100 rounded"
+        style="max-height: 420px"
+      ></video>
+      <p class="small mt-2 mb-1" *ngIf="activeStory.caption">{{ activeStory.caption }}</p>
+      <div class="small text-muted">
+        <i class="bi bi-eye me-1"></i>{{ activeStory.viewCount }} views
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      <a
+        class="btn btn-sm btn-warning text-dark"
+        [routerLink]="['../escorts/escorts-details', activeStory.userId]"
+        (click)="closeStory()"
+      >
+        View Full Profile
+      </a>
+      <button type="button" class="btn btn-sm btn-outline-light" (click)="closeStory()">Close</button>
+    </div>
+  </div>
+</div>
+
 <oln-loader *ngIf="loader"></oln-loader>
+
 <div class="row" *ngIf="!loader">
   <div class="col-md-8 col-sm-12">
-    <!-- <div class="section-title mb-3" data-aos="fade-up">
-      <oln-basic-search (searchTermEmitter)="search($event)"></oln-basic-search>
-    </div> -->
-    <oln-card-list
-      [items]="escortList"
-      [pages]="pages"
-      [currentPage]="currentPage"
-      [loader]="loader"
-    ></oln-card-list>
+    <!-- Filtered Directory Results Grid -->
+    <ng-container *ngIf="isFilteredView; else defaultGroupedList">
+      <div class="d-flex justify-content-between align-items-center mb-3 text-white">
+        <h2 class="h5 mb-0">
+          Matching Profiles ({{ totalResults }})
+        </h2>
+        <button
+          type="button"
+          class="btn btn-outline-light btn-sm"
+          (click)="resetSearch()"
+        >
+          Back to All Cities
+        </button>
+      </div>
+
+      <div class="row g-3" *ngIf="searchResults.length > 0; else noFilteredMatches">
+        <div class="col-md-4 col-sm-6" *ngFor="let item of searchResults">
+          <div
+            class="card bg-dark text-white h-100 border-secondary"
+            style="cursor: pointer"
+            [routerLink]="['../escorts/escorts-details', item.id]"
+          >
+            <div class="position-relative">
+              <img
+                [src]="'data:image/png;base64,' + (item.picture || image.picture)"
+                class="card-img-top"
+                style="height: 220px; object-fit: cover"
+                [alt]="item.nickName"
+                loading="lazy"
+              />
+              <span
+                *ngIf="item.isAvailable"
+                class="badge bg-success position-absolute top-0 start-0 m-2"
+              >
+                <i class="bi bi-circle-fill me-1 small"></i>Available Now
+              </span>
+              <span
+                *ngIf="item.isVerified"
+                class="badge bg-info text-dark position-absolute top-0 end-0 m-2"
+              >
+                <i class="bi bi-patch-check-fill"></i> Verified
+              </span>
+            </div>
+            <div class="card-body p-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>{{ item.nickName }}</strong>
+                <span class="small text-muted" *ngIf="item.age">{{ item.age }} yrs</span>
+              </div>
+              <div class="small text-light opacity-75">
+                <i class="bi bi-geo-alt"></i>
+                {{ item.city }}<span *ngIf="item.town">, {{ item.town }}</span>
+                <span *ngIf="item.distanceKm !== null && item.distanceKm !== undefined">
+                  &bull; {{ item.distanceKm }} km
+                </span>
+              </div>
+              <div
+                class="badge bg-warning text-dark mt-1 text-wrap text-start"
+                *ngIf="item.activeTour"
+              >
+                <i class="bi bi-airplane me-1"></i>
+                Touring {{ item.activeTour.city }} ({{ item.activeTour.startDate | date: 'd MMM' }} –
+                {{ item.activeTour.endDate | date: 'd MMM' }})
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <oln-pagination
+        *ngIf="searchResults.length > 0"
+        [pages]="searchTotalPages"
+        [currentPage]="searchCurrentPage"
+        [totalCount]="totalResults"
+        [pageSize]="searchPageSize"
+        (selectPageControl)="onSearchPageChange($event)"
+      ></oln-pagination>
+
+      <ng-template #noFilteredMatches>
+        <div class="alert alert-secondary">
+          No profiles matched your current filters. Try widening your location or
+          resetting filters.
+        </div>
+      </ng-template>
+    </ng-container>
+
+    <!-- Default City-Grouped Directory View -->
+    <ng-template #defaultGroupedList>
+      <oln-card-list
+        [items]="escortList"
+        [pages]="pages"
+        [currentPage]="currentPage"
+        [totalCount]="totalGroupedCount"
+        [loader]="loader"
+        (pageChange)="onGroupedPageChange($event)"
+      ></oln-card-list>
+    </ng-template>
   </div>
+
   <div class="col-md-4 col-sm-12">
     <div class="pricing-container">
       <div class="pricing-card popular">
@@ -18,32 +264,53 @@
         <div class="highlight">SPECIAL</div>
         <div class="price mb-3">Get 2 month free on us!</div>
         <p>
-          We're offering you an exclusive one-month free subscription to enjoy
-          our full range of adult entertainment. Dive into a world of
-          high-quality videos, live streams, and more – all at no charge for the
-          next 60 days.
+          We're offering you an exclusive free trial subscription to enjoy
+          full directory visibility across South Africa – all at no charge for the
+          first 60 days.
         </p>
         <p><b>How it works:</b></p>
         <ul class="features">
           <li>Sign up or log in to your account.</li>
           <li>
-            Activate your free trial and start exploring our premium content.
+            Verify your photos to earn the Verified badge and rank higher.
           </li>
           <li>
-            After the first 60 days, you'll automatically be subscribed to our
-            regular plan, but you can cancel at any time before the trial ends.
+            Toggle Available Now or post Touring schedules to reach clients fast.
           </li>
         </ul>
         <button class="cta-button w-100" routerLink="../register">
           Register now
         </button>
         <p class="comparison">
-          Indulge in a premium experience with no obligation. It's time to treat
-          yourself with the best in adult entertainment!
+          Indulge in a premium experience with no obligation.
         </p>
         <p class="comparison">
           <b>Note:</b> You will only be charged for capturing pictures.
         </p>
+      </div>
+    </div>
+
+    <!-- Geo-Targeted SA City Sidebar Banners -->
+    <div class="mt-3" *ngIf="sidebarBanners.length > 0">
+      <div *ngFor="let banner of sidebarBanners" class="card bg-dark text-white border-secondary mb-3 overflow-hidden">
+        <a
+          [href]="banner.targetUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="onBannerClick(banner)"
+        >
+          <img
+            [src]="banner.imageUrl"
+            [alt]="banner.title"
+            class="img-fluid w-100"
+            style="max-height: 200px; object-fit: cover"
+            loading="lazy"
+          />
+          <div class="p-2 small d-flex justify-content-between align-items-center text-white">
+            <span>{{ banner.title }}</span>
+            <span class="badge bg-secondary">Sponsored</span>
+          </div>
+        </a>
       </div>
     </div>
   </div>

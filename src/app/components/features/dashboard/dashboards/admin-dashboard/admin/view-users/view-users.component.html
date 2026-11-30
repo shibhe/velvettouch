@@ -1,218 +1,206 @@
 <div class="row mt-4">
   <div class="col-md-12 col-sm-12 mb-4">
-    <div class="card">
-      <div class="card-header">
-        <h3 class="h5">Users</h3>
-        <p class="text-sm mb-0">
-          <span class="font-weight-bold ms-1">30</span> users registered with
-          you.
-        </p>
+    <div
+      *ngIf="feedbackMessage"
+      class="alert alert-dismissible fade show"
+      [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+      role="alert"
+    >
+      {{ feedbackMessage }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="feedbackMessage = ''"></button>
+    </div>
+
+    <!-- Role Broadcast Drawer (ADMIN / SUPER_USER) -->
+    <div class="card mb-3 border-primary" *ngIf="showBroadcastPanel">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <strong><i class="bi bi-megaphone me-1"></i>Send Role-Targeted Announcement</strong>
+        <button type="button" class="btn-close" (click)="showBroadcastPanel = false"></button>
       </div>
-      <table class="table table-striped">
-        <thead>
-          <tr>
-            <th>User Info</th>
-            <th>Town</th>
-            <th>County</th>
-            <th>Age</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-3.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Avebury</td>
-            <td>Wiltshire</td>
-            <td>57</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-4.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Malvern</td>
-            <td>Worchestershire</td>
-            <td>48</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-1.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Macelsfield</td>
-            <td>Cheshire</td>
-            <td>52</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <img
-                src="http://css3transition.com/demo/toggle-side-menu/stylesheet/images/person-2.svg"
-              />
-              Lovey sexy
-            </td>
-            <td>Threlkeld</td>
-            <td>Cumbria</td>
-            <td>34</td>
-            <td>
-              <div class="btn-group mr-2" role="group" aria-label="First group">
-                <button type="button" class="btn btn-secondary mr-1">
-                  <i class="bi bi-trash"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users/update', 'id']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-pencil-square"></i>
-                </button>
-                <button
-                  type="button"
-                  [routerLink]="['../users', '1']"
-                  class="btn btn-secondary mr-1"
-                >
-                  <i class="bi bi-eye"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <label class="form-label small">Audience Role</label>
+            <select class="form-select form-select-sm" [(ngModel)]="broadcastTargetRole">
+              <option value="ALL">All Users</option>
+              <option *ngFor="let rt of allRoleTypes" [value]="rt">{{ rt }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Title</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="broadcastTitle" placeholder="e.g. Weekend Boost Promo!" />
+          </div>
+          <div class="col-md-5">
+            <label class="form-label small">Message</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="broadcastMessage" placeholder="Announcement text delivered to in-app notification bell..." />
+          </div>
+        </div>
+        <div class="mt-2 text-end">
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            [disabled]="broadcastSending || !broadcastTitle.trim() || !broadcastMessage.trim()"
+            (click)="sendBroadcast()"
+          >
+            {{ broadcastSending ? 'Broadcasting...' : 'Send Broadcast' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h3 class="h5 mb-1">Users</h3>
+          <p class="text-sm mb-0">
+            <span class="font-weight-bold ms-1">{{ filteredUsers.length }}</span>
+            users displayed.
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <input
+            type="search"
+            class="form-control form-control-sm"
+            style="width: 190px"
+            placeholder="Search nickname, phone, city..."
+            [(ngModel)]="searchKeyword"
+            (keyup.enter)="loadUsers()"
+          />
+          <select
+            class="form-select form-select-sm"
+            style="width: 150px"
+            [(ngModel)]="selectedRoleFilter"
+          >
+            <option value="">All Roles</option>
+            <option *ngFor="let rt of allRoleTypes" [value]="rt">{{ rt }}</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" (click)="loadUsers()">Search</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="exportCsv()">
+            <i class="bi bi-download me-1"></i>CSV
+          </button>
+          <button
+            *olnPermission="[RoleType.ADMIN, RoleType.SUPER_USER]"
+            type="button"
+            class="btn btn-outline-dark btn-sm"
+            (click)="showBroadcastPanel = !showBroadcastPanel"
+          >
+            <i class="bi bi-megaphone me-1"></i>Broadcast
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Actions Toolbar -->
+      <div
+        class="card-body py-2 bg-light border-bottom d-flex flex-wrap align-items-center gap-2"
+        *ngIf="selectedUserIds.size > 0"
+      >
+        <strong class="small">{{ selectedUserIds.size }} selected:</strong>
+        <button type="button" class="btn btn-success btn-sm" [disabled]="bulkBusy" (click)="executeBulk('ACTIVATE')">
+          Bulk Activate
+        </button>
+        <button type="button" class="btn btn-warning btn-sm" [disabled]="bulkBusy" (click)="executeBulk('DEACTIVATE')">
+          Bulk Deactivate
+        </button>
+        <div class="input-group input-group-sm" style="width: 240px" *ngIf="canAssignRoles">
+          <select class="form-select" [(ngModel)]="bulkTargetRoleId">
+            <option [ngValue]="null">Bulk Assign Role...</option>
+            <option *ngFor="let r of roles" [ngValue]="r.roleId" [disabled]="!canAssign(r.roleName)">
+              {{ r.roleName }}
+            </option>
+          </select>
+          <button type="button" class="btn btn-primary" [disabled]="bulkBusy || !bulkTargetRoleId" (click)="executeBulk('ASSIGN_ROLE')">
+            Apply
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="width: 36px">
+                <input type="checkbox" class="form-check-input" [checked]="allFilteredSelected" (change)="toggleSelectAll()" />
+              </th>
+              <th>User Info</th>
+              <th>Phone</th>
+              <th>Town</th>
+              <th>City</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="7" class="text-center py-4">Loading users...</td>
+            </tr>
+            <tr *ngIf="!loading && filteredUsers.length === 0">
+              <td colspan="7" class="text-center py-4 text-muted">No users found.</td>
+            </tr>
+            <tr *ngFor="let user of filteredUsers">
+              <td>
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [checked]="selectedUserIds.has(user.id)"
+                  (change)="toggleSelectUser(user.id)"
+                />
+              </td>
+              <td>{{ user.nickname || '—' }}</td>
+              <td>{{ user.phoneNumber || '—' }}</td>
+              <td>{{ user.town || '—' }}</td>
+              <td>{{ user.city || '—' }}</td>
+              <td>
+                <ng-container *ngIf="canAssignRoles && roles.length > 0 && canAssign(user.roleName); else roleBadge">
+                  <select
+                    class="form-select form-select-sm"
+                    style="max-width: 175px"
+                    [ngModel]="user.roleId"
+                    (ngModelChange)="onRoleChange(user, $event)"
+                  >
+                    <option *ngFor="let r of roles" [value]="r.roleId" [disabled]="!canAssign(r.roleName)">
+                      {{ r.roleName }}
+                    </option>
+                  </select>
+                </ng-container>
+                <ng-template #roleBadge>
+                  <span class="badge" [ngClass]="getBadgeClass(user.roleName)">
+                    {{ getLabel(user.roleName) }}
+                  </span>
+                </ng-template>
+              </td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="User actions">
+                  <button
+                    *olnPermission="[RolePermission.DELETE_USERS]"
+                    type="button"
+                    class="btn btn-secondary"
+                    title="Delete user"
+                    (click)="deleteUser(user)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                  <button
+                    *olnPermission="[RolePermission.MANAGE_USERS]"
+                    type="button"
+                    [routerLink]="['../users/update', user.id]"
+                    class="btn btn-secondary"
+                    title="Update user"
+                  >
+                    <i class="bi bi-pencil-square"></i>
+                  </button>
+                  <button
+                    type="button"
+                    [routerLink]="['../users', user.id]"
+                    class="btn btn-secondary"
+                    title="View details"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>

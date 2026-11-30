@@ -18,7 +18,12 @@ import {
   ToastService,
 } from 'src/app/shared/services';
 import { action } from '../../../shared/configs/store/app-state.store';
-import { Router } from '@angular/router';
+import {
+  getDefaultRouteForRole,
+  normalizeRoleType,
+} from '../../../shared/model';
+import { isSafeInternalUrl } from '../../../shared/guard';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -40,6 +45,7 @@ export class LoginComponent implements OnDestroy, OnInit {
     private fb: FormBuilder,
     private service: CommonService,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
     private authService: AuthService,
     private toastService: ToastService,
     private _store: Store
@@ -82,20 +88,28 @@ export class LoginComponent implements OnDestroy, OnInit {
             });
             this.message = 'Successful logged in';
             const user = this.decodeToken(response?.response?.token);
+            const normalizedRole =
+              normalizeRoleType(user.role) || String(user.role || '').toUpperCase();
             const userDetail = {
               token: response?.response?.token,
               nickName: user.nickname,
               phoneNumber: user.phoneNumber,
               userType: user.type,
-              role: String(user.role).toLowerCase(),
+              role: normalizedRole,
               id: user.userId,
               isActive: String(user.isActive).toLowerCase(),
             };
             localStorage.setItem('appState', JSON.stringify(userDetail));
             this.authService.isLoggedIn = userDetail;
             this._store.dispatch(action(userDetail));
-            const route = user.role == 'admin' ? 'user/admin' : 'user/escort';
-            this.router.navigate([`${route}`]);
+            const returnUrl =
+              this.activatedRoute.snapshot.queryParamMap.get('returnUrl');
+            if (isSafeInternalUrl(returnUrl)) {
+              this.router.navigateByUrl(returnUrl!);
+            } else {
+              const route = getDefaultRouteForRole(normalizedRole);
+              this.router.navigate([`/${route}`]);
+            }
           }
         },
         (error) => {

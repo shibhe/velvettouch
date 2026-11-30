@@ -1,0 +1,184 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0"><i class="bi bi-heart-fill text-danger me-2"></i>My Favorites, Saved Searches &amp; Reviews</h4>
+      <small class="text-muted">Manage your followed profiles, custom SA alerts, and submitted review history</small>
+    </div>
+    <a routerLink="/oln/home" class="btn btn-sm btn-outline-dark">
+      <i class="bi bi-search me-1"></i>Browse Directory
+    </a>
+  </div>
+
+  <div
+    *ngIf="feedbackMessage"
+    class="alert py-2 small"
+    [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+  >
+    {{ feedbackMessage }}
+  </div>
+
+  <!-- Favorite Profiles -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <strong>Saved Favorite Profiles ({{ favorites.length }})</strong>
+    </div>
+    <div class="card-body">
+      <div *ngIf="loading" class="text-center py-3 small text-muted">Loading favorites...</div>
+      <div *ngIf="!loading && !favorites.length" class="text-center py-3 small text-muted">
+        You haven't saved any profiles yet. Click "Save &amp; Alert Me" on any profile to track when they go Available Now or tour your city.
+      </div>
+      <div class="row g-3" *ngIf="favorites.length">
+        <div class="col-md-6 col-lg-4" *ngFor="let f of favorites">
+          <div class="border rounded p-3 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong>{{ f.nickName }}</strong>
+                <span class="badge" [ngClass]="f.isAvailable ? 'bg-success' : 'bg-secondary'">
+                  {{ f.isAvailable ? 'Available Now' : 'Offline' }}
+                </span>
+              </div>
+              <div class="small text-muted mb-2">
+                <i class="bi bi-geo-alt me-1"></i>{{ f.city }}<span *ngIf="f.town">, {{ f.town }}</span>
+                <span *ngIf="f.isVerified" class="badge bg-info text-dark ms-1">Verified</span>
+              </div>
+              <div class="small text-muted mb-2">
+                Alerts:
+                <span *ngIf="f.alertOnAvailable" class="badge bg-light text-dark border me-1">Available Now</span>
+                <span *ngIf="f.alertOnTouring" class="badge bg-light text-dark border">Touring</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <a
+                class="btn btn-sm btn-primary flex-grow-1"
+                [routerLink]="['/oln/escorts/escorts-details', f.targetUserId]"
+              >
+                View Profile
+              </a>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="removeFavorite(f)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Searches -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold">Save a Custom SA Search Alert</div>
+        <div class="card-body">
+          <form [formGroup]="searchForm" (ngSubmit)="saveSearch()">
+            <div class="mb-2">
+              <label class="form-label small">Preset Name</label>
+              <input type="text" class="form-control form-control-sm" formControlName="label" placeholder="e.g. Verified Sandton Live" />
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label small">Province</label>
+                <input type="text" class="form-control form-control-sm" formControlName="province" placeholder="Gauteng" />
+              </div>
+              <div class="col-6">
+                <label class="form-label small">City</label>
+                <input type="text" class="form-control form-control-sm" formControlName="city" placeholder="Johannesburg" />
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small">Keyword (optional)</label>
+              <input type="text" class="form-control form-control-sm" formControlName="keyword" placeholder="e.g. Sandton, Massage" />
+            </div>
+            <div class="d-flex gap-3 mb-3 small">
+              <label class="form-check-label">
+                <input type="checkbox" class="form-check-input me-1" formControlName="availableNowOnly" />Available Now
+              </label>
+              <label class="form-check-label">
+                <input type="checkbox" class="form-check-input me-1" formControlName="verifiedOnly" />Verified Only
+              </label>
+            </div>
+            <button type="submit" class="btn btn-dark btn-sm w-100" [disabled]="searchForm.invalid">
+              Save Search Preset
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold">Saved Search Presets ({{ savedSearches.length }})</div>
+        <div class="list-group list-group-flush">
+          <div *ngIf="!savedSearches.length" class="p-3 small text-muted text-center">
+            No saved search presets yet.
+          </div>
+          <div
+            *ngFor="let s of savedSearches"
+            class="list-group-item d-flex justify-content-between align-items-center"
+          >
+            <div>
+              <div class="fw-semibold">{{ s.label }}</div>
+              <div class="small text-muted">
+                {{ s.city || s.province || 'All SA' }}
+                <span *ngIf="s.keyword"> &bull; "{{ s.keyword }}"</span>
+                <span *ngIf="s.availableNowOnly" class="badge bg-success ms-1">Live</span>
+                <span *ngIf="s.verifiedOnly" class="badge bg-info text-dark ms-1">Verified</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <a routerLink="/oln/home" class="btn btn-sm btn-outline-primary">Run</a>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteSavedSearch(s.savedSearchId)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Submitted Reviews -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header fw-semibold">My Submitted Reviews ({{ myReviews.length }})</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Advertiser Reply</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="!myReviews.length">
+            <td colspan="6" class="text-center py-3 text-muted small">No reviews submitted yet.</td>
+          </tr>
+          <tr *ngFor="let r of myReviews">
+            <td>
+              <a [routerLink]="['/oln/escorts/escorts-details', r.targetUserId]">{{ r.targetNickName }}</a>
+            </td>
+            <td class="text-warning">{{ r.rating }} / 5 &#9733;</td>
+            <td class="small">{{ r.comment }}</td>
+            <td class="small text-muted">{{ r.advertiserReply || '—' }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="r.status === 'APPROVED' ? 'bg-success' : r.status === 'PENDING' ? 'bg-warning text-dark' : 'bg-danger'"
+              >
+                {{ r.status }}
+              </span>
+            </td>
+            <td class="small">{{ r.createdAt | date:'mediumDate' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

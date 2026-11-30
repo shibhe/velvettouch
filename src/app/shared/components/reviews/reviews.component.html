@@ -1,1 +1,258 @@
-<p>reviews works!</p>
+<section class="reviews-shell rounded p-3 mb-4 text-white">
+  <!-- Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h5 mb-1 d-flex align-items-center gap-2">
+        <i class="bi bi-chat-square-quote-fill text-warning"></i>
+        <span>
+          {{ isProfileMode ? ('Verified Client Reviews' + (targetNickName ? ' for ' + targetNickName : '')) : 'Community Client Reviews' }}
+        </span>
+        <span class="badge bg-warning text-dark small">{{ totalCount }}</span>
+      </h2>
+      <div class="small text-secondary">
+        All reviews are moderated under VelvetTouch anti-extortion &amp; privacy rules (1 review per companion every 30 days).
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODE: Rating Summary Breakdown + Write a Review Form -->
+  <div class="row g-3 mb-4" *ngIf="isProfileMode">
+    <div class="col-md-5">
+      <div class="p-3 rounded bg-black border border-secondary h-100">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="text-center">
+            <div class="display-6 fw-bold text-warning mb-0">
+              {{ (summary?.averageRating || 0) | number:'1.1-1' }}
+            </div>
+            <div class="small text-warning">
+              <i
+                *ngFor="let s of stars"
+                class="bi"
+                [ngClass]="(summary?.averageRating || 0) >= s ? 'bi-star-fill' : 'bi-star text-secondary'"
+              ></i>
+            </div>
+            <div class="small text-secondary">{{ summary?.totalReviews || 0 }} approved</div>
+          </div>
+
+          <div class="flex-grow-1">
+            <div
+              class="d-flex align-items-center gap-2 small mb-1"
+              *ngFor="let s of breakdownStars"
+            >
+              <span style="width: 28px">{{ s }}&#9733;</span>
+              <div class="progress flex-grow-1 bg-dark" style="height: 7px">
+                <div
+                  class="progress-bar bg-warning"
+                  [style.width.%]="getStarPercent(s)"
+                ></div>
+              </div>
+              <span class="text-secondary text-end" style="width: 28px">
+                {{ summary?.starCounts?.[s] || 0 }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="p-3 rounded bg-black border border-secondary h-100">
+        <h6 class="text-warning mb-2">Write a Verified Review</h6>
+        <div
+          *ngIf="feedbackMessage"
+          class="alert py-2 small mb-2"
+          [ngClass]="feedbackSuccess ? 'alert-success text-dark' : 'alert-danger text-dark'"
+        >
+          {{ feedbackMessage }}
+        </div>
+        <div class="mb-2 d-flex align-items-center gap-2">
+          <span class="small text-secondary">Your Rating:</span>
+          <div class="star-picker">
+            <button
+              *ngFor="let s of stars"
+              type="button"
+              class="btn btn-link p-0 me-1 text-decoration-none"
+              (mouseenter)="hoverRating = s"
+              (mouseleave)="hoverRating = 0"
+              (click)="setRating(s)"
+              [attr.aria-label]="'Rate ' + s + ' stars'"
+            >
+              <i
+                class="bi fs-5"
+                [ngClass]="(hoverRating || selectedRating) >= s ? 'bi-star-fill text-warning' : 'bi-star text-secondary'"
+              ></i>
+            </button>
+          </div>
+          <strong class="small text-warning">{{ selectedRating }} / 5</strong>
+        </div>
+        <textarea
+          rows="3"
+          class="form-control form-control-sm bg-dark text-white border-secondary mb-2"
+          [(ngModel)]="comment"
+          placeholder="Share respectful feedback about punctuality, accuracy of photos &amp; professionalism (min 10 characters)..."
+        ></textarea>
+        <button
+          type="button"
+          class="btn btn-warning text-dark fw-semibold btn-sm"
+          [disabled]="submitting || comment.trim().length < 10"
+          (click)="submitReview()"
+        >
+          {{ submitting ? 'Submitting...' : 'Submit Review for Moderation' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY DIRECTORY MODE: Search & Rating Filter Bar -->
+  <div class="row g-2 align-items-center mb-3" *ngIf="!isProfileMode">
+    <div class="col-md-6">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text bg-dark border-secondary text-warning">
+          <i class="bi bi-search"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control bg-dark text-white border-secondary"
+          placeholder="Search reviews by companion name or keyword..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="applyFilters()"
+        />
+        <button
+          type="button"
+          class="btn btn-warning text-dark fw-semibold"
+          (click)="applyFilters()"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6 d-flex flex-wrap justify-content-md-end gap-1">
+      <button
+        type="button"
+        class="btn btn-sm py-1"
+        [ngClass]="minRating === null ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary text-light'"
+        (click)="setMinRating(null)"
+      >
+        All Stars
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm py-1"
+        [ngClass]="minRating === 5 ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary text-light'"
+        (click)="setMinRating(5)"
+      >
+        5&#9733; Only
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm py-1"
+        [ngClass]="minRating === 4 ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary text-light'"
+        (click)="setMinRating(4)"
+      >
+        4&#9733; &amp; Up
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm py-1"
+        [ngClass]="minRating === 3 ? 'btn-warning text-dark fw-semibold' : 'btn-outline-secondary text-light'"
+        (click)="setMinRating(3)"
+      >
+        3&#9733; &amp; Up
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="loading" class="text-center py-4 text-secondary small">
+    Loading approved reviews...
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && reviews.length === 0" class="text-center py-4 text-secondary">
+    <i class="bi bi-chat-heart fs-2 text-warning d-block mb-2"></i>
+    <div class="mb-2">No approved reviews found yet.</div>
+    <button
+      *ngIf="!isProfileMode && (searchTerm || minRating !== null)"
+      type="button"
+      class="btn btn-outline-warning btn-sm"
+      (click)="resetFilters()"
+    >
+      Reset Review Filters
+    </button>
+  </div>
+
+  <!-- Reviews List -->
+  <div class="row g-3" *ngIf="!loading && reviews.length > 0">
+    <div
+      [ngClass]="isProfileMode ? 'col-12' : 'col-md-6'"
+      *ngFor="let r of reviews"
+    >
+      <div class="review-card p-3 rounded h-100 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <a
+                  *ngIf="!isProfileMode"
+                  [routerLink]="['/oln/escorts/escorts-details', r.targetUserId]"
+                  class="fw-bold text-warning text-decoration-none"
+                >
+                  {{ r.targetNickName }}
+                </a>
+                <span class="small text-light">
+                  by <strong>{{ r.reviewerNickName || 'Verified Member' }}</strong>
+                </span>
+                <span *ngIf="r.isVipReviewer" class="badge bg-success" style="font-size: 0.65rem">
+                  VIP Reviewer
+                </span>
+              </div>
+              <div class="small text-secondary">{{ r.createdAt | date:'mediumDate' }}</div>
+            </div>
+
+            <div class="text-warning text-nowrap">
+              <i
+                *ngFor="let s of stars"
+                class="bi small"
+                [ngClass]="r.rating >= s ? 'bi-star-fill' : 'bi-star text-secondary'"
+              ></i>
+              <span class="ms-1 fw-semibold small">{{ r.rating }}.0</span>
+            </div>
+          </div>
+
+          <p class="mb-2 small text-light">{{ r.comment }}</p>
+
+          <!-- Escort Right-of-Reply Callout -->
+          <div
+            *ngIf="r.advertiserReply"
+            class="reply-box p-2 rounded small mt-2"
+          >
+            <div class="fw-semibold text-info mb-1">
+              <i class="bi bi-reply-fill me-1"></i>Response from {{ r.targetNickName || 'Companion' }}
+            </div>
+            <div class="text-light">{{ r.advertiserReply }}</div>
+          </div>
+        </div>
+
+        <div class="mt-2 pt-2 border-top border-secondary d-flex justify-content-end" *ngIf="!isProfileMode">
+          <a
+            [routerLink]="['/oln/escorts/escorts-details', r.targetUserId]"
+            class="btn btn-outline-warning btn-sm py-0"
+            style="font-size: 0.75rem"
+          >
+            View {{ r.targetNickName }}'s Profile &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination (Community Directory Mode) -->
+  <oln-pagination
+    *ngIf="!isProfileMode && !loading && totalPages > 1"
+    [pages]="totalPages"
+    [currentPage]="currentPage"
+    [totalCount]="totalCount"
+    [pageSize]="pageSize"
+    (selectPageControl)="onPageChange($event)"
+  ></oln-pagination>
+</section>

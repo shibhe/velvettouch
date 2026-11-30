@@ -27,7 +27,7 @@
               User profile
             </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" *olnPermission="[RolePermission.VIEW_USERS]">
             <a
               class="nav-link"
               routerLink="./admin/users"
@@ -35,6 +35,66 @@
             >
               <i class="bi bi-people"></i>
               Users
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RolePermission.VIEW_ROLES]">
+            <a
+              class="nav-link"
+              routerLink="./admin/roles"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-shield-lock"></i>
+              Roles
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RolePermission.ACCESS_SUPPORT_TOOLS]">
+            <a
+              class="nav-link"
+              routerLink="./admin/trust-safety"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-shield-check"></i>
+              Trust &amp; Safety
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RolePermission.ACCESS_SUPPORT_TOOLS]">
+            <a
+              class="nav-link"
+              routerLink="./admin/support-desk"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-headset"></i>
+              Support Workbench
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RoleType.SUPER_USER, RoleType.ADMIN]">
+            <a
+              class="nav-link"
+              routerLink="./admin/billing"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-credit-card"></i>
+              Billing &amp; Revenue
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RoleType.SUPER_USER, RoleType.ADMIN]">
+            <a
+              class="nav-link"
+              routerLink="./admin/marketing"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-megaphone"></i>
+              Marketing &amp; Promos
+            </a>
+          </li>
+          <li class="nav-item" *olnPermission="[RoleType.SUPER_USER]">
+            <a
+              class="nav-link"
+              routerLink="./admin/system-settings"
+              routerLinkActive="active"
+            >
+              <i class="bi bi-gear-wide-connected"></i>
+              System Settings
             </a>
           </li>
         </ul>
@@ -80,7 +140,53 @@
           <!-- ./form -->
         </div>
         <!-- ./col -->
-        <div class="col-md-8">
+        <div class="col-md-8 d-flex justify-content-end align-items-center gap-3">
+          <!-- Notifications Bell -->
+          <div class="dropdown">
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-light position-relative"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              (click)="loadNotifications()"
+            >
+              <i class="bi bi-bell"></i>
+              <span
+                *ngIf="unreadNotificationCount > 0"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              >
+                {{ unreadNotificationCount }}
+              </span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end p-2 shadow" style="width: 310px; max-height: 360px; overflow-y: auto">
+              <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-2">
+                <strong class="small">Notifications</strong>
+                <button
+                  *ngIf="unreadNotificationCount > 0"
+                  type="button"
+                  class="btn btn-link btn-sm p-0 text-decoration-none"
+                  (click)="markAllRead()"
+                >
+                  Mark all read
+                </button>
+              </div>
+              <div *ngIf="!notifications.length" class="small text-muted text-center py-2">
+                No notifications yet.
+              </div>
+              <div
+                *ngFor="let n of notifications"
+                class="p-2 rounded mb-1 small"
+                [ngClass]="n.isRead ? 'bg-light text-muted' : 'bg-warning bg-opacity-25'"
+                style="cursor: pointer"
+                (click)="markRead(n)"
+              >
+                <div class="fw-semibold">{{ n.title }}</div>
+                <div>{{ n.message }}</div>
+                <div class="opacity-75" style="font-size: 0.72rem">{{ n.createdAt | date:'short' }}</div>
+              </div>
+            </div>
+          </div>
+
           <div class="dropdown text-end dropdown-usrn">
             <a
               href="#"
@@ -90,6 +196,9 @@
               aria-expanded="false"
             >
               {{ user?.nickName }}
+              <span class="badge ms-1" [ngClass]="roleBadgeClass">
+                {{ roleLabel }}
+              </span>
             </a>
             <ul class="dropdown-menu text-small">
               <li>

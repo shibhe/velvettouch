@@ -1,1 +1,92 @@
-<p>update-user works!</p>
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h4 class="mb-0">Update User #{{ userId }}</h4>
+      <small class="text-muted">Edit profile fields, location, availability, and role</small>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-sm btn-outline-secondary" routerLink="/user/admin/users">
+        <i class="bi bi-arrow-left me-1"></i>Back to Users
+      </a>
+      <a class="btn btn-sm btn-outline-dark" [routerLink]="['/user/admin/users', userId]">
+        View Profile
+      </a>
+    </div>
+  </div>
+
+  <div
+    *ngIf="feedbackMessage"
+    class="alert"
+    [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'"
+  >
+    {{ feedbackMessage }}
+  </div>
+
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div class="card shadow-sm border-0" *ngIf="!loading">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Nickname</label>
+            <input type="text" class="form-control" formControlName="nickName" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Age</label>
+            <input type="number" class="form-control" formControlName="age" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Contact Phone</label>
+            <input type="text" class="form-control" formControlName="contactNo" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Role</label>
+            <select class="form-select" formControlName="roleId">
+              <option [ngValue]="null">-- Keep current --</option>
+              <option *ngFor="let r of roles" [ngValue]="r.roleId">{{ r.roleName }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Province</label>
+            <input type="text" class="form-control" formControlName="province" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" formControlName="city" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Suburb / Street</label>
+            <input type="text" class="form-control" formControlName="streetName" />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">About Me</label>
+            <textarea rows="3" class="form-control" formControlName="aboutMe"></textarea>
+          </div>
+
+          <div class="col-md-6 d-flex gap-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="canTravelChk" formControlName="canTravel" />
+              <label class="form-check-label" for="canTravelChk">Can Travel / Outcall</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="isAvailChk" formControlName="isAvailable" />
+              <label class="form-check-label" for="isAvailChk">Available Now</label>
+            </div>
+          </div>
+
+          <div class="col-md-6 text-end">
+            <button type="submit" class="btn btn-primary px-4" [disabled]="saving || form.invalid">
+              <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

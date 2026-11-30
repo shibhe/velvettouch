@@ -35,14 +35,27 @@
           employees, or any other associated parties. VelvetTouch.co.za operates
           solely as a referral platform.
         </p>
-        <!-- <a href="#" class="btn btn-cta">Call To Action</a> -->
-        <button
-          class="btn btn-cta"
-          routerLinkActive="active"
-          routerLink="/oln/home"
-        >
-          Enter
-        </button>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <button
+            type="button"
+            class="btn btn-cta"
+            (click)="enterSite()"
+          >
+            I am 18+ — Enter
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-light"
+            (click)="leaveSite()"
+          >
+            Leave Site
+          </button>
+        </div>
+        <p class="small mt-4 opacity-75">
+          Zero tolerance for underage content or human trafficking. SA National Human
+          Trafficking Hotline: <strong>0800 222 777</strong> | GBV Command Centre:
+          <strong>0800 428 428</strong>.
+        </p>
       </div>
 
       <!-- Abstract Background Elements -->

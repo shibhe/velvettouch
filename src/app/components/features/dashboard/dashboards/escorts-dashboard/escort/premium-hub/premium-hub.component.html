@@ -1,0 +1,781 @@
+<div class="container-fluid py-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h4 class="mb-0"><i class="bi bi-stars text-warning me-2"></i>Advertiser Premium Hub</h4>
+      <small class="text-muted">City Hero Pins, Auto-Bump, PPV Media, Voice Greeting, Bookings, SA EFT Payouts &amp; Pro Analytics</small>
+    </div>
+    <ul class="nav nav-pills small">
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'bookings'" (click)="activeTab = 'bookings'">Bookings ({{ bookings.length }}) <span class="badge bg-success ms-1">FREE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'earnings'" (click)="activeTab = 'earnings'">Earnings &amp; Payouts <span class="badge bg-success ms-1">FREE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'branding'" (click)="activeTab = 'branding'">Branding &amp; Voice <span *ngIf="!hasEntitlement('CUSTOM_THEME')" class="badge bg-warning text-dark ms-1">PRO</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'wishlist'" (click)="activeTab = 'wishlist'">Duo &amp; Wishlist <span *ngIf="!hasEntitlement('WISHLIST')" class="badge bg-warning text-dark ms-1">PRO</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'visibility'" (click)="activeTab = 'visibility'">Hero &amp; Auto-Bump <span *ngIf="!hasEntitlement('AUTO_BUMP')" class="badge bg-dark ms-1">ELITE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'ppv'" (click)="activeTab = 'ppv'">PPV Packs ({{ packs.length }}) <span *ngIf="!hasEntitlement('PPV_PACKS')" class="badge bg-dark ms-1">ELITE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'analytics'" (click)="activeTab = 'analytics'">Pro Analytics <span *ngIf="!hasEntitlement('PRO_ANALYTICS')" class="badge bg-dark ms-1">ELITE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'safety'" (click)="activeTab = 'safety'">Safety &amp; Privacy <span *ngIf="!hasEntitlement('SAFE_DATE_GUARDIAN')" class="badge bg-dark ms-1">ELITE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'invitations'" (click)="activeTab = 'invitations'">VIP Invites &amp; Demand</button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'video-clips'" (click)="activeTab = 'video-clips'">Video Calls &amp; Clips <span *ngIf="!hasEntitlement('VIDEO_CALLS')" class="badge bg-dark ms-1">ELITE</span></button></li>
+      <li class="nav-item"><button type="button" class="nav-link py-1" [class.active]="activeTab === 'live-escrow'" (click)="activeTab = 'live-escrow'">Live Cam, Escrow &amp; Concierge <span *ngIf="!hasEntitlement('LIVE_CAM_ROOMS')" class="badge bg-dark ms-1">ELITE</span></button></li>
+    </ul>
+  </div>
+
+  <div *ngIf="mySubscription" class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center py-2 mb-3 small">
+    <div>
+      <i class="bi bi-gem text-warning me-1"></i>
+      Active Subscription:
+      <strong class="ms-1">{{ mySubscription.planName }}</strong>
+      <span class="badge ms-2" [ngClass]="mySubscription.tierCode === 'FREE' ? 'bg-secondary' : 'bg-success'">
+        {{ mySubscription.entitlements.length }} Premium Feature(s) Unlocked
+      </span>
+      <span *ngIf="mySubscription.discountPercent > 0" class="text-success ms-2">
+        &bull; {{ mySubscription.discountPercent }}% PPV/Gift Discount
+      </span>
+    </div>
+    <a class="btn btn-sm btn-outline-primary" [routerLink]="['../billing']">
+      {{ mySubscription.tierCode === 'BLACK_CARD' ? 'Manage Subscription' : 'Upgrade Plan' }}
+    </a>
+  </div>
+
+  <div *ngIf="activeTabRequiredPlan as lock" class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center py-2 mb-3 small">
+    <div>
+      <i class="bi bi-lock-fill me-1"></i>
+      <strong>{{ lock.tier }} Escort Subscription Required:</strong>
+      {{ lock.featureName }} requires an active paid Escort subscription. Normal profile, schedule, screening, messaging &amp; booking features remain 100% Free.
+    </div>
+    <a class="btn btn-sm btn-dark mt-2 mt-md-0" [routerLink]="['../billing']">Upgrade Subscription</a>
+  </div>
+
+  <div *ngIf="feedbackMessage" class="alert py-2 small" [ngClass]="feedbackSuccess ? 'alert-success' : 'alert-danger'">
+    {{ feedbackMessage }}
+  </div>
+
+  <!-- TAB 1: CITY HERO PIN & SMART AUTO-BUMP -->
+  <div class="row g-3" *ngIf="activeTab === 'visibility'">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-gem text-warning me-1"></i>Book City Hero Pinned Slot (Max 6 per City)</div>
+        <div class="card-body">
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label class="form-label small">Province</label>
+              <select class="form-select form-select-sm" [(ngModel)]="heroProvince">
+                <option *ngFor="let p of provinces" [value]="p.province">{{ p.province }}</option>
+                <option value="Gauteng" *ngIf="!provinces.length">Gauteng</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">City</label>
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="heroCity" placeholder="Johannesburg" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Badge Tier</label>
+              <select class="form-select form-select-sm" [(ngModel)]="heroTier">
+                <option value="DIAMOND">Diamond Spotlight</option>
+                <option value="PLATINUM">Platinum Crown</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Duration</label>
+              <select class="form-select form-select-sm" [(ngModel)]="heroDurationDays">
+                <option [value]="7">7 Days (150 Credits)</option>
+                <option [value]="14">14 Days (270 Credits)</option>
+                <option [value]="30">30 Days (450 Credits)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-warning text-dark fw-semibold btn-sm w-100" [disabled]="busy" (click)="bookHeroSlot()">
+            Pin My Profile to {{ heroCity }} Hero Carousel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <strong class="small"><i class="bi bi-arrow-repeat me-1"></i>Smart Auto-Bump Scheduler (SAST)</strong>
+          <span class="badge" [ngClass]="autoBump.isEnabled ? 'bg-success' : 'bg-secondary'">
+            {{ autoBump.isEnabled ? 'ACTIVE' : 'PAUSED' }}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="row g-2 mb-3">
+            <div class="col-md-4">
+              <label class="form-label small">Every (Hours)</label>
+              <select class="form-select form-select-sm" [(ngModel)]="autoBump.intervalHours">
+                <option [value]="3">Every 3h</option>
+                <option [value]="4">Every 4h</option>
+                <option [value]="6">Every 6h</option>
+                <option [value]="12">Every 12h</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">SAST Start Hour</label>
+              <input type="number" min="0" max="23" class="form-control form-control-sm" [(ngModel)]="autoBump.startHourSast" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">SAST End Hour</label>
+              <input type="number" min="0" max="23" class="form-control form-control-sm" [(ngModel)]="autoBump.endHourSast" />
+            </div>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="autoBumpSwitch" [(ngModel)]="autoBump.isEnabled" />
+            <label class="form-check-label small" for="autoBumpSwitch">
+              Enable automatic Bump-to-Top (10 credits per bump; auto-pauses when credits run low)
+            </label>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="busy" (click)="saveAutoBump()">
+            Save Auto-Bump Schedule
+          </button>
+          <div class="small text-muted mt-2" *ngIf="autoBump.nextRunAt">
+            Next scheduled bump: {{ autoBump.nextRunAt | date:'short' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CARD THEME, VANITY SLUG & VOICE GREETING -->
+  <div class="row g-3" *ngIf="activeTab === 'branding'">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold">Card Theme, Vanity URL &amp; Client Screening</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Profile Card Visual Theme (50 Credits to upgrade)</label>
+            <select class="form-select form-select-sm" [(ngModel)]="branding.cardTheme">
+              <option value="STANDARD">Standard</option>
+              <option value="GOLD_GLOW">Gold Glow Border</option>
+              <option value="PLATINUM_CROWN">Platinum Crown Accent</option>
+              <option value="NEW_IN_TOWN">New In Town Ribbon</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Custom Vanity URL Slug</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text">velvettouch.co.za/oln/p/</span>
+              <input type="text" class="form-control" [(ngModel)]="branding.vanitySlug" placeholder="zuri-sandton" />
+            </div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="vipClientsOnly" [(ngModel)]="branding.verifiedClientsOnly" />
+            <label class="form-check-label small" for="vipClientsOnly">
+              <strong>Verified Client Shield:</strong> Only accept calendar booking requests from Verified VIP clients
+            </label>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm w-100" [disabled]="busy" (click)="saveBranding()">
+            Save Branding &amp; Screening Settings
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-mic-fill text-warning me-1"></i>15-Second Verified Voice Greeting</div>
+        <div class="card-body">
+          <p class="small text-muted">Upload a short MP3/M4A/WAV greeting or paste an audio URL so visitors can hear your real voice.</p>
+          <div class="mb-2">
+            <label class="form-label small">Upload Audio File</label>
+            <input type="file" accept="audio/*" class="form-control form-control-sm" (change)="onVoiceFileSelected($event)" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Or Audio URL</label>
+            <input type="url" class="form-control form-control-sm" [(ngModel)]="voiceUrl" placeholder="https://..." />
+          </div>
+          <audio
+            *ngIf="voiceData || voiceUrl || branding.voiceIntroData || branding.voiceIntroUrl"
+            controls
+            class="w-100 mb-3"
+            [src]="voiceData || voiceUrl || branding.voiceIntroData || branding.voiceIntroUrl"
+          ></audio>
+          <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="busy" (click)="saveVoiceIntro()">
+            Save Voice Greeting
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PPV LOCKED MEDIA PACKS -->
+  <div class="row g-3" *ngIf="activeTab === 'ppv'">
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Create PPV Locked Media Pack (Earn 80% per Unlock)</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Pack Title</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="packTitle" placeholder="e.g. Sandton Penthouse Set (5 Photos)" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Description</label>
+            <textarea rows="2" class="form-control form-control-sm" [(ngModel)]="packDesc"></textarea>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Unlock Price (Credits)</label>
+            <input type="number" min="10" max="1000" class="form-control form-control-sm" [(ngModel)]="packPrice" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Upload Photos</label>
+            <input type="file" multiple accept="image/*" class="form-control form-control-sm" (change)="onPackPhotoSelected($event)" />
+          </div>
+          <div class="input-group input-group-sm mb-2">
+            <input type="url" class="form-control" [(ngModel)]="packMediaUrlInput" placeholder="Or add media URL..." />
+            <button type="button" class="btn btn-outline-secondary" (click)="addPackMediaUrl()">Add URL</button>
+          </div>
+          <div class="small text-muted mb-3">{{ packMediaItems.length }} media item(s) staged</div>
+          <button type="button" class="btn btn-warning text-dark fw-semibold btn-sm w-100" [disabled]="busy || !packTitle.trim() || !packMediaItems.length" (click)="publishPpvPack()">
+            Publish PPV Media Pack
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Published PPV Packs ({{ packs.length }})</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!packs.length" class="p-3 text-center text-muted">No PPV packs published yet.</div>
+          <div class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let p of packs">
+            <div>
+              <strong>{{ p.title }}</strong>
+              <span class="badge bg-warning text-dark ms-2">{{ p.priceCredits }} cr</span>
+              <div class="text-muted">{{ p.itemCount }} item(s) &bull; {{ p.unlockCount }} unlock(s)</div>
+            </div>
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="archivePack(p.packId)">Archive</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: BOOKING REQUESTS CALENDAR -->
+  <div class="card shadow-sm border-0" *ngIf="activeTab === 'bookings'">
+    <div class="card-header fw-semibold">Incoming Booking Requests ({{ bookings.length }})</div>
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle mb-0 small">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Requested Slot (SAST)</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="!bookings.length">
+            <td colspan="5" class="text-center py-4 text-muted">No calendar booking requests yet.</td>
+          </tr>
+          <tr *ngFor="let b of bookings">
+            <td>
+              <strong>{{ b.clientNickName }}</strong>
+              <span *ngIf="b.clientIsVip" class="badge bg-success ms-1">VIP Verified</span>
+            </td>
+            <td>{{ b.requestedStart | date:'medium' }}</td>
+            <td>
+              {{ b.durationLabel }} &bull; {{ b.locationType }}
+              <span *ngIf="b.quotedZar"> &bull; R {{ b.quotedZar }}</span>
+              <div class="text-muted" *ngIf="b.notes">{{ b.notes }}</div>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="b.status === 'ACCEPTED' ? 'bg-success' : b.status === 'DECLINED' ? 'bg-danger' : 'bg-warning text-dark'">
+                {{ b.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button *ngIf="b.status === 'PENDING'" type="button" class="btn btn-success" (click)="respondBooking(b, 'ACCEPTED')">Accept</button>
+                <button *ngIf="b.status === 'PENDING'" type="button" class="btn btn-outline-danger" (click)="respondBooking(b, 'DECLINED')">Decline</button>
+                <button *ngIf="b.status === 'ACCEPTED'" type="button" class="btn btn-outline-dark" (click)="exportBookingIcs(b)">
+                  <i class="bi bi-calendar-plus me-1"></i>.ics
+                </button>
+                <button *ngIf="b.status === 'ACCEPTED'" type="button" class="btn btn-outline-success" (click)="vouchForClient(b)" title="Privately vouch for this respectful client">
+                  <i class="bi bi-hand-thumbs-up me-1"></i>Vouch
+                </button>
+                <button type="button" class="btn btn-outline-primary" (click)="saveClientToBook(b)" title="Save client to your private Escort Client Book">
+                  <i class="bi bi-journal-plus me-1"></i>CRM
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 5: EARNINGS WALLET, VIRTUAL GIFTS & SA EFT PAYOUTS -->
+  <div class="row g-3" *ngIf="activeTab === 'earnings'">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 text-center p-3">
+        <div class="small text-muted">Available for Payout</div>
+        <div class="fs-3 fw-bold text-success">R {{ earnings?.availableForPayoutZar || 0 | number:'1.2-2' }}</div>
+        <div class="small text-muted">{{ earnings?.availableForPayoutCredits || 0 }} earned credits (R{{ earnings?.zarPerCredit || 4 }}/cr)</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 text-center p-3">
+        <div class="small text-muted">Total Lifetime Earned</div>
+        <div class="fs-3 fw-bold">{{ earnings?.totalEarnedCredits || 0 }} cr</div>
+        <div class="small text-muted">{{ 100 - (earnings?.commissionPercent || 20) }}% creator share after platform fee</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 text-center p-3">
+        <div class="small text-muted">Virtual Gifts Received</div>
+        <div class="fs-3 fw-bold text-warning">{{ gifts.length }}</div>
+        <div class="small text-muted">Min payout: R {{ earnings?.minPayoutZar || 500 }}</div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Request SA Bank EFT Payout</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Credits to Redeem</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="payoutCredits" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">South African Bank</label>
+            <select class="form-select form-select-sm" [(ngModel)]="payoutBank">
+              <option value="FNB">FNB</option>
+              <option value="Capitec">Capitec Bank</option>
+              <option value="Standard Bank">Standard Bank</option>
+              <option value="Absa">Absa</option>
+              <option value="Nedbank">Nedbank</option>
+              <option value="TymeBank">TymeBank</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Account Holder Name</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="payoutHolder" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Bank Account Number</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="payoutAccount" />
+          </div>
+          <button type="button" class="btn btn-success btn-sm w-100" [disabled]="busy || !payoutHolder.trim() || !payoutAccount.trim()" (click)="submitPayout()">
+            Submit SA EFT Payout Request
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Payout History</div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0 small">
+            <thead>
+              <tr><th>Date</th><th>Bank</th><th>Credits</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="!earnings?.payoutHistory?.length">
+                <td colspan="5" class="text-center py-3 text-muted">No payouts requested yet.</td>
+              </tr>
+              <tr *ngFor="let p of earnings?.payoutHistory">
+                <td>{{ p.createdAt | date:'shortDate' }}</td>
+                <td>{{ p.bankName }} ({{ p.accountNumberMasked }})</td>
+                <td>{{ p.creditsRedeemed }}</td>
+                <td><strong>R {{ p.amountZar | number:'1.2-2' }}</strong></td>
+                <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: PRO ANALYTICS & SAST DEMAND HEATMAP -->
+  <div class="row g-3" *ngIf="activeTab === 'analytics' && proAnalytics">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 p-3 text-center h-100">
+        <div class="small text-muted">{{ proAnalytics.city }} Visibility Rank</div>
+        <div class="display-5 fw-bold text-warning">Top {{ 101 - proAnalytics.rankPercentile }}%</div>
+        <div class="small text-muted">Percentile: {{ proAnalytics.rankPercentile }}th in last 30d</div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 p-3 h-100">
+        <h6 class="mb-2">30-Day Conversion Funnel</h6>
+        <div class="row g-2 text-center small">
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5">{{ proAnalytics.profileViews30d }}</div>Views</div></div>
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5 text-primary">{{ proAnalytics.phoneReveals30d }}</div>Reveals</div></div>
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5 text-success">{{ proAnalytics.whatsAppClicks30d }}</div>WhatsApp</div></div>
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5 text-info">{{ proAnalytics.bookingRequests30d }}</div>Bookings</div></div>
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5 text-warning">{{ proAnalytics.ppvUnlocks30d }}</div>PPV</div></div>
+          <div class="col-4 col-md-2"><div class="border rounded p-2"><div class="fw-bold fs-5 text-danger">{{ proAnalytics.giftsReceived30d }}</div>Gifts</div></div>
+        </div>
+        <ul class="small mt-3 mb-0 ps-3">
+          <li *ngFor="let rec of proAnalytics.recommendations">{{ rec }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card shadow-sm border-0 p-3">
+        <h6 class="mb-2">South Africa (SAST) 24-Hour Client Demand Heatmap</h6>
+        <div class="d-flex align-items-end gap-1" style="height: 110px">
+          <div
+            *ngFor="let pt of proAnalytics.sastHourlyHeatmap"
+            class="flex-grow-1 text-center d-flex flex-column justify-content-end h-100"
+            [title]="pt.hourSast + ':00 SAST — ' + pt.activityCount + ' events'"
+          >
+            <div
+              class="bg-warning rounded-top mx-auto"
+              style="width: 80%; min-height: 4px"
+              [style.height.%]="(pt.activityCount / maxHeatmapActivity) * 100"
+            ></div>
+            <div style="font-size: 0.65rem" class="text-muted mt-1">{{ pt.hourSast }}h</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 7: SAFE-DATE GUARDIAN & GEO-PRIVACY / QUIET HOURS (Phase 10) -->
+  <div class="row g-3" *ngIf="activeTab === 'safety'">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-danger h-100">
+        <div class="card-header bg-danger text-white fw-semibold">
+          <i class="bi bi-shield-fill-check me-1"></i>Safe-Date Guardian Check-In Timer
+        </div>
+        <div class="card-body">
+          <div *ngIf="activeSafety" class="alert alert-warning small">
+            <div><strong>ACTIVE TIMER</strong> &bull; Check-in due: {{ activeSafety.expectedCheckInAt | date:'short' }}</div>
+            <div>Emergency Contact: {{ activeSafety.emergencyContactName }} ({{ activeSafety.emergencyContactPhone }})</div>
+            <div class="input-group input-group-sm mt-2">
+              <input type="password" class="form-control" placeholder="Enter Safe PIN (or silent Duress PIN)" [(ngModel)]="confirmPinInput" />
+              <button type="button" class="btn btn-success" (click)="confirmSafePin()">I'm Safe</button>
+            </div>
+          </div>
+
+          <div *ngIf="!activeSafety" class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small">Trusted Contact Name</label>
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="safetyContactName" placeholder="e.g. Agency Desk / Friend" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Contact Phone (+27)</label>
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="safetyContactPhone" placeholder="+27 82 ..." />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small">Location / Hotel Note (Private)</label>
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="safetyLocation" placeholder="e.g. Sandton City Hotel Room 412" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">Timer (Minutes)</label>
+              <select class="form-select form-select-sm" [(ngModel)]="safetyDurationMins">
+                <option [value]="30">30 min</option>
+                <option [value]="60">60 min</option>
+                <option [value]="120">2 hours</option>
+                <option [value]="240">4 hours</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Safe Check-In PIN (4+ chars)</label>
+              <input type="password" class="form-control form-control-sm" [(ngModel)]="safetyPin" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Silent Duress PIN (optional)</label>
+              <input type="password" class="form-control form-control-sm" [(ngModel)]="safetyDuressPin" placeholder="Triggers silent alert" />
+            </div>
+            <div class="col-12 mt-2">
+              <button type="button" class="btn btn-danger btn-sm w-100" [disabled]="busy || !safetyContactName || !safetyPin" (click)="startSafetyTimer()">
+                Activate Safe-Date Timer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-incognito me-1"></i>Hometown Geo-Blocking, Quiet Hours &amp; Fan Pass</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Hide Profile From SA Cities (comma-separated)</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="privacySettings.blockedCitiesCsv" placeholder="e.g. Polokwane, Bloemfontein" />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small">Quiet Hours Start (SAST 0–23)</label>
+              <input type="number" min="0" max="23" class="form-control form-control-sm" [(ngModel)]="privacySettings.quietHoursStartSast" placeholder="e.g. 23" />
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Quiet Hours End (SAST 0–23)</label>
+              <input type="number" min="0" max="23" class="form-control form-control-sm" [(ngModel)]="privacySettings.quietHoursEndSast" placeholder="e.g. 8" />
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Monthly VIP Fan Pass Price (Credits, leave blank to disable)</label>
+            <input type="number" min="10" max="2000" class="form-control form-control-sm" [(ngModel)]="privacySettings.fanPassMonthlyCredits" placeholder="e.g. 80" />
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="phoneVipOnlyChk" [(ngModel)]="privacySettings.phoneVipOnly" />
+            <label class="form-check-label small" for="phoneVipOnlyChk">
+              Restrict Phone Number &amp; WhatsApp reveal to Verified VIP Members only
+            </label>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" [disabled]="busy" (click)="savePrivacySettings()">
+            Save Privacy, Quiet Hours &amp; Fan Pass
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 8: DUO COMPANION LINKING & SPOIL-ME WISHLIST (Phase 10) -->
+  <div class="row g-3" *ngIf="activeTab === 'wishlist'">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-people-fill text-warning me-1"></i>Verified Duo Companion Partner Links</div>
+        <div class="card-body">
+          <div class="row g-2 mb-3">
+            <div class="col-4">
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="duoPartnerId" placeholder="Partner User ID" />
+            </div>
+            <div class="col-4">
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="duoHourlyRate" placeholder="Duo Rate (ZAR)" />
+            </div>
+            <div class="col-4">
+              <button type="button" class="btn btn-primary btn-sm w-100" (click)="sendDuoInvite()">Invite Duo</button>
+            </div>
+          </div>
+          <ul class="list-group list-group-flush small">
+            <li *ngIf="!duoLinks.length" class="list-group-item text-muted text-center">No Duo links yet.</li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0" *ngFor="let d of duoLinks">
+              <div>
+                <strong>{{ d.requesterNickName }} &amp; {{ d.partnerNickName }}</strong>
+                <span *ngIf="d.duoHourlyRateZar" class="ms-1 text-muted">(R {{ d.duoHourlyRateZar }}/hr)</span>
+                <span class="badge bg-secondary ms-1">{{ d.status }}</span>
+              </div>
+              <div class="btn-group btn-group-sm" *ngIf="d.status === 'PENDING' && d.partnerUserId === currentUserId">
+                <button type="button" class="btn btn-success" (click)="respondDuo(d.duoId, true)">Accept</button>
+                <button type="button" class="btn btn-outline-danger" (click)="respondDuo(d.duoId, false)">Decline</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-bag-heart text-danger me-1"></i>Discreet Spoil-Me Wishlist (Credit-Funded)</div>
+        <div class="card-body">
+          <div class="row g-2 mb-3">
+            <div class="col-5">
+              <input type="text" class="form-control form-control-sm" [(ngModel)]="wishTitle" placeholder="e.g. Cape Town Spa Day" />
+            </div>
+            <div class="col-4">
+              <input type="number" min="10" class="form-control form-control-sm" [(ngModel)]="wishTargetCredits" placeholder="Credits Target" />
+            </div>
+            <div class="col-3">
+              <button type="button" class="btn btn-warning text-dark fw-semibold btn-sm w-100" (click)="addWishlistItem()">Add</button>
+            </div>
+          </div>
+          <ul class="list-group list-group-flush small">
+            <li *ngIf="!wishlist.length" class="list-group-item text-muted text-center">No wishlist items added yet.</li>
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0" *ngFor="let w of wishlist">
+              <div>
+                <strong>{{ w.title }}</strong>
+                <div class="text-muted">{{ w.creditsFunded }} / {{ w.creditsTarget }} cr ({{ w.percentFunded }}%)</div>
+              </div>
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeWishlistItem(w.wishlistItemId)">Remove</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 9: SA TOUR DEMAND VOTES & OPT-IN VIP INVITATIONS (Phase 10) -->
+  <div class="row g-3" *ngIf="activeTab === 'invitations'">
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-geo-alt-fill text-danger me-1"></i>VIP Tour Demand Map</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!tourDemand.length" class="p-3 text-center text-muted">No VIP tour votes yet.</div>
+          <div class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let td of tourDemand">
+            <span><strong>{{ td.city }}</strong> ({{ td.province }})</span>
+            <span class="badge bg-warning text-dark">{{ td.voteCount }} VIP Request(s)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header fw-semibold"><i class="bi bi-envelope-paper-heart text-success me-1"></i>Private VIP Event &amp; Getaway Invitations (Opt-In)</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!openInvitations.length" class="p-3 text-center text-muted">No open VIP invitations right now.</div>
+          <div class="list-group-item" *ngFor="let inv of openInvitations">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <strong>{{ inv.title }}</strong>
+                <span *ngIf="inv.hostIsVouched" class="badge bg-success ms-1">Vouched VIP</span>
+                <div class="text-muted">
+                  {{ inv.city }} &bull; {{ inv.eventDate | date:'mediumDate' }}
+                  <span *ngIf="inv.budgetZar"> &bull; Budget: R {{ inv.budgetZar | number:'1.0-0' }}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-dark" (click)="respondToVipInvite(inv)">Express Interest</button>
+            </div>
+            <p class="mb-0 mt-1 text-secondary">{{ inv.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 10: PAID VIDEO CALLS, PAID INBOX, MOTION TEASER & BESPOKE CLIPS (Phase 12) -->
+  <div class="row g-3" *ngIf="activeTab === 'video-clips'">
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-header fw-semibold"><i class="bi bi-camera-video-fill text-danger me-1"></i>Video Calls, Paid Inbox &amp; Clip Pricing</div>
+        <div class="card-body">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="vcEn" [(ngModel)]="callSettings.videoCallsEnabled" />
+            <label class="form-check-label small fw-semibold" for="vcEn">Enable Private Encrypted Video &amp; Voice Calls</label>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-4">
+              <label class="form-label small">Video (cr/min)</label>
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="callSettings.videoCallRatePerMin" />
+            </div>
+            <div class="col-4">
+              <label class="form-label small">Voice (cr/min)</label>
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="callSettings.voiceCallRatePerMin" />
+            </div>
+            <div class="col-4">
+              <label class="form-label small">2-Min Vibe Check</label>
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="callSettings.vibeCheckCredits" />
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small">Paid Inbox Fee (0 = free; Black Card free)</label>
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="callSettings.paidInboxCredits" />
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Custom Bespoke Clip (cr)</label>
+              <input type="number" class="form-control form-control-sm" [(ngModel)]="callSettings.customClipCredits" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm w-100" (click)="saveCallAndInboxSettings()">Save Interactive Pricing</button>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold"><i class="bi bi-film text-info me-1"></i>Motion Profile Teaser (3–6s Muted Loop)</div>
+        <div class="card-body">
+          <input type="file" accept="video/mp4,video/webm" class="form-control form-control-sm mb-2" (change)="onMotionTeaserSelected($event)" />
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="saveMotionTeaser()">Save Motion Teaser</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-header fw-semibold"><i class="bi bi-mic me-1"></i>Custom Bespoke Clip Orders ({{ clipRequests.length }})</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!clipRequests.length" class="p-3 text-muted text-center">No clip orders yet.</div>
+          <div class="list-group-item" *ngFor="let c of clipRequests">
+            <div class="d-flex justify-content-between">
+              <strong>{{ c.requesterNickName }} &bull; {{ c.clipType }} (+{{ c.escortEarningsCredits }} cr)</strong>
+              <span class="badge bg-info text-dark">{{ c.status }}</span>
+            </div>
+            <div class="text-muted mb-1">{{ c.prompt }}</div>
+            <div *ngIf="c.status === 'PENDING'" class="d-flex gap-2 align-items-center">
+              <label class="btn btn-sm btn-success py-0">
+                Upload &amp; Deliver
+                <input type="file" accept="video/*,audio/*" class="d-none" (change)="deliverClipFile(c, $event)" />
+              </label>
+              <button type="button" class="btn btn-sm btn-outline-danger py-0" (click)="declineClip(c)">Decline</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold">Recent Video &amp; Voice Calls ({{ callHistory.length }})</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!callHistory.length" class="p-3 text-muted text-center">No calls yet.</div>
+          <div class="list-group-item d-flex justify-content-between" *ngFor="let ch of callHistory">
+            <span><strong>{{ ch.callerNickName }}</strong> ({{ ch.callType }}) &bull; {{ ch.billedMinutes }} min</span>
+            <span class="text-success fw-semibold">+{{ ch.escortEarningsCredits }} cr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 11: LIVE VIP CAM ROOM, ESCROW DEPOSITS & CONCIERGE OPT-INS (Phase 12) -->
+  <div class="row g-3" *ngIf="activeTab === 'live-escrow'">
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-header fw-semibold"><i class="bi bi-broadcast text-danger me-1"></i>Host VIP Lounge Live Cam Room</div>
+        <div class="card-body">
+          <div class="mb-2">
+            <label class="form-label small">Room Title</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="liveRoomTitle" placeholder="Friday Evening VIP Q&A" />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-4"><label class="form-label small">City</label><input type="text" class="form-control form-control-sm" [(ngModel)]="liveRoomCity" /></div>
+            <div class="col-4"><label class="form-label small">Ticket (cr)</label><input type="number" class="form-control form-control-sm" [(ngModel)]="liveRoomTicket" /></div>
+            <div class="col-4"><label class="form-label small">Tip Goal</label><input type="number" class="form-control form-control-sm" [(ngModel)]="liveRoomTipGoal" /></div>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" class="form-check-input" id="fpFree" [(ngModel)]="liveRoomFanPassFree" />
+            <label class="form-check-label small" for="fpFree">Free entry for my Fan Pass subscribers</label>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm w-100" [disabled]="!liveRoomTitle.trim()" (click)="startLiveCamRoom()">Go LIVE Now</button>
+
+          <div *ngFor="let lr of liveRooms" class="mt-2 p-2 border rounded small d-flex justify-content-between align-items-center">
+            <span><strong>{{ lr.title }}</strong> ({{ lr.viewerCount }} viewers &bull; {{ lr.tipsReceivedCredits }} cr tips)</span>
+            <button *ngIf="lr.hostUserId === currentUserId" type="button" class="btn btn-sm btn-outline-danger py-0" (click)="endLiveCamRoom(lr.roomId)">End</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-header fw-semibold"><i class="bi bi-shield-lock text-success me-1"></i>Secured Booking Escrow Deposits ({{ escrows.length }})</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!escrows.length" class="p-3 text-muted text-center">No escrow deposits yet.</div>
+          <div class="list-group-item" *ngFor="let e of escrows">
+            <div class="d-flex justify-content-between mb-1">
+              <strong>{{ e.clientNickName }} &bull; {{ e.depositCredits }} cr (+{{ e.escortEarningsCredits }} cr earnings)</strong>
+              <span class="badge" [ngClass]="e.status === 'RELEASED' ? 'bg-success' : 'bg-warning text-dark'">{{ e.status }}</span>
+            </div>
+            <div *ngIf="e.status === 'HELD' && e.escortUserId === currentUserId" class="input-group input-group-sm">
+              <input type="text" class="form-control" placeholder="Client 4-digit Meetup PIN" [(ngModel)]="escrowReleasePins[e.escrowId]" />
+              <button type="button" class="btn btn-success" (click)="releaseEscrow(e)">Release Deposit</button>
+              <button type="button" class="btn btn-outline-secondary" (click)="refundEscrow(e)">Refund</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header fw-semibold"><i class="bi bi-magic text-warning me-1"></i>Open VIP Concierge Match Requests ({{ openConcierge.length }})</div>
+        <div class="list-group list-group-flush small">
+          <div *ngIf="!openConcierge.length" class="p-3 text-muted text-center">No open VIP concierge requests right now.</div>
+          <div class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let cr of openConcierge">
+            <div>
+              <strong>{{ cr.city }}, {{ cr.province }}</strong>
+              <span *ngIf="cr.budgetZar" class="badge bg-warning text-dark ms-1">R {{ cr.budgetZar }}</span>
+              <div class="text-muted">{{ cr.preferredTraits || 'Discreet VIP match request' }}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-dark" (click)="optInConcierge(cr)">Opt In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
